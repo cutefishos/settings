@@ -4,13 +4,13 @@
 #include "pages/wallpaper/wallpapers.h"
 
 #include <algorithm>
-#include <cctype>
 #include <filesystem>
 #include <memory>
 
 #include <unicode/ucol.h>
 
 #include "base/paths.h"
+#include "base/strings.h"
 
 namespace fs = std::filesystem;
 
@@ -18,9 +18,7 @@ namespace settings::wallpapers {
 
 static bool isImage(const fs::path& path)
 {
-    std::string extension = path.extension().string();
-    std::transform(extension.begin(), extension.end(), extension.begin(),
-                   [](unsigned char c) { return char(std::tolower(c)); });
+    const std::string extension = cutefish::base::strings::toAsciiLower(path.extension().string());
     for (const char* known : {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".avif"}) {
         if (extension == known)
             return true;

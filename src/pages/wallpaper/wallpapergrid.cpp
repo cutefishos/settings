@@ -4,10 +4,10 @@
 #include "pages/wallpaper/wallpapergrid.h"
 
 #include <algorithm>
-#include <cctype>
 #include <cmath>
 
 #include "base/i18n.h"
+#include "base/strings.h"
 #include "ui/color_provider.h"
 #include "ui/icon.h"
 #include "ui/image_view.h"
@@ -44,12 +44,6 @@ static Color parseColor(const std::string& text)
     if (text.size() != 7 || text[0] != '#')
         return Color::rgb(0);
     return Color::rgb(uint32_t(std::stoul(text.substr(1), nullptr, 16)));
-}
-
-static std::string lowerCase(std::string text)
-{
-    std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) { return char(std::tolower(c)); });
-    return text;
 }
 
 // A cross in a 20 px circle: after a hovered section title, where it closes
@@ -723,7 +717,7 @@ ColorSwatches::ColorSwatches()
 void ColorSwatches::setCurrent(const std::string& color, bool colorSelected)
 {
     for (WallpaperSwatch* swatch : m_swatches)
-        swatch->setSelected(colorSelected && lowerCase(swatch->name()) == lowerCase(color));
+        swatch->setSelected(colorSelected && cutefish::base::strings::equalsIgnoreAsciiCase(swatch->name(), color));
 }
 
 SizeF ColorSwatches::sizeHint() const
