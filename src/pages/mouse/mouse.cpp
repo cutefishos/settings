@@ -38,7 +38,7 @@ void Mouse::setAcceleration(bool enabled)
 
 bool Mouse::naturalScroll() const
 {
-    return m_service.boolValue("naturalScroll", false);
+    return m_service.boolValue("naturalScroll", true);
 }
 
 void Mouse::setNaturalScroll(bool enabled)
