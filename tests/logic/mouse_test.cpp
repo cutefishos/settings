@@ -66,6 +66,7 @@ TEST_F(MouseTest, FollowsTheServiceThroughChangesAndRestarts)
     // Without the service the switches show the compositor's defaults.
     EXPECT_TRUE(first.acceleration());
     EXPECT_FALSE(first.leftHanded());
+    EXPECT_TRUE(first.naturalScroll());
 
     ASSERT_TRUE(service->start());
     ASSERT_TRUE(waitFor([&] { return first.isAvailable() && second.isAvailable(); }));

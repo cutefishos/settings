@@ -3,7 +3,6 @@
 
 #include "pages/about/aboutinfo.h"
 
-#include <cctype>
 #include <cmath>
 #include <cstdio>
 #include <fstream>
@@ -13,6 +12,7 @@
 #include <sys/utsname.h>
 
 #include "base/i18n.h"
+#include "base/strings.h"
 
 using cutefish::i18n::format;
 using cutefish::i18n::tr;
@@ -75,13 +75,6 @@ static std::string firmwareString(const char* path)
     return begin == std::string::npos ? std::string() : value.substr(begin);
 }
 
-static std::string lowercase(std::string value)
-{
-    for (char& c : value)
-        c = std::tolower(static_cast<unsigned char>(c));
-    return value;
-}
-
 // Firmware vendors leave these in fields they never filled in.
 static bool isPlaceholder(const std::string& value)
 {
@@ -96,7 +89,7 @@ static bool isPlaceholder(const std::string& value)
         "o.e.m.",
         "none",
     };
-    const std::string lowered = lowercase(value);
+    const std::string lowered = cutefish::base::strings::toAsciiLower(value);
     for (const char* placeholder : placeholders) {
         if (lowered == placeholder)
             return true;
@@ -113,8 +106,8 @@ std::string computerModel(const std::string& vendor, const std::string& family, 
     if (isPlaceholder(vendor))
         return model;
 
-    const std::string vendorWord = lowercase(vendor.substr(0, vendor.find(' ')));
-    const std::string loweredModel = lowercase(model);
+    const std::string vendorWord = cutefish::base::strings::toAsciiLower(vendor.substr(0, vendor.find(' ')));
+    const std::string loweredModel = cutefish::base::strings::toAsciiLower(model);
     if (loweredModel.starts_with(vendorWord)
         && (loweredModel.size() == vendorWord.size() || loweredModel[vendorWord.size()] == ' '))
         return model;
