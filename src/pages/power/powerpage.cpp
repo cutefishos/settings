@@ -10,6 +10,7 @@
 #include "base/signal.h"
 #include "pages/power/powersettings.h"
 #include "cutefish/powerprofiles/power_profiles.h"
+#include "ui/label.h"
 #include "ui/layout.h"
 #include "ui/cell_layout.h"
 #include "cutefish/upower/battery_status.h"
@@ -76,8 +77,12 @@ public:
         m_mode = content()->addChild<Section>(tr("Mode"));
         m_mode->setName("power:mode");
         Card* modes = m_mode->addChild<Card>();
-        RowLayout* tiles = modes->addChild<RowLayout>();
+        // The stretches centre the tiles, however many profiles the daemon
+        // offers, instead of leaving them at the card's left edge.
+        Row* tiles = modes->addChild<Row>();
+        tiles->setLayoutHints({.fillWidth = true});
         tiles->setSpacing(metrics::tileSpacing);
+        tiles->addStretch();
         for (const ProfileTile& tile : kProfileTiles) {
             ImageSelectionItem* item = tiles->addChild<ImageSelectionItem>(dataPath(tile.picture), tr(tile.name),
                                                                            SizeF{80, 80});
@@ -85,10 +90,13 @@ public:
             item->onClicked = [this, profile] { m_profiles.setActiveProfile(profile); };
             m_tiles.push_back(item);
         }
+        tiles->addStretch();
         m_description = m_mode->addChild<Footnote>();
         m_description->setName("power:description");
+        m_description->label()->setTextAlignment(Label::TextAlignment::Center);
         m_degraded = m_mode->addChild<Footnote>();
         m_degraded->setName("power:degraded");
+        m_degraded->label()->setTextAlignment(Label::TextAlignment::Center);
 
         // Display and sleep.
         Card* idle = content()->addChild<Card>(Card::Style::List);
