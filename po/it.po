@@ -2877,3 +2877,15 @@ msgstr "Impostazioni"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Nessun risultato"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Force Focus New Window"
+msgstr "Forza il focus sulla nuova finestra"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Motion"
+msgstr "Riduci movimento"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Disable Glass Effect"
+msgstr "Disattiva effetto vetro"

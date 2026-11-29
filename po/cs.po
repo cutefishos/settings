@@ -2884,3 +2884,15 @@ msgstr "Nastavení"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Žádné výsledky"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Force Focus New Window"
+msgstr "Vynutit fokus nového okna"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Motion"
+msgstr "Omezit pohyb"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Disable Glass Effect"
+msgstr "Vypnout efekt skla"

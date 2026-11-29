@@ -2870,3 +2870,15 @@ msgstr "Tetapan"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Tiada hasil"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Force Focus New Window"
+msgstr "Paksa fokus pada tetingkap baharu"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Motion"
+msgstr "Kurangkan gerakan"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Disable Glass Effect"
+msgstr "Lumpuhkan kesan kaca"

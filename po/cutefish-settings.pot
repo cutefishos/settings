@@ -2878,3 +2878,15 @@ msgstr ""
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr ""
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Force Focus New Window"
+msgstr ""
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Motion"
+msgstr ""
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Disable Glass Effect"
+msgstr ""
