@@ -120,6 +120,7 @@ std::vector<std::string> ShortcutsModel::categories()
 void ShortcutsModel::reload()
 {
     std::map<std::string, json::Value> published;
+    json::Value::Array custom;
     bool hasCustom = false;
     if (m_service.isAvailable()) {
         const dbus::Reply reply = m_service.proxy().call("accelerators");
@@ -127,6 +128,7 @@ void ShortcutsModel::reload()
             const json::Value document = json::Value::parse(*text).value_or(json::Value());
             for (const json::Value& action : document["actions"].toArray())
                 published[action["name"].toString()] = action;
+            custom = document["custom"].toArray();
         }
         hasCustom = m_service.proxy().call("hasCustomAccelerators").value<bool>().value_or(false);
         m_commandKeys = m_service.stringValue("shortcutConvention") == "command";
@@ -147,6 +149,18 @@ void ShortcutsModel::reload()
         for (const json::Value& value : it->second["defaults"].toArray())
             action.defaults.push_back(acceleratorFromJson(value));
         m_actions.push_back(std::move(action));
+    }
+
+    m_customShortcuts.clear();
+    for (const json::Value& value : custom) {
+        CustomShortcut shortcut;
+        shortcut.id = value["id"].toString();
+        shortcut.name = value["name"].toString();
+        shortcut.command = value["command"].toString();
+        const json::Value::Array keys = value["accelerators"].toArray();
+        if (!keys.empty())
+            shortcut.accelerator = acceleratorFromJson(keys.front());
+        m_customShortcuts.push_back(std::move(shortcut));
     }
     m_hasCustomAccelerators = hasCustom;
     changed.emit();
@@ -224,8 +238,24 @@ const ShortcutsModel::Action* ShortcutsModel::action(const std::string& name) co
 
 std::string ShortcutsModel::descriptionFor(const std::string& action) const
 {
+    if (const CustomShortcut* custom = customShortcut(action))
+        return custom->name.empty() ? tr("Custom shortcut") : custom->name;
     const Action* found = this->action(action);
     return found ? found->description : action;
+}
+
+const ShortcutsModel::CustomShortcut* ShortcutsModel::customShortcut(const std::string& id) const
+{
+    for (const CustomShortcut& candidate : m_customShortcuts) {
+        if (candidate.id == id)
+            return &candidate;
+    }
+    return nullptr;
+}
+
+bool ShortcutsModel::isCustomId(const std::string& id)
+{
+    return id.starts_with("custom-");
 }
 
 template<typename... Args>
@@ -313,6 +343,46 @@ ShortcutsModel::Result ShortcutsModel::restoreDefault(const std::string& action)
 ShortcutsModel::Result ShortcutsModel::restoreAllDefaults()
 {
     return call("restoreAllDefaults");
+}
+
+std::string ShortcutsModel::addCustomShortcut(const std::string& name, const std::string& command)
+{
+    if (!m_service.isAvailable())
+        return {};
+    const dbus::Reply reply = m_service.proxy().call("addCustomShortcut", name, command);
+    if (reply.isError()) {
+        fprintf(stderr, "Shortcut request addCustomShortcut failed: %s\n", reply.error().message.c_str());
+        return {};
+    }
+    const json::Value object = json::Value::parse(reply.value<std::string>().value_or(std::string()))
+                                       .value_or(json::Value());
+    if (object["result"].toString() != "success")
+        return {};
+    // At once, so the caller finds it before the service's signal arrives.
+    reload();
+    return object["id"].toString();
+}
+
+ShortcutsModel::Result ShortcutsModel::updateCustomShortcut(const std::string& id, const std::string& name,
+                                                           const std::string& command)
+{
+    return call("updateCustomShortcut", id, name, command);
+}
+
+ShortcutsModel::Result ShortcutsModel::removeCustomShortcut(const std::string& id)
+{
+    return call("removeCustomShortcut", id);
+}
+
+ShortcutsModel::Result ShortcutsModel::setCustomAccelerator(const std::string& id, uint32_t keycode, uint32_t keysym,
+                                                           uint32_t modifiers)
+{
+    return call("setCustomShortcutAccelerator", id, keycode, keysym, modifiers);
+}
+
+ShortcutsModel::Result ShortcutsModel::clearCustomAccelerator(const std::string& id)
+{
+    return call("clearCustomShortcutAccelerator", id);
 }
 
 void ShortcutsModel::setRecording(bool recording)

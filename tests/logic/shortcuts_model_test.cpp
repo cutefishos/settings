@@ -118,6 +118,47 @@ TEST_F(ShortcutsModelTest, ListsKnownActionsInLayoutOrderWithReadableKeys)
     EXPECT_TRUE(model.actions().empty());
 }
 
+TEST_F(ShortcutsModelTest, ListsAndEditsCustomShortcuts)
+{
+    ASSERT_TRUE(service->start());
+    ShortcutsModel model;
+    ASSERT_TRUE(waitFor([&] { return model.isAvailable() && model.customShortcuts().size() == 2; }));
+
+    const ShortcutsModel::CustomShortcut& terminal = model.customShortcuts()[0];
+    EXPECT_EQ(terminal.id, "custom-1");
+    EXPECT_EQ(terminal.command, "cutefish-terminal");
+    ASSERT_TRUE(terminal.accelerator.has_value());
+    EXPECT_EQ(terminal.accelerator->text, "Alt + Meta + T");
+    EXPECT_FALSE(model.customShortcuts()[1].accelerator.has_value());
+    EXPECT_EQ(model.descriptionFor("custom-1"), "Terminal");
+    // An unnamed one still reads as something.
+    EXPECT_EQ(model.descriptionFor("custom-2"), "Custom shortcut");
+    EXPECT_TRUE(ShortcutsModel::isCustomId("custom-2"));
+    EXPECT_FALSE(ShortcutsModel::isCustomId("lock-screen"));
+
+    EXPECT_EQ(model.addCustomShortcut("Notes", "text-editor"), "custom-3");
+    EXPECT_EQ(model.setCustomAccelerator("custom-1", 20, 0, ShortcutsModel::MetaDown).result, "success");
+    model.updateCustomShortcut("custom-1", "Term", "xterm");
+    model.clearCustomAccelerator("custom-1");
+    {
+        std::lock_guard guard(fake.mutex);
+        fake.nextResult = "{\"result\":\"conflict\",\"conflictAction\":\"custom-1\"}";
+    }
+    const ShortcutsModel::Result result = model.setCustomAccelerator("custom-2", 20, 0, ShortcutsModel::MetaDown);
+    EXPECT_EQ(result.result, "conflict");
+    EXPECT_NE(result.message.find("Terminal"), std::string::npos);
+    model.removeCustomShortcut("custom-2");
+
+    ASSERT_TRUE(waitFor([&] { return fake.takeCalls().size() == 6; }));
+    const std::vector<std::string> calls = fake.takeCalls();
+    EXPECT_EQ(calls[0], "add-custom Notes text-editor");
+    EXPECT_EQ(calls[1], "set-custom custom-1 20 0 8");
+    EXPECT_EQ(calls[2], "update-custom custom-1 Term xterm");
+    EXPECT_EQ(calls[3], "clear-custom custom-1");
+    EXPECT_EQ(calls[4], "set-custom custom-2 20 0 8");
+    EXPECT_EQ(calls[5], "remove-custom custom-2");
+}
+
 TEST_F(ShortcutsModelTest, TheCommandConventionNamesTheKeys)
 {
     fake.convention = "command";

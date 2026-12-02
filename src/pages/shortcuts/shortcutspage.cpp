@@ -137,6 +137,13 @@ public:
             m_sections.push_back(section);
             m_cards.push_back(section->addChild<Card>(Card::Style::List));
         }
+        m_customSection = content()->addChild<Section>(tr("Custom Shortcuts"));
+        m_customCard = m_customSection->addChild<Card>(Card::Style::List);
+        m_addCustom = m_customSection->addChild<StandardButton>(tr("Add custom shortcut"));
+        m_addCustom->setName("shortcuts:addCustom");
+        m_addCustom->setLayoutHints({.fillWidth = true});
+        m_addCustom->onClicked = [this] { addCustom(); };
+
         m_restoreAll = content()->addChild<StandardButton>(tr("Restore all defaults"));
         m_restoreAll->setName("shortcuts:restoreAll");
         m_restoreAll->setLayoutHints({.fillWidth = true});
@@ -171,13 +178,38 @@ private:
                 row->onClicked = [this, name = action.name] { edit(name); };
             }
         }
+
+        m_customSection->setVisible(available);
+        while (!m_customCard->children().empty())
+            m_customCard->takeChild(m_customCard->children().back().get());
+        m_customCard->setVisible(!m_model.customShortcuts().empty());
+        for (const ShortcutsModel::CustomShortcut& shortcut : m_model.customShortcuts()) {
+            ShortcutsModel::Action entry;
+            entry.name = shortcut.id;
+            entry.description = m_model.descriptionFor(shortcut.id);
+            if (shortcut.accelerator)
+                entry.accelerators.push_back(*shortcut.accelerator);
+            ShortcutRow* row = m_customCard->addChild<ShortcutRow>(entry);
+            row->setName("shortcut:" + shortcut.id);
+            row->onClicked = [this, id = shortcut.id] { edit(id); };
+        }
+
         m_restoreAll->setVisible(available);
         m_restoreAll->setEnabled(m_model.hasCustomAccelerators());
     }
 
-    void edit(const std::string& action)
+    void addCustom()
+    {
+        const std::string id = m_model.addCustomShortcut({}, {});
+        if (id.empty())
+            return;
+        edit(id, /*isNew=*/true);
+    }
+
+    void edit(const std::string& action, bool isNew = false)
     {
         m_editor = std::make_unique<ShortcutEditDialog>(settingsWindow(), m_model, action);
+        m_editor->setDiscardIfEmpty(isNew);
         ShortcutEditDialog* editor = m_editor.get();
         m_editor->onFinished = [this, editor] {
             // Not from inside the dialog's own close.
@@ -207,6 +239,9 @@ private:
     Footnote* m_intro;
     std::vector<Section*> m_sections;
     std::vector<Card*> m_cards;
+    Section* m_customSection;
+    Card* m_customCard;
+    StandardButton* m_addCustom;
     StandardButton* m_restoreAll;
     std::unique_ptr<ShortcutEditDialog> m_editor;
     std::unique_ptr<ConfirmDialog> m_confirm;
