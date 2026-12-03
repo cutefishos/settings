@@ -90,6 +90,10 @@ static std::vector<PageInfo> makePages()
          .iconColor = Color::rgb(0x24A7FD),
          .keywords = trNoop("system, version, kernel, processor, memory, storage, hardware"),
          .parentId = "general"});
+    add({.id = "storage", .name = "storage", .title = trNoop("Storage"), .icon = "storage.svg",
+         .iconColor = Color::rgb(0x8E8E93),
+         .keywords = trNoop("disk, space, free space, usage, cleanup, trash, cache"),
+         .parentId = "general"});
     add({.id = "language", .name = "language", .title = trNoop("Language & Region"), .icon = "globe.svg",
          .iconColor = Color::rgb(0x20A7FF),
          .keywords = trNoop("region, locale, system language, country, formats, first day of week, measurement "

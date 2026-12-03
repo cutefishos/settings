@@ -68,6 +68,8 @@ set(SETTINGS_CORE_PAGE_SOURCES
     privacy/computercontrol.cpp
     shortcuts/shortcutsmodel.cpp
     softwareupdate/softwareupdate.cpp
+    storage/diskname.cpp
+    storage/storagescan.cpp
     touchpad/touchpad.cpp
     wallpaper/wallpapers.cpp
 )
