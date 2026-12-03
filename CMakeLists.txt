@@ -71,7 +71,10 @@ set(SETTINGS_CORE_PAGE_SOURCES
     touchpad/touchpad.cpp
     wallpaper/wallpapers.cpp
 )
-set(SETTINGS_CORE_SOURCES src/window/options.cpp)
+set(SETTINGS_CORE_SOURCES
+    src/common/diskspace.cpp
+    src/window/options.cpp
+)
 foreach(source ${SETTINGS_CORE_PAGE_SOURCES})
     string(REGEX REPLACE "/.*" "" page ${source})
     if(page IN_LIST SETTINGS_BUILT_PAGES)
