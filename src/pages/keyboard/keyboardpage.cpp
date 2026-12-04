@@ -88,6 +88,14 @@ public:
         m_command->onClicked = [this] { m_keyboard.setShortcutConvention("command"); };
         m_conventionNote = m_shortcutKey->addChild<Footnote>();
 
+        Section* layoutShortcut = content()->addChild<Section>(tr("Layout switching"));
+        Card* layoutShortcutCard = layoutShortcut->addChild<Card>(Card::Style::List);
+        m_layoutShortcut = layoutShortcutCard->addChild<NavigationItem>(tr("Switch layout shortcut"));
+        m_layoutShortcut->onClicked = [this] {
+            const std::string current = m_keyboard.layoutSwitchShortcut();
+            m_keyboard.setLayoutSwitchShortcut(current == "Super+Space" ? "Alt+Shift" : "Super+Space");
+        };
+
         Card* navigation = content()->addChild<Card>(Card::Style::List);
         m_layout = navigation->addChild<NavigationItem>(tr("Layout"));
         m_layout->onClicked = [&window] { window.pushPage("keyboardlayout"); };
@@ -162,6 +170,8 @@ private:
                              "Keyboard Shortcuts."));
         m_layout->setVisible(available);
         m_layout->setValue(m_keyboard.layoutName());
+        m_layoutShortcut->setVisible(available);
+        m_layoutShortcut->setValue(m_keyboard.layoutSwitchShortcut());
         m_repeatCard->setVisible(available);
         const bool repeat = m_keyboard.repeatEnabled();
         m_repeat->setChecked(repeat);
@@ -186,6 +196,7 @@ private:
     CheckRow* m_command;
     Footnote* m_conventionNote;
     NavigationItem* m_layout;
+    NavigationItem* m_layoutShortcut;
     Card* m_repeatCard;
     SwitchRow* m_repeat;
     SliderRow* m_delay;
