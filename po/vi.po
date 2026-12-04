@@ -2870,3 +2870,15 @@ msgstr "Cài đặt"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Không có kết quả"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Force Focus New Window"
+msgstr "Buộc focus cửa sổ mới"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Motion"
+msgstr "Giảm chuyển động"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Disable Glass Effect"
+msgstr "Tắt hiệu ứng kính"

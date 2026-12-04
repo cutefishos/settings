@@ -2870,3 +2870,15 @@ msgstr "설정"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "결과 없음"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Force Focus New Window"
+msgstr "새 창에 강제로 포커스"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Motion"
+msgstr "동작 줄이기"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Disable Glass Effect"
+msgstr "유리 효과 끄기"

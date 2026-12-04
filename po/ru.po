@@ -2884,3 +2884,15 @@ msgstr "Настройки"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Нет результатов"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Force Focus New Window"
+msgstr "Принудительно фокусировать новое окно"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Motion"
+msgstr "Уменьшить движение"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Disable Glass Effect"
+msgstr "Отключить эффект стекла"

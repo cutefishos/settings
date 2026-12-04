@@ -204,6 +204,12 @@ public:
         Card* transparency = content()->addChild<Card>(Card::Style::List);
         m_reduceTransparency = transparency->addChild<SwitchRow>(tr("Reduce Transparency"));
         m_reduceTransparency->onToggled = [this](bool checked) { m_appearance.setReduceTransparency(checked); };
+        m_disableGlass = transparency->addChild<SwitchRow>(tr("Disable Glass Effect"));
+        m_disableGlass->onToggled = [this](bool checked) { m_appearance.setDisableGlass(checked); };
+        m_forceFocusNewWindow = transparency->addChild<SwitchRow>(tr("Force Focus New Window"));
+        m_forceFocusNewWindow->onToggled = [this](bool checked) { m_appearance.setForceFocusNewWindow(checked); };
+        m_reduceMotion = transparency->addChild<SwitchRow>(tr("Reduce Motion"));
+        m_reduceMotion->onToggled = [this](bool checked) { m_appearance.setReduceMotion(checked); };
         m_coloredWindowControls = transparency->addChild<SwitchRow>(tr("Colored Window Buttons"));
         m_coloredWindowControls->onToggled = [this](bool checked) { m_appearance.setColoredWindowControls(checked); };
 
@@ -250,6 +256,13 @@ private:
         for (size_t i = 0; i < m_swatches.size(); ++i)
             m_swatches[i]->setChecked(theme.highlight == kAccentColors[i]);
         m_reduceTransparency->setChecked(m_appearance.reduceTransparency());
+        // Reduce Transparency already leaves nothing to see through, so it
+        // takes the glass with it: the switch shows that and cannot be turned off.
+        const bool reduced = m_appearance.reduceTransparency();
+        m_disableGlass->setChecked(reduced || m_appearance.disableGlass());
+        m_disableGlass->setEnabled(!reduced);
+        m_forceFocusNewWindow->setChecked(m_appearance.forceFocusNewWindow());
+        m_reduceMotion->setChecked(m_appearance.reduceMotion());
         m_coloredWindowControls->setChecked(m_appearance.coloredWindowControls());
     }
 
@@ -260,6 +273,9 @@ private:
     ImageSelectionItem* m_auto;
     std::vector<AccentSwatch*> m_swatches;
     SwitchRow* m_reduceTransparency;
+    SwitchRow* m_disableGlass;
+    SwitchRow* m_forceFocusNewWindow;
+    SwitchRow* m_reduceMotion;
     SwitchRow* m_coloredWindowControls;
 };
 
