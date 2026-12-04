@@ -13,6 +13,8 @@ namespace about {
 
 // The os-release PRETTY_NAME.
 std::string prettyProductName();
+// Whether os-release names the system Cutefish.
+bool isCutefishSystem();
 // Vendor and model family from the firmware tables, or the device tree
 // model; empty when the firmware names neither.
 std::string computerModel();
