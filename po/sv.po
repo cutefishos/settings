@@ -2,11 +2,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: settings\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos/settings/issues\n"
-"POT-Creation-Date: 2026-11-23 18:28+0800\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"POT-Creation-Date: 2026-12-05 09:13+0800\n"
 "PO-Revision-Date: 2026-12-03 21:16+0100\n"
-"Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
-"Language-Team: Swedish\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "Language: sv_SE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -17,8 +17,7 @@ msgstr ""
 msgid "Unknown"
 msgstr "Okänd"
 
-#. TRANSLATORS: a processor model and its number of cores, such as "Intel Core
-#. i5 x 8".
+#. TRANSLATORS: a processor model and its number of cores, such as "Intel Core i5 x 8".
 #: src/pages/about/aboutinfo.cpp
 #, python-brace-format
 msgid "{model} x {count}"
@@ -66,8 +65,7 @@ msgstr "YB"
 msgid "{value} {unit}"
 msgstr "{value} {unit}"
 
-#. TRANSLATORS: the space used on the system disk and its size, such as "40 GB
-#. / 256 GB".
+#. TRANSLATORS: the space used on the system disk and its size, such as "40 GB / 256 GB".
 #: src/pages/about/aboutinfo.cpp
 #, python-brace-format
 msgid "{used} / {total}"
@@ -124,8 +122,7 @@ msgid "Desktop and applications"
 msgstr "Skrivbord och program"
 
 #: src/pages/about/licensespage.cpp
-msgid ""
-"Terminal and the icon theme are under the GNU General Public License 3.0."
+msgid "Terminal and the icon theme are under the GNU General Public License 3.0."
 msgstr "Terminal och ikontemat omfattas av GNU General Public License 3.0."
 
 #: src/pages/about/licensespage.cpp
@@ -138,21 +135,15 @@ msgstr "Wayland och fönsterhantering med Chromiums Exo och Ash som förebild"
 
 #: src/pages/about/licensespage.cpp
 msgid "Xwayland window manager and selection bridge, adapted from sommelier"
-msgstr ""
-"Fönsterhanterare för Xwayland och urvalsbrygga, anpassad från sommelier."
+msgstr "Fönsterhanterare för Xwayland och urvalsbrygga, anpassad från sommelier."
 
 #: src/pages/about/licensespage.cpp
 msgid "Pointer acceleration curve"
 msgstr "Pekarens accelerationskurva"
 
 #: src/pages/about/licensespage.cpp
-msgid ""
-"The source code of the pointer acceleration curve is available under the "
-"Apple Public Source License 2.0 at https://github.com/cutefishos/cutefish-"
-"compositor."
-msgstr ""
-"Källkoden till pekarens accelerationskurva tillhandahålls under Apple Public"
-" Source License 2.0: https://github.com/cutefishos/cutefish-compositor."
+msgid "The source code of the pointer acceleration curve is available under the Apple Public Source License 2.0 at https://github.com/cutefishos/cutefish-compositor."
+msgstr "Källkoden till pekarens accelerationskurva tillhandahålls under Apple Public Source License 2.0: https://github.com/cutefishos/cutefish-compositor."
 
 #: src/pages/accounts/accountspage.cpp src/window/pagelist.cpp
 msgid "Users"
@@ -162,23 +153,25 @@ msgstr "Användare"
 msgid "Add user"
 msgstr "Lägg till användare"
 
-#: src/pages/accounts/accountspage.cpp
-#: src/pages/accounts/userdetailsdialog.cpp
+#: src/pages/accounts/accountspage.cpp src/pages/accounts/userdetailsdialog.cpp
 msgid "Delete this user"
 msgstr "Ta bort den här användaren"
 
 #: src/pages/accounts/accountspage.cpp
 #, python-brace-format
-msgid ""
-"Delete user “{name}”? Their home directory and its contents will be "
-"permanently deleted. This cannot be undone."
-msgstr ""
-"Ta bort användaren ”{name}”? Dess hemkatalog och allt innehåll raderas "
-"permanent. Åtgärden går inte att ångra."
+msgid "Delete user “{name}”? Their home directory and its contents will be permanently deleted. This cannot be undone."
+msgstr "Ta bort användaren ”{name}”? Dess hemkatalog och allt innehåll raderas permanent. Åtgärden går inte att ångra."
 
-#: src/pages/accounts/accountspage.cpp src/pages/datetime/timezonedialog.cpp
+#: src/pages/accounts/accountspage.cpp src/pages/accounts/picturedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
+#: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/language/addlanguagedialog.cpp
+#: src/pages/language/chooseregiondialog.cpp
+#: src/pages/network/common/ipsettingsview.cpp
 #: src/pages/network/hotspot/hotspotpage.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/network/wlan/newnetworkdialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 #: src/pages/shortcuts/shortcutspage.cpp
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -224,6 +217,14 @@ msgstr "Kontotyp"
 msgid "Change password…"
 msgstr "Ändra lösenord…"
 
+#: src/pages/accounts/userdetailsdialog.cpp
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+#: src/pages/fingerprint/enrolldialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Done"
+msgstr "Klar"
+
 #: src/pages/accounts/userdetailsdialog.cpp src/pages/accounts/userdialogs.cpp
 msgid "Standard"
 msgstr "Standard"
@@ -255,8 +256,7 @@ msgstr "Aktuellt lösenord"
 msgid "New password"
 msgstr "Nytt lösenord"
 
-#: src/pages/accounts/userdialogs.cpp
-#: src/pages/network/hotspot/hotspotpage.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/network/hotspot/hotspotpage.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
 msgid "Password"
 msgstr "Lösenord"
@@ -392,8 +392,7 @@ msgstr "Huvudbatteri"
 msgid "Extra"
 msgstr "Extrabatteri"
 
-#. TRANSLATORS: the name of one of a computer's batteries, such as "Battery
-#. 3".
+#. TRANSLATORS: the name of one of a computer's batteries, such as "Battery 3".
 #: src/pages/battery/batterypage.cpp
 #, python-brace-format
 msgid "Battery {n}"
@@ -430,21 +429,12 @@ msgstr "Begränsa laddningen till {percent} %"
 
 #: src/pages/battery/batterypage.cpp
 #, python-brace-format
-msgid ""
-"While plugged in, charging stops at {end}% and resumes below {start}%, so "
-"the battery wears more slowly."
-msgstr ""
-"När datorn är ansluten till nätströmmen stoppas laddningen vid {end} % och "
-"återupptas när batterinivån sjunker under {start} %. Det förlänger "
-"batteriets livslängd."
+msgid "While plugged in, charging stops at {end}% and resumes below {start}%, so the battery wears more slowly."
+msgstr "När datorn är ansluten till nätströmmen stoppas laddningen vid {end} % och återupptas när batterinivån sjunker under {start} %. Det förlänger batteriets livslängd."
 
 #: src/pages/battery/batterypage.cpp
-msgid ""
-"This computer's battery controller did not keep the limit, so the battery "
-"still charges fully."
-msgstr ""
-"Batterihanteringen på den här datorn tillämpade inte gränsen, så batteriet "
-"laddas ändå fullt."
+msgid "This computer's battery controller did not keep the limit, so the battery still charges fully."
+msgstr "Batterihanteringen på den här datorn tillämpade inte gränsen, så batteriet laddas ändå fullt."
 
 #: src/pages/battery/historygraph.cpp
 msgid "Fully charged"
@@ -462,15 +452,13 @@ msgstr "Batteridrift"
 msgid "Plugged in"
 msgstr "Ansluten till nätström"
 
-#. TRANSLATORS: a weekday and a time in the graph's readout, such as "Mon 9:41
-#. AM".
+#. TRANSLATORS: a weekday and a time in the graph's readout, such as "Mon 9:41 AM".
 #: src/pages/battery/historygraph.cpp
 #, python-brace-format
 msgid "{day} {time}"
 msgstr "{day} {time}"
 
-#. TRANSLATORS: the battery state and the time in the graph's readout, such as
-#. "Charging · 9:41 AM".
+#. TRANSLATORS: the battery state and the time in the graph's readout, such as "Charging · 9:41 AM".
 #: src/pages/battery/historygraph.cpp
 #, python-brace-format
 msgid "{state} · {time}"
@@ -504,8 +492,8 @@ msgstr "Dator"
 msgid "Game controller"
 msgstr "Spelkontroll"
 
-#: src/pages/bluetooth/bluetoothdialogs.cpp
-#: src/pages/keyboard/keyboardpage.cpp src/window/pagelist.cpp
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/window/pagelist.cpp
 msgid "Keyboard"
 msgstr "Tangentbord"
 
@@ -547,8 +535,7 @@ msgctxt "device type"
 msgid "Display"
 msgstr "Skärm"
 
-#: src/pages/bluetooth/bluetoothdialogs.cpp
-#: src/pages/network/vpn/vpneditor.cpp
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/network/vpn/vpneditor.cpp
 msgid "Address"
 msgstr "Adress"
 
@@ -597,8 +584,7 @@ msgstr "Ansluten"
 msgid "Not connected"
 msgstr "Ej ansluten"
 
-#. TRANSLATORS: a device's connection and its battery level, such as
-#. "Connected · 80%".
+#. TRANSLATORS: a device's connection and its battery level, such as "Connected · 80%".
 #: src/pages/bluetooth/bluetoothpage.cpp
 #, python-brace-format
 msgid "{status} · {percent}%"
@@ -676,9 +662,7 @@ msgstr "Tidszon"
 
 #: src/pages/datetime/datetimepage.cpp
 msgid "Unable to use auto sync. Please ensure your NTP service is installed."
-msgstr ""
-"Det går inte att använda automatisk synkronisering. Se till att din NTP-"
-"tjänst är installerad."
+msgstr "Det går inte att använda automatisk synkronisering. Se till att din NTP-tjänst är installerad."
 
 #: src/pages/datetime/timezonedialog.cpp
 msgid "Search city or country"
@@ -701,8 +685,7 @@ msgstr "Ställ in"
 msgid "Click the map or search to choose a time zone"
 msgstr "Klicka på kartan eller sök för att välja en tidszon"
 
-#. TRANSLATORS: a time zone's city and its country or region, such as "Paris,
-#. France".
+#. TRANSLATORS: a time zone's city and its country or region, such as "Paris, France".
 #: src/pages/datetime/timezonedialog.cpp
 #, python-brace-format
 msgid "{city}, {region}"
@@ -883,8 +866,7 @@ msgstr "Aldrig"
 msgid "Sunset to sunrise"
 msgstr "Solnedgång till soluppgång"
 
-#: src/pages/display/displaypage.cpp
-#: src/pages/shortcuts/shortcuteditdialog.cpp
+#: src/pages/display/displaypage.cpp src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Custom"
 msgstr "Anpassad"
 
@@ -1050,33 +1032,24 @@ msgid "The sensor is busy"
 msgstr "Sensorn är upptagen"
 
 #: src/pages/fingerprint/enrolldialog.cpp
-msgid ""
-"Another program is using the fingerprint sensor. Close it and try again."
-msgstr ""
-"Ett annat program använder fingeravtryckssensorn. Stäng den och försök igen."
+msgid "Another program is using the fingerprint sensor. Close it and try again."
+msgstr "Ett annat program använder fingeravtryckssensorn. Stäng den och försök igen."
 
 #: src/pages/fingerprint/enrolldialog.cpp
 msgid "This fingerprint is already added"
 msgstr "Detta fingeravtryck har redan lagts till"
 
 #: src/pages/fingerprint/enrolldialog.cpp
-msgid ""
-"Try a different finger, or delete the fingerprint that is already stored."
-msgstr ""
-"Försök med ett annat finger eller ta bort fingeravtrycket som redan är "
-"lagrat."
+msgid "Try a different finger, or delete the fingerprint that is already stored."
+msgstr "Försök med ett annat finger eller ta bort fingeravtrycket som redan är lagrat."
 
 #: src/pages/fingerprint/enrolldialog.cpp
 msgid "The sensor is full"
 msgstr "Sensorn är full"
 
 #: src/pages/fingerprint/enrolldialog.cpp
-msgid ""
-"The fingerprint sensor has no room for another fingerprint. Delete one and "
-"try again."
-msgstr ""
-"Fingeravtryckssensorn har inte plats för ytterligare ett fingeravtryck. Ta "
-"bort en och försök igen."
+msgid "The fingerprint sensor has no room for another fingerprint. Delete one and try again."
+msgstr "Fingeravtryckssensorn har inte plats för ytterligare ett fingeravtryck. Ta bort en och försök igen."
 
 #: src/pages/fingerprint/enrolldialog.cpp
 msgid "The sensor was disconnected"
@@ -1111,11 +1084,8 @@ msgid "Adjust your grip"
 msgstr "Justera ditt grepp"
 
 #: src/pages/fingerprint/enrolldialog.cpp
-msgid ""
-"Keep lifting and resting your finger, changing its position a little each "
-"time."
-msgstr ""
-"Lyft fingret och sätt det mot sensorn igen. Flytta det lite varje gång."
+msgid "Keep lifting and resting your finger, changing its position a little each time."
+msgstr "Lyft fingret och sätt det mot sensorn igen. Flytta det lite varje gång."
 
 #: src/pages/fingerprint/enrolldialog.cpp
 msgid "Lift and rest your finger repeatedly."
@@ -1124,10 +1094,6 @@ msgstr "Lyft fingret och sätt tillbaka det upprepade gånger."
 #: src/pages/fingerprint/enrolldialog.cpp
 msgid "Add Fingerprint"
 msgstr "Lägg till fingeravtryck"
-
-#: src/pages/fingerprint/enrolldialog.cpp
-msgid "Done"
-msgstr "Klar"
 
 #: src/pages/fingerprint/enrolldialog.cpp
 msgid "Fingerprint added"
@@ -1154,11 +1120,8 @@ msgid "Add Fingerprint…"
 msgstr "Lägg till fingeravtryck..."
 
 #: src/pages/fingerprint/fingerprintpage.cpp
-msgid ""
-"The fingerprints cannot be read. Manage them from your own desktop session."
-msgstr ""
-"Fingeravtrycken går inte att läsa. Hantera dem från din egen "
-"skrivbordssession."
+msgid "The fingerprints cannot be read. Manage them from your own desktop session."
+msgstr "Fingeravtrycken går inte att läsa. Hantera dem från din egen skrivbordssession."
 
 #: src/pages/fingerprint/fingerprintpage.cpp
 msgid "Delete this fingerprint"
@@ -1167,9 +1130,7 @@ msgstr "Ta bort detta fingeravtryck"
 #: src/pages/fingerprint/fingerprintpage.cpp
 #, python-brace-format
 msgid "Delete “{name}”? You will no longer be able to use it to authenticate."
-msgstr ""
-"Ta bort ”{name}”? Du kommer inte längre att kunna använda fingeravtrycket "
-"för att autentisera dig."
+msgstr "Ta bort ”{name}”? Du kommer inte längre att kunna använda fingeravtrycket för att autentisera dig."
 
 #: src/pages/fingerprint/fingerprintpage.cpp
 msgid "The sensor is being used by another program. Try again in a moment."
@@ -1286,8 +1247,7 @@ msgid "Lock Screen"
 msgstr "Låsskärm"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
-msgid ""
-"Hot corners are managed by the Cutefish compositor, which is not running."
+msgid "Hot corners are managed by the Cutefish compositor, which is not running."
 msgstr "Aktiva hörn hanteras av Cutefish-kompositorn, som inte körs."
 
 #: src/pages/hotcorners/hotcornerspage.cpp
@@ -1307,17 +1267,10 @@ msgid "Bottom right"
 msgstr "Nederst till höger"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
-msgid ""
-"Move the pointer into a corner of the screen to run its action. Hold "
-"modifier keys while choosing an action to make the corner work only while "
-"they are held."
-msgstr ""
-"Flytta pekaren till ett skärmhörn för att utföra den tillhörande åtgärden. "
-"Håll ned modifierartangenter medan du väljer åtgärd om hörnet bara ska "
-"fungera när tangenterna hålls nedtryckta."
+msgid "Move the pointer into a corner of the screen to run its action. Hold modifier keys while choosing an action to make the corner work only while they are held."
+msgstr "Flytta pekaren till ett skärmhörn för att utföra den tillhörande åtgärden. Håll ned modifierartangenter medan du väljer åtgärd om hörnet bara ska fungera när tangenterna hålls nedtryckta."
 
-#. TRANSLATORS: the keys a hot corner needs held and its action, such as "Ctrl
-#. + Alt – Lock Screen".
+#. TRANSLATORS: the keys a hot corner needs held and its action, such as "Ctrl + Alt – Lock Screen".
 #: src/pages/hotcorners/hotcornerspage.cpp
 #, python-brace-format
 msgid "{keys} – {action}"
@@ -1369,23 +1322,12 @@ msgid "Repeat rate"
 msgstr "Upprepningshastighet"
 
 #: src/pages/keyboard/keyboardpage.cpp
-msgid ""
-"The key next to the space bar works as Command and the one beside it as "
-"Option, on any keyboard: Command+C copies, Command+Tab switches windows, "
-"Command+Q quits. The shortcuts can be changed in Keyboard Shortcuts."
-msgstr ""
-"Tangenten bredvid mellanslagstangenten fungerar som Kommando och nästa "
-"tangent som Alternativ på alla tangentbord: Kommando+C kopierar, "
-"Kommando+Tab växlar fönster och Kommando+Q avslutar programmet. Du kan ändra"
-" genvägarna under Kortkommandon."
+msgid "The key next to the space bar works as Command and the one beside it as Option, on any keyboard: Command+C copies, Command+Tab switches windows, Command+Q quits. The shortcuts can be changed in Keyboard Shortcuts."
+msgstr "Tangenten bredvid mellanslagstangenten fungerar som Kommando och nästa tangent som Alternativ på alla tangentbord: Kommando+C kopierar, Kommando+Tab växlar fönster och Kommando+Q avslutar programmet. Du kan ändra genvägarna under Kortkommandon."
 
 #: src/pages/keyboard/keyboardpage.cpp
-msgid ""
-"Ctrl is the shortcut key and Alt switches windows. The shortcuts can be "
-"changed in Keyboard Shortcuts."
-msgstr ""
-"Ctrl är genvägsknappen och Alt växlar fönster. Du kan ändra genvägarna under"
-" Kortkommandon."
+msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be changed in Keyboard Shortcuts."
+msgstr "Ctrl är genvägsknappen och Alt växlar fönster. Du kan ändra genvägarna under Kortkommandon."
 
 #: src/pages/keyboard/layoutpage.cpp
 msgid "No layouts found"
@@ -1476,12 +1418,8 @@ msgid "Add language…"
 msgstr "Lägg till språk..."
 
 #: src/pages/language/languagepage.cpp
-msgid ""
-"Drag a language to the top to make it the system language. Right-click a "
-"language to remove it."
-msgstr ""
-"Dra ett språk till toppen för att göra det till systemspråk. Högerklicka på "
-"ett språk för att ta bort det."
+msgid "Drag a language to the top to make it the system language. Right-click a language to remove it."
+msgstr "Dra ett språk till toppen för att göra det till systemspråk. Högerklicka på ett språk för att ta bort det."
 
 #: src/pages/language/languagepage.cpp
 msgid "Region"
@@ -1500,12 +1438,8 @@ msgid "Temperature"
 msgstr "Temperatur"
 
 #: src/pages/language/languagepage.cpp
-msgid ""
-"Applications that are already open may use the new region after they "
-"restart."
-msgstr ""
-"Program som redan är öppna kan använda den nya regionen efter att de startat"
-" om."
+msgid "Applications that are already open may use the new region after they restart."
+msgstr "Program som redan är öppna kan använda den nya regionen efter att de startat om."
 
 #: src/pages/language/languagepage.cpp
 msgid "Format preview"
@@ -1540,6 +1474,10 @@ msgid "Menu Bar"
 msgstr "Menyraden"
 
 #: src/pages/menubar/menubarpage.cpp
+msgid "Show menu bar background"
+msgstr "Visa menyradens bakgrund"
+
+#: src/pages/menubar/menubarpage.cpp
 msgid "Menu Bar Controls"
 msgstr "Menyradens kontroller"
 
@@ -1572,6 +1510,10 @@ msgid "IP Settings"
 msgstr "IP-inställningar"
 
 #: src/pages/network/common/detailsdialog.cpp
+msgid "Wi-Fi type"
+msgstr "Wi-Fi-typ"
+
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
 msgid "Security"
 msgstr "Säkerhet"
@@ -1579,10 +1521,6 @@ msgstr "Säkerhet"
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Signal"
 msgstr "Signal"
-
-#: src/pages/network/common/detailsdialog.cpp
-msgid "Wi-Fi type"
-msgstr "Wi-Fi-typ"
 
 #: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
@@ -1684,26 +1622,16 @@ msgstr "Aktivera Wi-Fi-surfzon?"
 
 #: src/pages/network/hotspot/hotspotpage.cpp
 #, python-brace-format
-msgid ""
-"Turning on the hotspot will disconnect from “{network}”, and you will not "
-"have access to the internet it provides."
-msgstr ""
-"Om du aktiverar surfzonen kopplas du från ”{network}” och förlorar åtkomsten"
-" till dess internetanslutning."
+msgid "Turning on the hotspot will disconnect from “{network}”, and you will not have access to the internet it provides."
+msgstr "Om du aktiverar surfzonen kopplas du från ”{network}” och förlorar åtkomsten till dess internetanslutning."
 
 #: src/pages/network/hotspot/hotspotpage.cpp
 msgid "Turn on"
 msgstr "Slå på"
 
 #: src/pages/network/hotspot/hotspotpage.cpp
-msgid ""
-"Share this computer's internet connection by creating a Wi-Fi network other "
-"devices can join. The connection to share must come from a source other than"
-" Wi-Fi."
-msgstr ""
-"Dela datorns internetanslutning genom att skapa ett Wi-Fi-nätverk som andra "
-"enheter kan ansluta till. Internetanslutningen som delas måste komma från en"
-" annan källa än Wi-Fi."
+msgid "Share this computer's internet connection by creating a Wi-Fi network other devices can join. The connection to share must come from a source other than Wi-Fi."
+msgstr "Dela datorns internetanslutning genom att skapa ett Wi-Fi-nätverk som andra enheter kan ansluta till. Internetanslutningen som delas måste komma från en annan källa än Wi-Fi."
 
 #: src/pages/network/hotspot/hotspotpage.cpp
 msgid "Turn on Wi-Fi to use the hotspot."
@@ -1715,12 +1643,8 @@ msgstr "Systemreglerna tillåter inte att datorn används som surfzon."
 
 #: src/pages/network/hotspot/hotspotpage.cpp
 #, python-brace-format
-msgid ""
-"Other devices can join “{network}” with the password below. Turn off the "
-"hotspot to use Wi-Fi on this computer."
-msgstr ""
-"Andra enheter kan ansluta till ”{network}” med lösenordet nedan. Stäng av "
-"surfzonen för att använda Wi-Fi på den här datorn."
+msgid "Other devices can join “{network}” with the password below. Turn off the hotspot to use Wi-Fi on this computer."
+msgstr "Andra enheter kan ansluta till ”{network}” med lösenordet nedan. Stäng av surfzonen för att använda Wi-Fi på den här datorn."
 
 #: src/pages/network/hotspot/hotspotpage.cpp
 msgid "Network name cannot be empty."
@@ -1976,12 +1900,8 @@ msgid "Importing…"
 msgstr "Importerar..."
 
 #: src/pages/network/vpn/vpnpage.cpp
-msgid ""
-"Import the configuration file your VPN provider gives you, such as an "
-"OpenVPN .ovpn or a WireGuard .conf file."
-msgstr ""
-"Importera konfigurationsfilen som din VPN-leverantör ger dig, till exempel "
-"en OpenVPN .ovpn- eller en WireGuard .conf-fil."
+msgid "Import the configuration file your VPN provider gives you, such as an OpenVPN .ovpn or a WireGuard .conf file."
+msgstr "Importera konfigurationsfilen som din VPN-leverantör ger dig, till exempel en OpenVPN .ovpn- eller en WireGuard .conf-fil."
 
 #. TRANSLATORS: a Wi-Fi network's security: none, anyone can join.
 #: src/pages/network/wlan/newnetworkdialog.cpp
@@ -2014,11 +1934,8 @@ msgid "Username"
 msgstr "Användarnamn"
 
 #: src/pages/network/wlan/newnetworkdialog.cpp
-msgid ""
-"This network signs in with a certificate, which can't be set up here yet."
-msgstr ""
-"Det här nätverket loggar in med ett certifikat, som inte kan konfigureras "
-"här ännu."
+msgid "This network signs in with a certificate, which can't be set up here yet."
+msgstr "Det här nätverket loggar in med ett certifikat, som inte kan konfigureras här ännu."
 
 #: src/pages/network/wlan/newnetworkdialog.cpp
 msgid "Join"
@@ -2057,12 +1974,8 @@ msgid "Applications appear here after they send a notification."
 msgstr "Program visas här när de har skickat en avisering."
 
 #: src/pages/notifications/notificationspage.cpp
-msgid ""
-"Notifications that skip the banner still go to the Notification Center. "
-"Turned off, they are dropped."
-msgstr ""
-"Aviseringar utan banderoll visas ändå i aviseringscentret. Om aviseringar "
-"stängs av tas de bort."
+msgid "Notifications that skip the banner still go to the Notification Center. Turned off, they are dropped."
+msgstr "Aviseringar utan banderoll visas ändå i aviseringscentret. Om aviseringar stängs av tas de bort."
 
 #: src/pages/notifications/notificationspage.cpp
 msgid "Banners"
@@ -2133,8 +2046,7 @@ msgstr "Stäng av skärmen när den är inaktiv"
 
 #: src/pages/power/powerpage.cpp
 msgid "Prevent automatic sleeping on power adapter when the display is off"
-msgstr ""
-"Förhindra viloläge när nätadaptern är ansluten och skärmen är avstängd."
+msgstr "Förhindra viloläge när nätadaptern är ansluten och skärmen är avstängd."
 
 #: src/pages/power/powerpage.cpp
 msgid "Prevent automatic sleeping when the display is off"
@@ -2149,9 +2061,7 @@ msgid "Computer control"
 msgstr "Datorstyrning"
 
 #: src/pages/privacy/privacypage.cpp
-msgid ""
-"Computer control is managed by the Cutefish compositor, which is not "
-"running."
+msgid "Computer control is managed by the Cutefish compositor, which is not running."
 msgstr "Datorstyrning hanteras av Cutefish-kompositorn, som inte körs."
 
 #: src/pages/privacy/privacypage.cpp
@@ -2159,14 +2069,8 @@ msgid "No apps are allowed to control this computer without asking."
 msgstr "Inga appar får styra den här datorn utan att fråga."
 
 #: src/pages/privacy/privacypage.cpp
-msgid ""
-"An app you always allow can let its agent see the screen and use the pointer"
-" and keyboard without asking first. The Stop button in the menu bar still "
-"shows while it is in control."
-msgstr ""
-"Ett program som du alltid tillåter kan låta sin agent se skärmen och använda"
-" pekaren och tangentbordet utan att fråga först. Stoppknappen visas i "
-"menyraden så länge programmet styr datorn."
+msgid "An app you always allow can let its agent see the screen and use the pointer and keyboard without asking first. The Stop button in the menu bar still shows while it is in control."
+msgstr "Ett program som du alltid tillåter kan låta sin agent se skärmen och använda pekaren och tangentbordet utan att fråga först. Stoppknappen visas i menyraden så länge programmet styr datorn."
 
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Press the new shortcut…"
@@ -2509,15 +2413,11 @@ msgstr "Denna genväg används redan av \"{action}\"."
 #: src/pages/shortcuts/shortcutsmodel.cpp
 #, python-brace-format
 msgid "This shortcut is used by “{action}”. Press it again to reassign it."
-msgstr ""
-"Denna genväg används av \"{action}\". Tryck på den igen för att tilldela den"
-" igen."
+msgstr "Denna genväg används av \"{action}\". Tryck på den igen för att tilldela den igen."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Include Control, Option or Command, or use a function key."
-msgstr ""
-"Inkludera Kontroll, Alternativ eller Kommando, eller använd en "
-"funktionstangent."
+msgstr "Inkludera Kontroll, Alternativ eller Kommando, eller använd en funktionstangent."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Include Ctrl, Alt or Meta, or use a function key."
@@ -2525,14 +2425,11 @@ msgstr "Inkludera Ctrl, Alt eller Meta, eller använd en funktionstangent."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Shift cannot be the only modifier. Add Control, Option or Command."
-msgstr ""
-"Shift kan inte vara den enda modifieraren. Lägg till kontroll, alternativ "
-"eller kommando."
+msgstr "Shift kan inte vara den enda modifieraren. Lägg till kontroll, alternativ eller kommando."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Shift cannot be the only modifier. Add Ctrl, Alt or Meta."
-msgstr ""
-"Shift kan inte vara den enda modifieraren. Lägg till Ctrl, Alt eller Meta."
+msgstr "Shift kan inte vara den enda modifieraren. Lägg till Ctrl, Alt eller Meta."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "This key cannot be used in a shortcut."
@@ -2543,26 +2440,16 @@ msgid "This action already has the maximum of five shortcuts."
 msgstr "Den här åtgärden har redan fem genvägar, vilket är maxantalet."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
-msgid ""
-"Shortcuts without both Control and Command may be intercepted before "
-"applications see them. Press it again to keep it."
-msgstr ""
-"Genvägar utan både Ctrl och Kommando kan fångas upp innan programmen ser "
-"dem. Tryck igen för att behålla genvägen."
+msgid "Shortcuts without both Control and Command may be intercepted before applications see them. Press it again to keep it."
+msgstr "Genvägar utan både Ctrl och Kommando kan fångas upp innan programmen ser dem. Tryck igen för att behålla genvägen."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
-msgid ""
-"Shortcuts without Meta may be intercepted before applications see them. "
-"Press it again to keep it."
-msgstr ""
-"Genvägar utan Meta kan fångas upp innan programmen ser dem. Tryck igen för "
-"att behålla genvägen."
+msgid "Shortcuts without Meta may be intercepted before applications see them. Press it again to keep it."
+msgstr "Genvägar utan Meta kan fångas upp innan programmen ser dem. Tryck igen för att behålla genvägen."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
-msgid ""
-"Some default shortcuts are in use by other actions and were not restored."
-msgstr ""
-"Vissa standardgenvägar används av andra åtgärder och har inte återställts."
+msgid "Some default shortcuts are in use by other actions and were not restored."
+msgstr "Vissa standardgenvägar används av andra åtgärder och har inte återställts."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "This shortcut no longer exists."
@@ -2573,9 +2460,7 @@ msgid "The shortcut could not be changed."
 msgstr "Genvägen kunde inte ändras."
 
 #: src/pages/shortcuts/shortcutspage.cpp
-msgid ""
-"Keyboard shortcuts are managed by the Cutefish compositor, which is not "
-"running."
+msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
 msgstr "Kortkommandon hanteras av Cutefish-kompositorn, som inte körs."
 
 #: src/pages/shortcuts/shortcutspage.cpp
@@ -2583,26 +2468,16 @@ msgid "Restore all defaults"
 msgstr "Återställ alla standardinställningar"
 
 #: src/pages/shortcuts/shortcutspage.cpp
-msgid ""
-"Click a system shortcut to change it. Shortcuts with both Control and "
-"Command are the safest choice: applications never get them."
-msgstr ""
-"Klicka på ett systemkortkommando för att ändra det. Kortkommandon med både "
-"Ctrl och Kommando är säkrast eftersom program aldrig fångar upp dem."
+msgid "Click a system shortcut to change it. Shortcuts with both Control and Command are the safest choice: applications never get them."
+msgstr "Klicka på ett systemkortkommando för att ändra det. Kortkommandon med både Ctrl och Kommando är säkrast eftersom program aldrig fångar upp dem."
 
 #: src/pages/shortcuts/shortcutspage.cpp
-msgid ""
-"Click a system shortcut to change it. Shortcuts with Meta are the safest "
-"choice: applications never use them."
-msgstr ""
-"Klicka på ett systemkortkommando för att ändra det. Kortkommandon med Meta "
-"är säkrast eftersom program aldrig använder dem."
+msgid "Click a system shortcut to change it. Shortcuts with Meta are the safest choice: applications never use them."
+msgstr "Klicka på ett systemkortkommando för att ändra det. Kortkommandon med Meta är säkrast eftersom program aldrig använder dem."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Every shortcut goes back to its default. Your changes will be lost."
-msgstr ""
-"Alla kortkommandon återställs till standardvärdena. Dina ändringar går "
-"förlorade."
+msgstr "Alla kortkommandon återställs till standardvärdena. Dina ändringar går förlorade."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore"
@@ -2625,12 +2500,8 @@ msgid "Restart Now?"
 msgstr "Starta om nu?"
 
 #: src/pages/softwareupdate/softwareupdatepage.cpp
-msgid ""
-"The applications close and the computer starts again, which finishes "
-"installing the updates. Save your work first."
-msgstr ""
-"Programmen stängs och datorn startas om för att slutföra installationen av "
-"uppdateringarna. Spara ditt arbete först."
+msgid "The applications close and the computer starts again, which finishes installing the updates. Save your work first."
+msgstr "Programmen stängs och datorn startas om för att slutföra installationen av uppdateringarna. Spara ditt arbete först."
 
 #. TRANSLATORS: the button that restarts the computer.
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -2819,8 +2690,7 @@ msgstr "Pekskärm"
 msgid "Add wallpaper"
 msgstr "Lägg till bakgrundsbild"
 
-#. TRANSLATORS: the number of wallpapers after a section's title, such as
-#. "(12)".
+#. TRANSLATORS: the number of wallpapers after a section's title, such as "(12)".
 #: src/pages/wallpaper/wallpapergrid.cpp
 #, python-brace-format
 msgid "({count})"
@@ -2900,11 +2770,8 @@ msgid "taskbar, position, size, auto hide, glass effect"
 msgstr "aktivitetsfält; position; storlek; dölj automatiskt; glaseffekt;"
 
 #: src/window/pagelist.cpp
-msgid ""
-"monitor, screen, resolution, refresh rate, scaling, brightness, rotation"
-msgstr ""
-"bildskärm; skärm; upplösning; uppdateringsfrekvens; skalning; ljusstyrka; "
-"rotation;"
+msgid "monitor, screen, resolution, refresh rate, scaling, brightness, rotation"
+msgstr "bildskärm; skärm; upplösning; uppdateringsfrekvens; skalning; ljusstyrka; rotation;"
 
 #: src/window/pagelist.cpp
 msgid "top bar, controls, Wi-Fi, Bluetooth, battery, sound, volume"
@@ -2931,11 +2798,8 @@ msgid "energy, performance, power saving, sleep, turn off display"
 msgstr "energi; prestanda; energisparläge; viloläge; stäng av skärmen;"
 
 #: src/window/pagelist.cpp
-msgid ""
-"fingerprint reader, sensor, biometrics, unlock, authenticate, scan, finger"
-msgstr ""
-"fingeravtrycksläsare; sensor; biometri; lås upp; autentisera; skanna; "
-"finger;"
+msgid "fingerprint reader, sensor, biometrics, unlock, authenticate, scan, finger"
+msgstr "fingeravtrycksläsare; sensor; biometri; lås upp; autentisera; skanna; finger;"
 
 #: src/window/pagelist.cpp
 msgid "accounts, password, login, administrator, avatar"
@@ -2950,11 +2814,8 @@ msgid "pointer speed, acceleration, natural scrolling, left-handed"
 msgstr "pekarhastighet; acceleration; naturlig rullning; vänsterhänt;"
 
 #: src/window/pagelist.cpp
-msgid ""
-"trackpad, tap to click, natural scrolling, secondary click, pointer speed"
-msgstr ""
-"styrplatta; tryck för att klicka; naturlig rullning; sekundärklick; "
-"pekarhastighet;"
+msgid "trackpad, tap to click, natural scrolling, secondary click, pointer speed"
+msgstr "styrplatta; tryck för att klicka; naturlig rullning; sekundärklick; pekarhastighet;"
 
 #: src/window/pagelist.cpp
 msgid "touch, touch screen, touch panel"
@@ -2965,12 +2826,8 @@ msgid "system, version, kernel, processor, memory, storage, hardware"
 msgstr "system; version; kärna; processor; minne; lagring; maskinvara;"
 
 #: src/window/pagelist.cpp
-msgid ""
-"region, locale, system language, country, formats, first day of week, "
-"measurement system, temperature"
-msgstr ""
-"region; språkinställningar; systemspråk; land; format; veckans första dag; "
-"måttenhetssystem; temperatur;"
+msgid "region, locale, system language, country, formats, first day of week, measurement system, temperature"
+msgstr "region; språkinställningar; systemspråk; land; format; veckans första dag; måttenhetssystem; temperatur;"
 
 #: src/window/pagelist.cpp
 msgid "clock, time zone, 24-hour time, NTP, sync"
@@ -2998,9 +2855,7 @@ msgstr "internetdelning; dela internet; åtkomstpunkt; Wi-Fi; trådlöst;"
 
 #: src/window/pagelist.cpp
 msgid "general font, fixed font, font size, anti-aliasing, hinting"
-msgstr ""
-"allmänt teckensnitt; fast teckensnitt; teckenstorlek; kantutjämning; "
-"hintning;"
+msgstr "allmänt teckensnitt; fast teckensnitt; teckenstorlek; kantutjämning; hintning;"
 
 #: src/window/pagelist.cpp
 msgid "icons"
