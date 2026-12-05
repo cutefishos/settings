@@ -17,6 +17,7 @@
 #include "ui/label.h"
 #include "ui/layout.h"
 #include "ui/painter.h"
+#include "ui/text_field.h"
 #include "ui/cell_layout.h"
 #include "ui/theme.h"
 #include "widgets/card.h"
@@ -31,6 +32,7 @@ namespace settings {
 
 static constexpr double kDialogWidth = 440;
 static constexpr double kRecorderHeight = 48;
+static constexpr double kFieldWidth = 260;
 
 static uint32_t compositorModifiers(uint32_t modifiers)
 {
@@ -176,8 +178,22 @@ ShortcutEditDialog::ShortcutEditDialog(SettingsWindow& parent, ShortcutsModel& m
     : FormDialog(parent, model.descriptionFor(action), kDialogWidth)
     , m_model(model)
     , m_action(std::move(action))
+    , m_custom(ShortcutsModel::isCustomId(m_action))
 {
     ColumnLayout* column = content();
+    if (m_custom) {
+        Card* fields = column->addChild<Card>(Card::Style::List);
+        m_nameRow = fields->addChild<TextFieldRow>(tr("Name"), kFieldWidth);
+        m_nameRow->setName("shortcutdialog:name");
+        m_nameRow->field()->setPlaceholder(tr("Custom shortcut"));
+        m_commandRow = fields->addChild<TextFieldRow>(tr("Command"), kFieldWidth);
+        m_commandRow->setName("shortcutdialog:command");
+        m_commandRow->field()->setPlaceholder(tr("Required"));
+        if (const ShortcutsModel::CustomShortcut* shortcut = m_model.customShortcut(m_action)) {
+            m_nameRow->field()->setText(shortcut->name);
+            m_commandRow->field()->setText(shortcut->command);
+        }
+    }
     m_empty = column->addChild<Card>();
     m_noShortcut = m_empty->addChild<Label>(tr("No shortcut. Add one below."));
     m_noShortcut->setWrap(true);
@@ -201,12 +217,25 @@ ShortcutEditDialog::ShortcutEditDialog(SettingsWindow& parent, ShortcutsModel& m
         m_messageIsWarning = true;
         update();
     };
+    if (m_custom) {
+        m_delete = buttons->addChild<DialogButton>(tr("Delete"));
+        m_delete->setName("shortcutdialog:delete");
+        m_delete->setDestructive(true);
+        m_delete->onClicked = [this] {
+            stopRecording();
+            m_deleted = true;
+            m_model.removeCustomShortcut(m_action);
+            requestClose();
+        };
+    }
     buttons->addChild<View>()->setLayoutHints({.fillWidth = true});
     DialogButton* done = buttons->addChild<DialogButton>(tr("Done"));
     done->onClicked = [this] { requestClose(); };
 
     onClosed = [this] {
         stopRecording();
+        if (m_custom && !m_deleted)
+            saveCustom();
         if (onFinished)
             onFinished();
     };
@@ -219,8 +248,32 @@ ShortcutEditDialog::~ShortcutEditDialog()
     stopRecording();
 }
 
+void ShortcutEditDialog::saveCustom()
+{
+    const ShortcutsModel::CustomShortcut* shortcut = m_model.customShortcut(m_action);
+    if (!shortcut)
+        return;
+    const std::string name = m_nameRow->field()->text();
+    const std::string command = m_commandRow->field()->text();
+    if (m_discardIfEmpty && command.empty() && !shortcut->accelerator) {
+        m_model.removeCustomShortcut(m_action);
+        return;
+    }
+    if (name != shortcut->name || command != shortcut->command)
+        m_model.updateCustomShortcut(m_action, name, command);
+}
+
 void ShortcutEditDialog::refresh()
 {
+    if (m_custom) {
+        const ShortcutsModel::CustomShortcut* shortcut = m_model.customShortcut(m_action);
+        m_accelerators.clear();
+        if (shortcut && shortcut->accelerator)
+            m_accelerators.push_back(*shortcut->accelerator);
+        m_isDefault = true;
+        update();
+        return;
+    }
     const ShortcutsModel::Action* action = m_model.action(m_action);
     m_accelerators = action ? action->accelerators : std::vector<ShortcutsModel::Accelerator>();
     m_isDefault = action ? action->isDefault() : true;
@@ -259,7 +312,8 @@ void ShortcutEditDialog::update()
             Button* remove = row->addContent<Button>(tr("Remove"));
             remove->onClicked = [this, accelerator] {
                 const ShortcutsModel::Result result =
-                        m_model.removeAccelerator(m_action, accelerator.keysym, accelerator.modifiers);
+                        m_custom ? m_model.clearCustomAccelerator(m_action)
+                                 : m_model.removeAccelerator(m_action, accelerator.keysym, accelerator.modifiers);
                 m_message = result.message;
                 m_messageIsWarning = false;
                 update();
@@ -274,9 +328,11 @@ void ShortcutEditDialog::update()
     m_messageLabel->setText(m_message);
     m_messageLabel->setColor(m_messageIsWarning ? ColorRecipe(ColorId::Text) : ColorRecipe(accent::red));
 
-    m_add->setEnabled(!m_recording && m_accelerators.size() < 5);
+    m_add->setEnabled(!m_recording && m_accelerators.size() < (m_custom ? 1u : 5u));
     m_restore->setVisible(!m_isDefault);
     m_restore->setEnabled(!m_recording);
+    if (m_delete)
+        m_delete->setEnabled(!m_recording);
 }
 
 void ShortcutEditDialog::startRecording(std::optional<ShortcutsModel::Accelerator> replacing)
@@ -338,10 +394,15 @@ void ShortcutEditDialog::keyReleased(const KeyEvent& event)
 void ShortcutEditDialog::submit(uint32_t keycode, uint32_t keysym, uint32_t modifiers, std::vector<std::string> parts)
 {
     m_pendingParts = std::move(parts);
-    const ShortcutsModel::Result result =
-            m_replacing ? m_model.replaceAccelerator(m_action, m_replacing->keysym, m_replacing->modifiers, keycode,
-                                                     keysym, modifiers)
-                        : m_model.addAccelerator(m_action, keycode, keysym, modifiers);
+    ShortcutsModel::Result result;
+    if (m_custom) {
+        result = m_model.setCustomAccelerator(m_action, keycode, keysym, modifiers);
+    } else if (m_replacing) {
+        result = m_model.replaceAccelerator(m_action, m_replacing->keysym, m_replacing->modifiers, keycode, keysym,
+                                            modifiers);
+    } else {
+        result = m_model.addAccelerator(m_action, keycode, keysym, modifiers);
+    }
     if (result.result == "success") {
         m_message.clear();
         stopRecording();

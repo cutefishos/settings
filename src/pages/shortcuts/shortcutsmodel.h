@@ -4,6 +4,7 @@
 #pragma once
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -59,6 +60,15 @@ public:
         bool isDefault() const { return accelerators == defaults; }
     };
 
+    // One the user made: a shell command line run by its key.
+    struct CustomShortcut
+    {
+        std::string id;
+        std::string name;
+        std::string command;
+        std::optional<Accelerator> accelerator;
+    };
+
     // "success" and "restore-success-with-conflicts" mean the change was made.
     struct Result
     {
@@ -85,7 +95,20 @@ public:
     // The actions the compositor can perform, in the page's order.
     const std::vector<Action>& actions() const { return m_actions; }
     const Action* action(const std::string& name) const;
+    // An action's description, or a custom shortcut's name.
     std::string descriptionFor(const std::string& action) const;
+
+    // The user's own shortcuts, in the order they were made.
+    const std::vector<CustomShortcut>& customShortcuts() const { return m_customShortcuts; }
+    const CustomShortcut* customShortcut(const std::string& id) const;
+    static bool isCustomId(const std::string& id);
+    // The new shortcut's id; empty when the service would not make it.
+    std::string addCustomShortcut(const std::string& name, const std::string& command);
+    Result updateCustomShortcut(const std::string& id, const std::string& name, const std::string& command);
+    Result removeCustomShortcut(const std::string& id);
+    // A custom shortcut has one key: setting it replaces the old one.
+    Result setCustomAccelerator(const std::string& id, uint32_t keycode, uint32_t keysym, uint32_t modifiers);
+    Result clearCustomAccelerator(const std::string& id);
 
     Result addAccelerator(const std::string& action, uint32_t keycode, uint32_t keysym, uint32_t modifiers);
     Result replaceAccelerator(const std::string& action, uint32_t oldKeysym, uint32_t oldModifiers, uint32_t keycode,
@@ -125,6 +148,7 @@ private:
     CompositorService m_service;
     cutefish::base::Subscription m_serviceChanged;
     std::vector<Action> m_actions;
+    std::vector<CustomShortcut> m_customShortcuts;
     bool m_hasCustomAccelerators = false;
     bool m_commandKeys = false;
 };

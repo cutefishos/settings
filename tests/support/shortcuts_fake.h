@@ -31,6 +31,10 @@ struct FakeShortcuts
     std::string maximize = "[" + accelerator(0x3d, "equal", "=", 4) + "," + accelerator(0xff52, "Up", "", 8) + "]";
     std::string maximizeDefaults = maximize;
     std::string lock = "[" + accelerator(0x6c, "l", "L", 8) + "]";
+    std::string custom = "[{\"id\":\"custom-1\",\"name\":\"Terminal\",\"command\":\"cutefish-terminal\","
+                         "\"accelerators\":["
+            + accelerator(0x74, "t", "T", 12, "")
+            + "]},{\"id\":\"custom-2\",\"name\":\"\",\"command\":\"\",\"accelerators\":[]}]";
     std::vector<std::string> calls;
     std::string nextResult = "{\"result\":\"success\"}";
     // On the service thread only.
@@ -54,7 +58,8 @@ struct FakeShortcuts
         return "{\"actions\":[{\"name\":\"lock-screen\",\"accelerators\":" + lock + ",\"defaults\":" + lock
                 + "},{\"name\":\"toggle-maximized\",\"accelerators\":" + maximize
                 + ",\"defaults\":" + maximizeDefaults
-                + "},{\"name\":\"not-a-cutefish-action\",\"accelerators\":[],\"defaults\":[]}]}";
+                + "},{\"name\":\"not-a-cutefish-action\",\"accelerators\":[],\"defaults\":[]}],\"custom\":"
+                + custom + "}";
     }
 };
 
@@ -106,6 +111,33 @@ inline std::shared_ptr<void> serveShortcuts(cutefish::base::dbus::Connection& bu
     object->addMethod("hasCustomAccelerators", [&fake] {
         std::lock_guard guard(fake.mutex);
         return fake.maximize != fake.maximizeDefaults;
+    });
+    object->addMethod("addCustomShortcut", [&fake](const std::string& name, const std::string& command) {
+        fake.record("add-custom " + name + " " + command);
+        return std::string("{\"id\":\"custom-3\",\"result\":\"success\"}");
+    });
+    object->addMethod("updateCustomShortcut",
+                      [&fake](const std::string& id, const std::string& name, const std::string& command) {
+                          fake.record("update-custom " + id + " " + name + " " + command);
+                          std::lock_guard guard(fake.mutex);
+                          return fake.nextResult;
+                      });
+    object->addMethod("removeCustomShortcut", [&fake](const std::string& id) {
+        fake.record("remove-custom " + id);
+        std::lock_guard guard(fake.mutex);
+        return fake.nextResult;
+    });
+    object->addMethod("setCustomShortcutAccelerator",
+                      [&fake](const std::string& id, uint32_t keycode, uint32_t keysym, uint32_t modifiers) {
+                          fake.record("set-custom " + id + " " + std::to_string(keycode) + " " + std::to_string(keysym)
+                                      + " " + std::to_string(modifiers));
+                          std::lock_guard guard(fake.mutex);
+                          return fake.nextResult;
+                      });
+    object->addMethod("clearCustomShortcutAccelerator", [&fake](const std::string& id) {
+        fake.record("clear-custom " + id);
+        std::lock_guard guard(fake.mutex);
+        return fake.nextResult;
     });
     object->addSignal("acceleratorsChanged", "");
     object->publish();
