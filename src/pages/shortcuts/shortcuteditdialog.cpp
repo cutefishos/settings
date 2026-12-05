@@ -131,6 +131,12 @@ ShortcutEditDialog::ShortcutEditDialog(SettingsWindow& parent, ShortcutsModel& m
     m_recorder->setLayoutHints({.fillWidth = true});
     m_messageLabel = column->addChild<Footnote>();
     m_messageLabel->setName("shortcutdialog:message");
+    const ShortcutsModel::Action* current = m_model.action(m_action);
+    m_custom = current && current->custom;
+    if (m_custom) {
+        m_command = column->addChild<Footnote>();
+        m_command->setName("shortcutdialog:command");
+    }
 
     RowLayout* buttons = addButtonRow();
     buttons->setLayoutHints({.fillWidth = true});
@@ -144,6 +150,31 @@ ShortcutEditDialog::ShortcutEditDialog(SettingsWindow& parent, ShortcutsModel& m
         m_messageIsWarning = true;
         update();
     };
+    m_restore->setVisible(!m_custom);
+    if (m_custom) {
+        DialogButton* editCommand = buttons->addChild<DialogButton>(tr("Edit…"));
+        editCommand->setName("shortcutdialog:editCommand");
+        editCommand->onClicked = [this] {
+            const std::string action = m_action;
+            const auto edit = onEditCommand;
+            requestClose();
+            if (edit)
+                edit(action);
+        };
+        DialogButton* remove = buttons->addChild<DialogButton>(tr("Delete"));
+        remove->setName("shortcutdialog:delete");
+        remove->setDestructive(true);
+        remove->onClicked = [this] {
+            const ShortcutsModel::Result result = m_model.removeCustomCommand(m_action);
+            if (result.result != "success") {
+                m_message = result.message;
+                m_messageIsWarning = true;
+                update();
+                return;
+            }
+            requestClose();
+        };
+    }
     buttons->addChild<View>()->setLayoutHints({.fillWidth = true});
     DialogButton* done = buttons->addChild<DialogButton>(tr("Done"));
     done->onClicked = [this] { requestClose(); };
@@ -218,7 +249,12 @@ void ShortcutEditDialog::update()
     m_messageLabel->setColor(m_messageIsWarning ? ColorRecipe(ColorId::Text) : ColorRecipe(accent::red));
 
     m_add->setEnabled(!m_recording && m_accelerators.size() < 5);
-    m_restore->setVisible(!m_isDefault);
+    m_restore->setVisible(!m_custom && !m_isDefault);
+    if (m_command) {
+        const ShortcutsModel::Action* action = m_model.action(m_action);
+        m_command->setText(action ? cutefish::i18n::format(tr("Runs: {command}"), {{"command", action->command}})
+                                  : std::string());
+    }
     m_restore->setEnabled(!m_recording);
 }
 

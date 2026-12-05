@@ -44,6 +44,8 @@ public:
 
     // After the dialog closed.
     std::function<void()> onFinished;
+    // A custom shortcut's "Edit…": change its name and command.
+    std::function<void(const std::string& action)> onEditCommand;
 
 private:
     void refresh();
@@ -72,6 +74,8 @@ private:
     Footnote* m_messageLabel;
     cutefish::ui::DialogButton* m_add;
     cutefish::ui::DialogButton* m_restore;
+    Footnote* m_command = nullptr;
+    bool m_custom = false;
 };
 
 } // namespace settings

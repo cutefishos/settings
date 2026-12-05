@@ -31,6 +31,10 @@ struct FakeShortcuts
     std::string maximize = "[" + accelerator(0x3d, "equal", "=", 4) + "," + accelerator(0xff52, "Up", "", 8) + "]";
     std::string maximizeDefaults = maximize;
     std::string lock = "[" + accelerator(0x6c, "l", "L", 8) + "]";
+    // The custom shortcut in the first slot: its name and command; none
+    // while the command is empty.
+    std::string customName;
+    std::string customCommand;
     std::vector<std::string> calls;
     std::string nextResult = "{\"result\":\"success\"}";
     // On the service thread only.
@@ -51,10 +55,14 @@ struct FakeShortcuts
     std::string accelerators()
     {
         std::lock_guard guard(mutex);
+        const std::string custom = customCommand.empty()
+                ? std::string()
+                : ",{\"name\":\"custom-0\",\"accelerators\":[],\"defaults\":[],\"custom\":{\"command\":\""
+                        + customCommand + "\",\"name\":\"" + customName + "\"}}";
         return "{\"actions\":[{\"name\":\"lock-screen\",\"accelerators\":" + lock + ",\"defaults\":" + lock
                 + "},{\"name\":\"toggle-maximized\",\"accelerators\":" + maximize
                 + ",\"defaults\":" + maximizeDefaults
-                + "},{\"name\":\"not-a-cutefish-action\",\"accelerators\":[],\"defaults\":[]}]}";
+                + "},{\"name\":\"not-a-cutefish-action\",\"accelerators\":[],\"defaults\":[]}" + custom + "]}";
     }
 };
 
@@ -96,6 +104,33 @@ inline std::shared_ptr<void> serveShortcuts(cutefish::base::dbus::Connection& bu
         fake.record("restore-all");
         std::lock_guard guard(fake.mutex);
         return fake.nextResult;
+    });
+    object->addMethod("setCustomCommand", [&fake](const std::string& action, const std::string& name,
+                                                  const std::string& command) {
+        fake.record("set-custom " + action + " " + name + " " + command);
+        std::string result;
+        {
+            std::lock_guard guard(fake.mutex);
+            if (fake.nextResult != "{\"result\":\"success\"}")
+                return fake.nextResult;
+            fake.customName = name;
+            fake.customCommand = command;
+            result = "{\"action\":\"custom-0\",\"result\":\"success\"}";
+        }
+        fake.object->emitSignal("acceleratorsChanged");
+        return result;
+    });
+    object->addMethod("removeCustomCommand", [&fake](const std::string& action) {
+        fake.record("remove-custom " + action);
+        {
+            std::lock_guard guard(fake.mutex);
+            if (fake.nextResult != "{\"result\":\"success\"}")
+                return fake.nextResult;
+            fake.customName.clear();
+            fake.customCommand.clear();
+        }
+        fake.object->emitSignal("acceleratorsChanged");
+        return std::string("{\"result\":\"success\"}");
     });
     object->addMethod("describeKey", [&fake](uint32_t keycode, uint32_t keysym) {
         fake.record("describe " + std::to_string(keycode) + " " + std::to_string(keysym));

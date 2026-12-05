@@ -101,3 +101,55 @@ TEST_F(ShortcutsModelTest, DialogRecordsAShortcutWithItsKeyCode)
     EXPECT_TRUE(driver->shows("shortcutdialog:recorder"));
     EXPECT_NE(driver->text("shortcutdialog:message").find("Lock the screen"), std::string::npos);
 }
+
+TEST_F(ShortcutsModelTest, AddsACustomShortcutThenChoosesItsKeysAndDeletesIt)
+{
+    ASSERT_TRUE(service->start());
+    Scenario scenario("keyboard", "shortcuts");
+    TestDriver& driver = scenario.driver;
+    ASSERT_TRUE(TestDriver::waitFor([&] { return driver.shows("shortcuts:addCustom"); }));
+    EXPECT_FALSE(driver.shows("shortcut:custom-0"));
+
+    driver.click("shortcuts:addCustom");
+    auto dialog = scenario.dialog();
+    ASSERT_TRUE(dialog);
+    // Nothing to save without a command.
+    const View* save = dialog->find("customshortcut:save");
+    ASSERT_NE(save, nullptr);
+    replaceText(*dialog, "customshortcut:name", "Launcher");
+    EXPECT_FALSE(save->isEnabled());
+    replaceText(*dialog, "customshortcut:command", "launcher --toggle");
+    EXPECT_TRUE(save->isEnabled());
+    dialog->click("customshortcut:save");
+    dialog.reset();
+
+    // The new shortcut is listed, and its editor opens to choose the keys.
+    const auto editorOpen = [&] {
+        Window* window = driver.dialog();
+        return window && TestDriver(*window, scenarioFailure).shows("shortcutdialog:command");
+    };
+    ASSERT_TRUE(TestDriver::waitFor(editorOpen));
+    driver.layout();
+    EXPECT_TRUE(driver.shows("shortcut:custom-0"));
+    auto editor = scenario.dialog();
+    ASSERT_TRUE(editor);
+    EXPECT_NE(editor->text("shortcutdialog:command").find("launcher --toggle"), std::string::npos);
+    EXPECT_TRUE(editor->shows("shortcutdialog:editCommand"));
+
+    editor->click("shortcutdialog:add");
+    editor->pressKey({.key = ' ', .keycode = 57, .text = " ", .modifiers = SuperModifier});
+    ASSERT_TRUE(TestDriver::waitFor([&] {
+        const std::vector<std::string> calls = fake.takeCalls();
+        return std::find(calls.begin(), calls.end(), "add custom-0 57 32 8") != calls.end();
+    }));
+
+    editor->click("shortcutdialog:delete");
+    editor.reset();
+    ASSERT_TRUE(TestDriver::waitFor([&] {
+        driver.layout();
+        return !driver.dialog() && !driver.shows("shortcut:custom-0");
+    }));
+    const std::vector<std::string> calls = fake.takeCalls();
+    EXPECT_EQ(calls.front(), "set-custom  Launcher launcher --toggle");
+    EXPECT_EQ(calls.back(), "remove-custom custom-0");
+}

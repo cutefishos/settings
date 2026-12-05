@@ -5,7 +5,9 @@
 #include <string>
 #include <vector>
 
+#include "base/event_loop.h"
 #include "base/i18n.h"
+#include "pages/shortcuts/customcommanddialog.h"
 #include "pages/shortcuts/shortcuteditdialog.h"
 #include "pages/shortcuts/shortcutkeys.h"
 #include "pages/shortcuts/shortcutsmodel.h"
@@ -68,6 +70,22 @@ public:
             m_sections.push_back(section);
             m_cards.push_back(section->addChild<Card>(Card::Style::List));
         }
+        m_customSection = content()->addChild<Section>(tr(ShortcutsModel::customCategory().c_str()));
+        m_customCard = m_customSection->addChild<Card>(Card::Style::List);
+        m_addCustom = m_customSection->addChild<StandardButton>(tr("Add custom shortcut…"));
+        m_addCustom->setName("shortcuts:addCustom");
+        m_addCustom->setLayoutHints({.fillWidth = true});
+        m_addCustom->onClicked = [this] { m_customDialog->show(); };
+        m_customDialog = std::make_unique<CustomCommandDialog>(settingsWindow(), m_model);
+        m_customDialog->onSaved = [this](const std::string& action, bool created) {
+            // A new shortcut has no keys yet: go straight to choosing them.
+            if (!created)
+                return;
+            base::EventLoop::current()->post([this, action, alive = std::weak_ptr<int>(m_alive)] {
+                if (alive.lock())
+                    edit(action);
+            });
+        };
         m_restoreAll = content()->addChild<StandardButton>(tr("Restore all defaults"));
         m_restoreAll->setName("shortcuts:restoreAll");
         m_restoreAll->setLayoutHints({.fillWidth = true});
@@ -102,6 +120,19 @@ private:
                 row->onClicked = [this, name = action.name] { edit(name); };
             }
         }
+        m_customSection->setVisible(available);
+        while (!m_customCard->children().empty())
+            m_customCard->takeChild(m_customCard->children().back().get());
+        bool anyCustom = false;
+        for (const ShortcutsModel::Action& action : m_model.actions()) {
+            if (!action.custom)
+                continue;
+            anyCustom = true;
+            ShortcutRow* row = m_customCard->addChild<ShortcutRow>(action);
+            row->setName("shortcut:" + action.name);
+            row->onClicked = [this, name = action.name] { edit(name); };
+        }
+        m_customCard->setVisible(anyCustom);
         m_restoreAll->setVisible(available);
         m_restoreAll->setEnabled(m_model.hasCustomAccelerators());
     }
@@ -109,6 +140,12 @@ private:
     void edit(const std::string& action)
     {
         m_editor = std::make_unique<ShortcutEditDialog>(settingsWindow(), m_model, action);
+        m_editor->onEditCommand = [this](const std::string& name) {
+            base::EventLoop::current()->post([this, name, alive = std::weak_ptr<int>(m_alive)] {
+                if (alive.lock())
+                    m_customDialog->show(name);
+            });
+        };
         m_editor->onFinished = [this] { disposeDialog(m_editor); };
         m_editor->show();
     }
@@ -131,9 +168,14 @@ private:
     Footnote* m_intro;
     std::vector<Section*> m_sections;
     std::vector<Card*> m_cards;
+    Section* m_customSection;
+    Card* m_customCard;
+    StandardButton* m_addCustom;
+    std::unique_ptr<CustomCommandDialog> m_customDialog;
     StandardButton* m_restoreAll;
     std::unique_ptr<ShortcutEditDialog> m_editor;
     std::unique_ptr<ConfirmDialog> m_confirm;
+    std::shared_ptr<int> m_alive = std::make_shared<int>(0);
 };
 
 } // namespace

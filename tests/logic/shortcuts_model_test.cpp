@@ -118,6 +118,49 @@ TEST_F(ShortcutsModelTest, ListsKnownActionsInLayoutOrderWithReadableKeys)
     EXPECT_TRUE(model.actions().empty());
 }
 
+TEST_F(ShortcutsModelTest, ListsCustomShortcutsAfterTheBuiltInActions)
+{
+    ASSERT_TRUE(service->start());
+    ShortcutsModel model;
+    ASSERT_TRUE(waitFor([&] { return model.isAvailable() && model.actions().size() == 2; }));
+    EXPECT_FALSE(model.actions()[0].custom);
+
+    // An empty action creates one; the answer names it.
+    ShortcutsModel::Result result = model.setCustomCommand("", "Launcher", "launcher --toggle");
+    EXPECT_EQ(result.result, "success");
+    EXPECT_EQ(result.action, "custom-0");
+    ASSERT_TRUE(waitFor([&] { return model.actions().size() == 3; }));
+    const ShortcutsModel::Action& custom = model.actions()[2];
+    EXPECT_EQ(custom.name, "custom-0");
+    EXPECT_TRUE(custom.custom);
+    EXPECT_EQ(custom.category, ShortcutsModel::customCategory());
+    EXPECT_EQ(custom.description, "Launcher");
+    EXPECT_EQ(custom.command, "launcher --toggle");
+    EXPECT_TRUE(custom.accelerators.empty());
+    // A custom shortcut is not a changed default.
+    EXPECT_FALSE(model.hasCustomAccelerators());
+
+    {
+        std::lock_guard guard(fake.mutex);
+        fake.nextResult = "{\"result\":\"no-free-slot\"}";
+    }
+    result = model.setCustomCommand("", "Another", "true");
+    EXPECT_EQ(result.result, "no-free-slot");
+    EXPECT_FALSE(result.message.empty());
+    {
+        std::lock_guard guard(fake.mutex);
+        fake.nextResult = "{\"result\":\"success\"}";
+    }
+
+    EXPECT_EQ(model.removeCustomCommand("custom-0").result, "success");
+    ASSERT_TRUE(waitFor([&] { return model.actions().size() == 2; }));
+    const std::vector<std::string> calls = fake.takeCalls();
+    ASSERT_EQ(calls.size(), 3u);
+    EXPECT_EQ(calls[0], "set-custom  Launcher launcher --toggle");
+    EXPECT_EQ(calls[1], "set-custom  Another true");
+    EXPECT_EQ(calls[2], "remove-custom custom-0");
+}
+
 TEST_F(ShortcutsModelTest, TheCommandConventionNamesTheKeys)
 {
     fake.convention = "command";

@@ -55,6 +55,9 @@ public:
         std::string description;
         std::vector<Accelerator> accelerators;
         std::vector<Accelerator> defaults;
+        // For a custom shortcut, `description` is the name the user gave it.
+        bool custom = false;
+        std::string command;
 
         bool isDefault() const { return accelerators == defaults; }
     };
@@ -67,6 +70,8 @@ public:
         std::string message;
         std::string conflictAction;
         std::string conflictDescription;
+        // The custom shortcut setCustomCommand created or changed.
+        std::string action;
     };
 
     ShortcutsModel();
@@ -93,6 +98,12 @@ public:
     Result removeAccelerator(const std::string& action, uint32_t keysym, uint32_t modifiers);
     Result restoreDefault(const std::string& action);
     Result restoreAllDefaults();
+
+    // An empty `action` creates a custom shortcut, named in Result::action.
+    Result setCustomCommand(const std::string& action, const std::string& name, const std::string& command);
+    Result removeCustomCommand(const std::string& action);
+    // The category custom shortcuts are listed under.
+    static std::string customCategory();
 
     // While recording, the compositor performs no shortcut, so pressing Meta
     // does not open the launchpad under the dialog.

@@ -3,7 +3,9 @@
 
 #include "pages/shortcuts/shortcutsmodel.h"
 
+#include <algorithm>
 #include <cstdio>
+#include <cstdlib>
 #include <map>
 
 #include <xkbcommon/xkbcommon.h>
@@ -37,6 +39,8 @@ static constexpr const char* kGeneral = trNoop("General");
 static constexpr const char* kWindows = trNoop("Windows");
 static constexpr const char* kDesks = trNoop("Desks");
 static constexpr const char* kScreenshots = trNoop("Screenshots and Recording");
+// TRANSLATORS: the group of keyboard shortcuts the user made to run commands.
+static constexpr const char* kCustom = trNoop("Custom Shortcuts");
 static const Layout kLayouts[] = {
         {"toggle-app-list", kGeneral, trNoop("Open Apps")},
         {"lock-screen", kGeneral, trNoop("Lock the screen")},
@@ -117,6 +121,11 @@ std::vector<std::string> ShortcutsModel::categories()
     return {kGeneral, kWindows};
 }
 
+std::string ShortcutsModel::customCategory()
+{
+    return kCustom;
+}
+
 void ShortcutsModel::reload()
 {
     std::map<std::string, json::Value> published;
@@ -146,6 +155,28 @@ void ShortcutsModel::reload()
             action.accelerators.push_back(acceleratorFromJson(value));
         for (const json::Value& value : it->second["defaults"].toArray())
             action.defaults.push_back(acceleratorFromJson(value));
+        m_actions.push_back(std::move(action));
+    }
+    // Custom shortcuts, in the order they were made (their slot numbers).
+    std::vector<std::pair<int, const json::Value*>> custom;
+    for (const auto& [name, value] : published) {
+        if (!value["custom"].isObject() || !name.starts_with("custom-"))
+            continue;
+        custom.emplace_back(std::atoi(name.c_str() + 7), &value);
+    }
+    std::sort(custom.begin(), custom.end(),
+              [](const auto& a, const auto& b) { return a.first < b.first; });
+    for (const auto& [slot, value] : custom) {
+        Action action;
+        action.name = (*value)["name"].toString();
+        action.category = kCustom;
+        action.custom = true;
+        action.description = (*value)["custom"]["name"].toString();
+        action.command = (*value)["custom"]["command"].toString();
+        if (action.description.empty())
+            action.description = action.command;
+        for (const json::Value& accelerator : (*value)["accelerators"].toArray())
+            action.accelerators.push_back(acceleratorFromJson(accelerator));
         m_actions.push_back(std::move(action));
     }
     m_hasCustomAccelerators = hasCustom;
@@ -255,6 +286,7 @@ ShortcutsModel::Result ShortcutsModel::resultFromJson(const std::string& text) c
     Result result;
     result.result = object["result"].toString();
     result.conflictAction = object["conflictAction"].toString();
+    result.action = object["action"].toString();
     result.conflictDescription = descriptionFor(result.conflictAction);
     result.message = messageFor(result.result, result.conflictDescription);
     return result;
@@ -291,6 +323,10 @@ std::string ShortcutsModel::messageFor(const std::string& result, const std::str
         return tr("Some default shortcuts are in use by other actions and were not restored.");
     if (result == "not-found")
         return tr("This shortcut no longer exists.");
+    if (result == "invalid-command")
+        return tr("Enter the command to run.");
+    if (result == "no-free-slot")
+        return tr("You have reached the maximum number of custom shortcuts.");
     return tr("The shortcut could not be changed.");
 }
 
@@ -321,6 +357,22 @@ ShortcutsModel::Result ShortcutsModel::restoreDefault(const std::string& action)
 ShortcutsModel::Result ShortcutsModel::restoreAllDefaults()
 {
     return call("restoreAllDefaults");
+}
+
+ShortcutsModel::Result ShortcutsModel::setCustomCommand(const std::string& action, const std::string& name,
+                                                        const std::string& command)
+{
+    const Result result = call("setCustomCommand", action, name, command);
+    // The editor of a new custom shortcut opens right after: it must find it
+    // listed before the compositor's change signal gets here.
+    if (result.result == "success")
+        reload();
+    return result;
+}
+
+ShortcutsModel::Result ShortcutsModel::removeCustomCommand(const std::string& action)
+{
+    return call("removeCustomCommand", action);
 }
 
 void ShortcutsModel::setRecording(bool recording)
