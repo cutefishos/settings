@@ -2921,3 +2921,12 @@ msgstr "الإعدادات"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "لا توجد نتائج"
+
+msgid "Minimize effect"
+msgstr "تأثير التصغير"
+
+msgid "Scale effect"
+msgstr "تأثير التحجيم"
+
+msgid "Genie effect"
+msgstr "تأثير الجني"

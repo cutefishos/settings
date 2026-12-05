@@ -49,6 +49,7 @@ public:
         m_style = shell.intValue("Dock/Style", 0) == 1 ? 1 : 0;
         m_glassTint = std::clamp(shell.doubleValue("Dock/GlassTint", 0.5), 0.0, 1.0);
         m_minimizedArea = shell.boolValue("Dock/MinimizedArea", true);
+        m_minimizeEffect = shell.intValue("Dock/MinimizeEffect", 0) == 1 ? 1 : 0;
         m_magnifiedIconSize = int(shell.intValue("Dock/MagnifiedIconSize", 0));
     }
 
@@ -112,6 +113,17 @@ public:
         m_minimizedArea = enabled;
     }
 
+    // 0 scale effect, 1 genie effect.
+    int minimizeEffect() const { return m_minimizeEffect; }
+    void setMinimizeEffect(int effect)
+    {
+        effect = effect == 1 ? 1 : 0;
+        if (effect == m_minimizeEffect)
+            return;
+        m_dock.send("setMinimizeEffect", int32_t(effect));
+        m_minimizeEffect = effect;
+    }
+
     // 0 is off.
     int magnifiedIconSize() const { return m_magnifiedIconSize; }
     void setMagnifiedIconSize(int size)
@@ -130,6 +142,7 @@ private:
     int m_style = 0;
     double m_glassTint = 0.5;
     bool m_minimizedArea = true;
+    int m_minimizeEffect = 0;
     int m_magnifiedIconSize = 0;
 };
 
@@ -300,6 +313,13 @@ public:
         visibility->setName("dock:displayMode");
         visibility->setCurrentIndex(m_settings.visibility());
         visibility->onCurrentChanged = [this](int index) { m_settings.setVisibility(index); };
+
+        SegmentedRow* effect = sliders->addChild<SegmentedRow>(
+                tr("Minimize effect"), std::vector<std::string>{tr("Scale effect"), tr("Genie effect")});
+        SegmentedControl* minimizeEffect = effect->control();
+        minimizeEffect->setName("dock:minimizeEffect");
+        minimizeEffect->setCurrentIndex(m_settings.minimizeEffect());
+        minimizeEffect->onCurrentChanged = [this](int index) { m_settings.setMinimizeEffect(index); };
 
         SwitchRow* area = sliders->addChild<SwitchRow>(tr("Minimized windows area"));
         area->setName("dock:minimizedArea");

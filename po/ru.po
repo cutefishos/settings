@@ -999,6 +999,18 @@ msgid "Smart hide"
 msgstr "Умное скрытие"
 
 #: src/pages/dock/dockpage.cpp
+msgid "Minimize effect"
+msgstr "Эффект сворачивания"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Scale effect"
+msgstr "Эффект масштабирования"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Genie effect"
+msgstr "Джинн-эффект"
+
+#: src/pages/dock/dockpage.cpp
 msgid "Minimized windows area"
 msgstr "Область свернутых окон"
 

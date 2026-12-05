@@ -995,6 +995,18 @@ msgid "Smart hide"
 msgstr "Dölj smart"
 
 #: src/pages/dock/dockpage.cpp
+msgid "Minimize effect"
+msgstr "Minimeringseffekt"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Scale effect"
+msgstr "Skaleffekt"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Genie effect"
+msgstr "Andeeffekt"
+
+#: src/pages/dock/dockpage.cpp
 msgid "Minimized windows area"
 msgstr "Område för minimerade fönster"
 
