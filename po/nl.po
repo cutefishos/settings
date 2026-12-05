@@ -994,6 +994,18 @@ msgid "Smart hide"
 msgstr "Slim verbergen"
 
 #: src/pages/dock/dockpage.cpp
+msgid "Minimize effect"
+msgstr "Minimalisatie-effect"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Scale effect"
+msgstr "Schaaleffect"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Genie effect"
+msgstr "Geesteffect"
+
+#: src/pages/dock/dockpage.cpp
 msgid "Minimized windows area"
 msgstr "Gebied voor geminimaliseerde vensters"
 

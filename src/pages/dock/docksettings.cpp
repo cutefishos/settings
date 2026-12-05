@@ -23,6 +23,7 @@ DockSettings::DockSettings()
     m_style = shell.intValue("Dock/Style", 0) == 1 ? 1 : 0;
     m_glassTint = std::clamp(shell.doubleValue("Dock/GlassTint", 0.5), 0.0, 1.0);
     m_minimizedArea = shell.boolValue("Dock/MinimizedArea", true);
+    m_minimizeEffect = shell.intValue("Dock/MinimizeEffect", 1) == 0 ? 0 : 1;
     m_magnifiedIconSize = int(shell.intValue("Dock/MagnifiedIconSize", 0));
 }
 
@@ -75,6 +76,15 @@ void DockSettings::setMinimizedArea(bool enabled)
         return;
     m_dock.send("setMinimizedArea", enabled);
     m_minimizedArea = enabled;
+}
+
+void DockSettings::setMinimizeEffect(int effect)
+{
+    effect = effect == 0 ? 0 : 1;
+    if (effect == m_minimizeEffect)
+        return;
+    m_dock.send("setMinimizeEffect", int32_t(effect));
+    m_minimizeEffect = effect;
 }
 
 void DockSettings::setMagnifiedIconSize(int size)

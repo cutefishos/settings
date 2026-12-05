@@ -999,6 +999,18 @@ msgid "Smart hide"
 msgstr "Chytré skrývání"
 
 #: src/pages/dock/dockpage.cpp
+msgid "Minimize effect"
+msgstr "Efekt minimalizace"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Scale effect"
+msgstr "Efekt zvětšení a zmenšení"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Genie effect"
+msgstr "Efekt džina"
+
+#: src/pages/dock/dockpage.cpp
 msgid "Minimized windows area"
 msgstr "Oblast minimalizovaných oken"
 

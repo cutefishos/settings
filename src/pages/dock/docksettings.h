@@ -35,6 +35,10 @@ public:
     bool minimizedArea() const { return m_minimizedArea; }
     void setMinimizedArea(bool enabled);
 
+    // 0 scale effect, 1 genie effect.
+    int minimizeEffect() const { return m_minimizeEffect; }
+    void setMinimizeEffect(int effect);
+
     // 0 is off.
     int magnifiedIconSize() const { return m_magnifiedIconSize; }
     void setMagnifiedIconSize(int size);
@@ -47,6 +51,7 @@ private:
     int m_style = 0;
     double m_glassTint = 0.5;
     bool m_minimizedArea = true;
+    int m_minimizeEffect = 1;
     int m_magnifiedIconSize = 0;
 };
 
