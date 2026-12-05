@@ -3,20 +3,17 @@
 
 #include "pages/about/aboutinfo.h"
 
-#include <cmath>
-#include <cstdio>
 #include <fstream>
 #include <sstream>
-#include <sys/statvfs.h>
 #include <sys/sysinfo.h>
 #include <sys/utsname.h>
 
 #include "base/i18n.h"
 #include "base/strings.h"
+#include "common/diskspace.h"
 
 using cutefish::i18n::format;
 using cutefish::i18n::tr;
-using cutefish::i18n::trNoop;
 
 namespace settings::about {
 
@@ -176,21 +173,6 @@ std::string processor()
     return model;
 }
 
-std::string formatByteSize(double size)
-{
-    static const char* const units[] = {trNoop("B"), trNoop("KB"), trNoop("MB"), trNoop("GB"), trNoop("TB"),
-                                        trNoop("PB"), trNoop("EB"), trNoop("ZB"), trNoop("YB")};
-    int unit = 0;
-    while (std::abs(size) >= 1024 && unit < 8) {
-        size /= 1024;
-        ++unit;
-    }
-    char number[64];
-    snprintf(number, sizeof(number), "%.0f", size);
-    // TRANSLATORS: a size, such as "16 GB".
-    return format(tr("{value} {unit}"), {{"value", number}, {"unit", tr(units[unit])}});
-}
-
 std::string memorySize()
 {
     struct sysinfo info;
@@ -207,12 +189,8 @@ static std::string storageText(const std::string& used, const std::string& total
 
 std::string internalStorage()
 {
-    struct statvfs root;
-    if (statvfs("/", &root) != 0)
-        return storageText(formatByteSize(0), formatByteSize(0));
-    const double total = double(root.f_blocks) * root.f_frsize;
-    const double available = double(root.f_bavail) * root.f_frsize;
-    return storageText(formatByteSize(total - available), formatByteSize(total));
+    const DiskSpace space = diskSpace("/");
+    return storageText(formatByteSize(space.used), formatByteSize(space.total));
 }
 
 } // namespace settings::about

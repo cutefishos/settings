@@ -23,8 +23,8 @@ namespace settings::general {
 
 namespace {
 
-// The system-wide pages, in cards of what belongs together: the machine and
-// its updates, the clock and the language, the default applications.
+// The system-wide pages, in cards of what belongs together: the machine, its
+// storage and its updates, the clock and the language, the default applications.
 class GeneralPage : public Page
 {
 public:
@@ -32,7 +32,7 @@ public:
         : Page(window, tr("General"))
     {
         const std::vector<std::vector<std::string>> groups = {
-            {"about", "softwareupdate"},
+            {"about", "storage", "softwareupdate"},
             {"datetime", "language"},
             {"defaultapps"},
         };
