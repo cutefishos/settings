@@ -994,6 +994,18 @@ msgid "Smart hide"
 msgstr "Masquage intelligent"
 
 #: src/pages/dock/dockpage.cpp
+msgid "Minimize effect"
+msgstr "Effet de réduction"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Scale effect"
+msgstr "Effet d'échelle"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Genie effect"
+msgstr "Effet Génie"
+
+#: src/pages/dock/dockpage.cpp
 msgid "Minimized windows area"
 msgstr "Zone des fenêtres réduites"
 

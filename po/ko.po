@@ -989,6 +989,18 @@ msgid "Smart hide"
 msgstr "스마트 숨기기"
 
 #: src/pages/dock/dockpage.cpp
+msgid "Minimize effect"
+msgstr "최소화 효과"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Scale effect"
+msgstr "크기 조절 효과"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Genie effect"
+msgstr "지니 효과"
+
+#: src/pages/dock/dockpage.cpp
 msgid "Minimized windows area"
 msgstr "최소화된 창 영역"
 

@@ -198,6 +198,13 @@ public:
         visibility->setCurrentIndex(m_settings.visibility());
         visibility->onCurrentChanged = [this](int index) { m_settings.setVisibility(index); };
 
+        SegmentedRow* effect = sliders->addChild<SegmentedRow>(
+                tr("Minimize effect"), std::vector<std::string>{tr("Scale effect"), tr("Genie effect")});
+        SegmentedControl* minimizeEffect = effect->control();
+        minimizeEffect->setName("dock:minimizeEffect");
+        minimizeEffect->setCurrentIndex(m_settings.minimizeEffect());
+        minimizeEffect->onCurrentChanged = [this](int index) { m_settings.setMinimizeEffect(index); };
+
         SwitchRow* area = sliders->addChild<SwitchRow>(tr("Minimized windows area"));
         area->setName("dock:minimizedArea");
         area->setMinimumRowHeight(kTallRowHeight);
