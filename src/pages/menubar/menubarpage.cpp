@@ -9,6 +9,7 @@
 #include "pages/menubar/menubarsettings.h"
 #include "ui/check_box.h"
 #include "ui/layout.h"
+#include "ui/switch.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/rowicon.h"
@@ -72,6 +73,13 @@ public:
     explicit MenuBarPage(SettingsWindow& window)
         : Page(window, tr("Menu Bar"))
     {
+        Card* appearance = content()->addChild<Card>(Card::Style::List);
+        SwitchRow* background = appearance->addChild<SwitchRow>(tr("Show menu bar background"));
+        background->setName("menubar:background");
+        background->control()->setName("menubar:backgroundSwitch");
+        background->setChecked(m_settings.isBackgroundShown());
+        background->onToggled = [this](bool checked) { m_settings.setBackgroundShown(checked); };
+
         Section* controls = content()->addChild<Section>(tr("Menu Bar Controls"));
         Card* list = controls->addChild<Card>(Card::Style::List);
         addControl(window, list, MenuBarSettings::kWiFi, "wlan");

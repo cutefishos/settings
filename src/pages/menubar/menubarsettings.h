@@ -9,8 +9,8 @@
 
 namespace settings {
 
-// Which controls the menu bar shows: read from the shell's file, changed
-// through the menu bar, which owns that file.
+// Which controls the menu bar shows and whether it has a background: read
+// from the shell's file, changed through the menu bar, which owns that file.
 class MenuBarSettings
 {
 public:
@@ -25,12 +25,16 @@ public:
     bool isControlShown(const std::string& control) const;
     void setControlShown(const std::string& control, bool shown);
 
+    bool isBackgroundShown() const { return m_background; }
+    void setBackgroundShown(bool shown);
+
 private:
     cutefish::base::dbus::Proxy m_menuBar;
     bool m_wifi = true;
     bool m_battery = true;
     bool m_sound = true;
     bool m_bluetooth = false;
+    bool m_background = false;
 };
 
 } // namespace settings

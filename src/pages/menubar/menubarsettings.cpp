@@ -18,6 +18,7 @@ MenuBarSettings::MenuBarSettings()
     m_battery = shell.boolValue("MenuBar/ShowBattery", true);
     m_sound = shell.boolValue("MenuBar/ShowSound", true);
     m_bluetooth = shell.boolValue("MenuBar/ShowBluetooth", false);
+    m_background = shell.boolValue("MenuBar/ShowBackground", false);
 }
 
 bool MenuBarSettings::isControlShown(const std::string& control) const
@@ -44,6 +45,14 @@ void MenuBarSettings::setControlShown(const std::string& control, bool shown)
         return;
     m_menuBar.send("setControlShown", control, shown);
     *value = shown;
+}
+
+void MenuBarSettings::setBackgroundShown(bool shown)
+{
+    if (m_background == shown)
+        return;
+    m_menuBar.send("setBackgroundShown", shown);
+    m_background = shown;
 }
 
 } // namespace settings
