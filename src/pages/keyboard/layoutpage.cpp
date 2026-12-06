@@ -18,6 +18,7 @@
 #include "ui/theme.h"
 #include "widgets/card.h"
 #include "widgets/metrics.h"
+#include "widgets/sections.h"
 #include "widgets/searchfield.h"
 #include "window/page.h"
 #include "window/pagelist.h"
@@ -139,6 +140,11 @@ public:
             m_layouts->list()->setScrollPosition({0, 0});
         };
 
+        m_note = content()->addChild<Footnote>(
+                tr("Choose the layouts you use. Switch from the menu bar or press Alt+Shift."));
+        m_note->setName("keyboardlayout:note");
+        m_note->setLayoutHints({.fillWidth = true});
+
         Card* card = content()->addChild<Card>(Card::Style::List);
         card->setLayoutHints({.fillWidth = true, .fillHeight = true});
         m_layouts = card->addChild<LayoutList>();
@@ -151,13 +157,24 @@ public:
             const KeyboardLayout& layout = *m_shown[row];
             check->setViewIndex(m_layouts->list(), int(row));
             check->setText(layout.name);
-            check->setChecked(layout.id == m_current);
-            check->onClicked = [this, id = layout.id] { m_keyboard.selectLayout(id); };
+            const bool enabled = std::find(m_enabled.begin(), m_enabled.end(), layout.id) != m_enabled.end();
+            check->setChecked(enabled);
+            check->setEnabled(!enabled || m_enabled.size() > 1);
+            check->onClicked = [this, id = layout.id, enabled] {
+                std::vector<std::string> layouts = m_enabled;
+                if (enabled)
+                    std::erase(layouts, id);
+                else
+                    layouts.push_back(id);
+                m_keyboard.selectLayouts(layouts);
+            };
         };
 
         m_current = m_keyboard.layout();
+        m_enabled = m_keyboard.layouts();
         m_changed = m_keyboard.changed().connect([this] {
             m_current = m_keyboard.layout();
+            m_enabled = m_keyboard.layouts();
             m_layouts->list()->reload();
         });
         filter();
@@ -185,8 +202,10 @@ private:
     Keyboard m_keyboard;
     base::Subscription m_changed;
     SearchField* m_search;
+    Footnote* m_note;
     LayoutList* m_layouts;
     std::vector<const KeyboardLayout*> m_shown;
+    std::vector<std::string> m_enabled;
     std::string m_current;
 };
 

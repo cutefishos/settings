@@ -1337,6 +1337,10 @@ msgstr ""
 msgid "Search layouts"
 msgstr ""
 
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Choose the layouts you use. Switch from the menu bar or press Alt+Shift."
+msgstr ""
+
 #: src/pages/language/addlanguagedialog.cpp
 msgid "Add Language"
 msgstr ""

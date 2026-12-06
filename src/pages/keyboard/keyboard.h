@@ -42,6 +42,8 @@ public:
     std::string layout() const;
     std::string layoutName() const;
     void selectLayout(const std::string& id);
+    std::vector<std::string> layouts() const;
+    void selectLayouts(const std::vector<std::string>& ids);
 
     // "pc", or "command" for the key next to the space bar working as Command.
     std::string shortcutConvention() const;

@@ -181,6 +181,19 @@ void Keyboard::selectLayout(const std::string& id)
     }, id);
 }
 
+std::vector<std::string> Keyboard::layouts() const
+{
+    return m_service.stringListValue("layouts");
+}
+
+void Keyboard::selectLayouts(const std::vector<std::string>& ids)
+{
+    m_service.callWithReply("setLayouts", [](const cutefish::base::dbus::Reply& reply) {
+        if (!reply.isError() && !reply.value<bool>().value_or(false))
+            fprintf(stderr, "Cannot select keyboard layouts\n");
+    }, ids);
+}
+
 std::string Keyboard::shortcutConvention() const
 {
     return m_service.isAvailable() ? m_service.stringValue("shortcutConvention") : "pc";
