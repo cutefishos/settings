@@ -1,0 +1,2923 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: settings\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos/settings/issues\n"
+"POT-Creation-Date: 2026-12-05 09:13+0800\n"
+"PO-Revision-Date: 2026-12-06 18:15+0200\n"
+"Last-Translator: Ayman Salem <slayerbuggy9@gmail.com>\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "Unknown"
+msgstr "غير معروف"
+
+#. TRANSLATORS: a processor model and its number of cores, such as "Intel Core i5 x 8".
+#: src/pages/about/aboutinfo.cpp
+#, python-brace-format
+msgid "{model} x {count}"
+msgstr "{model} x {count}"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "B"
+msgstr "بايت"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "KB"
+msgstr "كيلوبايت"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "MB"
+msgstr "ميجابايت"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "GB"
+msgstr "جيجابايت"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "TB"
+msgstr "تيرابايت"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "PB"
+msgstr "بيتابايت"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "EB"
+msgstr "إكسابايت"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "ZB"
+msgstr "زيتابايت"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "YB"
+msgstr "يوتابايت"
+
+#. TRANSLATORS: a size, such as "16 GB".
+#: src/pages/about/aboutinfo.cpp
+#, python-brace-format
+msgid "{value} {unit}"
+msgstr "{value} {unit}"
+
+#. TRANSLATORS: the space used on the system disk and its size, such as "40 GB / 256 GB".
+#: src/pages/about/aboutinfo.cpp
+#, python-brace-format
+msgid "{used} / {total}"
+msgstr "{used} / {total}"
+
+#: src/pages/about/aboutpage.cpp src/window/pagelist.cpp
+msgid "About"
+msgstr "حول"
+
+#: src/pages/about/aboutpage.cpp
+#, python-brace-format
+msgid "Running on {system}"
+msgstr "يعمل على {system}"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Device name"
+msgstr "اسم الجهاز"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Model"
+msgstr "الطراز"
+
+#: src/pages/about/aboutpage.cpp
+msgid "System version"
+msgstr "إصدار النظام"
+
+#: src/pages/about/aboutpage.cpp
+msgid "System type"
+msgstr "نوع النظام"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Kernel version"
+msgstr "إصدار النواة"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Processor"
+msgstr "المعالج"
+
+#: src/pages/about/aboutpage.cpp
+msgid "RAM"
+msgstr "الذاكرة العشوائية"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Internal storage"
+msgstr "التخزين الداخلي"
+
+#: src/pages/about/aboutpage.cpp src/pages/about/licensespage.cpp
+#: src/window/pagelist.cpp
+msgid "Open-Source Licenses"
+msgstr "تراخيص المصادر المفتوحة"
+
+#: src/pages/about/licensespage.cpp
+msgid "Desktop and applications"
+msgstr "سطح المكتب والتطبيقات"
+
+#: src/pages/about/licensespage.cpp
+msgid "Terminal and the icon theme are under the GNU General Public License 3.0."
+msgstr "الوحدة الطرفية وسمة الأيقونات مرخصتان بموجب رخصة جنو العمومية الإصدار 3.0."
+
+#: src/pages/about/licensespage.cpp
+msgid "Compositor"
+msgstr "مدير التركيب"
+
+#: src/pages/about/licensespage.cpp
+msgid "Wayland and window management, designed after Chromium's Exo and Ash"
+msgstr "Wayland وإدارة النوافذ، مصمّم على غرار Exo وAsh من Chromium"
+
+#: src/pages/about/licensespage.cpp
+msgid "Xwayland window manager and selection bridge, adapted from sommelier"
+msgstr "مدير نوافذ Xwayland وجسر التحديد، مُكيَّف من sommelier"
+
+#: src/pages/about/licensespage.cpp
+msgid "Pointer acceleration curve"
+msgstr "منحنى تسارع المؤشر"
+
+#: src/pages/about/licensespage.cpp
+msgid "The source code of the pointer acceleration curve is available under the Apple Public Source License 2.0 at https://github.com/cutefishos/cutefish-compositor."
+msgstr "تتوفر الشيفرة المصدرية لمنحنى تسارع المؤشر بموجب رخصة Apple Public Source License 2.0 على https://github.com/cutefishos/cutefish-compositor."
+
+#: src/pages/accounts/accountspage.cpp src/window/pagelist.cpp
+msgid "Users"
+msgstr "المستخدمون"
+
+#: src/pages/accounts/accountspage.cpp
+msgid "Add user"
+msgstr "إضافة مستخدم"
+
+#: src/pages/accounts/accountspage.cpp src/pages/accounts/userdetailsdialog.cpp
+msgid "Delete this user"
+msgstr "حذف هذا المستخدم"
+
+#: src/pages/accounts/accountspage.cpp
+#, python-brace-format
+msgid "Delete user “{name}”? Their home directory and its contents will be permanently deleted. This cannot be undone."
+msgstr "هل تريد حذف المستخدم \"{name}\"؟ سيتم حذف مجلد المنزل الخاص به ومحتوياته نهائيًا. لا يمكن التراجع عن هذا الإجراء."
+
+#: src/pages/accounts/accountspage.cpp src/pages/accounts/picturedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
+#: src/pages/fingerprint/enrolldialog.cpp
+#: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/language/addlanguagedialog.cpp
+#: src/pages/language/chooseregiondialog.cpp
+#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/hotspot/hotspotpage.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+#: src/pages/shortcuts/shortcutspage.cpp
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: src/pages/accounts/accountspage.cpp
+#: src/pages/fingerprint/fingerprintpage.cpp
+msgid "Delete"
+msgstr "حذف"
+
+#: src/pages/accounts/picturedialog.cpp
+msgid "Choose a picture"
+msgstr "اختر صورة"
+
+#: src/pages/accounts/picturedialog.cpp
+msgid "Choose File…"
+msgstr "اختر ملفًا…"
+
+#: src/pages/accounts/picturedialog.cpp
+#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/proxy/proxypage.cpp src/pages/network/vpn/vpndialogs.cpp
+msgid "Save"
+msgstr "حفظ"
+
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/accounts/picturedialog.cpp src/pages/wallpaper/wallpaperpage.cpp
+#, python-brace-format
+msgid "Image files ({patterns})"
+msgstr "ملفات الصور ({patterns})"
+
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/accounts/picturedialog.cpp src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/network/vpn/vpnpage.cpp
+msgid "All files (*)"
+msgstr "جميع الملفات (*)"
+
+#: src/pages/accounts/userdetailsdialog.cpp src/pages/accounts/userdialogs.cpp
+msgid "Account type"
+msgstr "نوع الحساب"
+
+#: src/pages/accounts/userdetailsdialog.cpp
+msgid "Change password…"
+msgstr "تغيير كلمة السر…"
+
+#: src/pages/accounts/userdetailsdialog.cpp
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+#: src/pages/fingerprint/enrolldialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Done"
+msgstr "تم"
+
+#: src/pages/accounts/userdetailsdialog.cpp src/pages/accounts/userdialogs.cpp
+msgid "Standard"
+msgstr "قياسي"
+
+#: src/pages/accounts/userdetailsdialog.cpp src/pages/accounts/userdialogs.cpp
+msgid "Administrator"
+msgstr "مسؤول"
+
+#: src/pages/accounts/userdialogs.cpp
+#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Required"
+msgstr "مطلوب"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "Change password"
+msgstr "تغيير كلمة السر"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "User name"
+msgstr "اسم المستخدم"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "Current password"
+msgstr "كلمة السر الحالية"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "New password"
+msgstr "كلمة السر الجديدة"
+
+#: src/pages/accounts/userdialogs.cpp src/pages/network/hotspot/hotspotpage.cpp
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Password"
+msgstr "كلمة السر"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "Verify password"
+msgstr "تأكيد كلمة السر"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "The current password is incorrect"
+msgstr "كلمة السر الحالية غير صحيحة"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "The new password was not accepted"
+msgstr "لم يتم قبول كلمة السر الجديدة"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "The password could not be changed"
+msgstr "تعذر تغيير كلمة السر"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "The password change did not finish in time"
+msgstr "لم يكتمل تغيير كلمة السر في الوقت المحدد"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "Add new user"
+msgstr "إضافة مستخدم جديد"
+
+#: src/pages/accounts/userdialogs.cpp src/pages/language/addlanguagedialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Add"
+msgstr "إضافة"
+
+#: src/pages/accounts/userrow.cpp
+msgid "Logged in"
+msgstr "مسجّل الدخول"
+
+#: src/pages/appearance/appearancepage.cpp src/window/pagelist.cpp
+msgid "Appearance"
+msgstr "المظهر"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Light"
+msgstr "فاتح"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Dark"
+msgstr "داكن"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Auto"
+msgstr "تلقائي"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Accent color"
+msgstr "لون التمييز"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Transparency"
+msgstr "تقليل الشفافية"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Colored Window Buttons"
+msgstr "أزرار النوافذ الملوّنة"
+
+#: src/pages/appearance/appearancepage.cpp src/pages/fonts/fontspage.cpp
+#: src/window/pagelist.cpp
+msgid "Fonts"
+msgstr "الخطوط"
+
+#: src/pages/appearance/appearancepage.cpp
+#: src/pages/icontheme/iconthemepage.cpp src/window/pagelist.cpp
+msgid "Icon Theme"
+msgstr "سمة الأيقونات"
+
+#: src/pages/appearance/appearancepage.cpp
+#: src/pages/cursortheme/cursorthemepage.cpp src/window/pagelist.cpp
+msgid "Cursor Style"
+msgstr "نمط المؤشر"
+
+#: src/pages/battery/battery.cpp
+#, python-brace-format
+msgid "Today at {time}"
+msgstr "اليوم الساعة {time}"
+
+#: src/pages/battery/battery.cpp
+#, python-brace-format
+msgid "Yesterday at {time}"
+msgstr "أمس الساعة {time}"
+
+#: src/pages/battery/batterypage.cpp
+msgid "History"
+msgstr "السجل"
+
+#: src/pages/battery/batterypage.cpp
+msgid "24 hours"
+msgstr "24 ساعة"
+
+#: src/pages/battery/batterypage.cpp
+msgid "7 days"
+msgstr "7 أيام"
+
+#: src/pages/battery/batterypage.cpp src/window/pagelist.cpp
+msgid "Battery"
+msgstr "البطارية"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Health"
+msgstr "الصحة"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Condition"
+msgstr "الحالة"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Maximum capacity"
+msgstr "السعة القصوى"
+
+#: src/pages/battery/batterypage.cpp src/pages/battery/historygraph.cpp
+msgid "Charging"
+msgstr "جارٍ الشحن"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Show percentage in menu bar"
+msgstr "إظهار النسبة المئوية في شريط القوائم"
+
+#. TRANSLATORS: the names of a computer's two batteries.
+#: src/pages/battery/batterypage.cpp
+msgid "Main"
+msgstr "الرئيسية"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Extra"
+msgstr "الإضافية"
+
+#. TRANSLATORS: the name of one of a computer's batteries, such as "Battery 3".
+#: src/pages/battery/batterypage.cpp
+#, python-brace-format
+msgid "Battery {n}"
+msgstr "البطارية {n}"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Excellent"
+msgstr "ممتازة"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Normal"
+msgstr "عادية"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Poor"
+msgstr "ضعيفة"
+
+#. TRANSLATORS: a percentage, such as "92%".
+#: src/pages/battery/batterypage.cpp src/pages/display/displaypage.cpp
+#: src/pages/network/common/detailsdialog.cpp
+#, python-brace-format
+msgid "{percent}%"
+msgstr "{percent}%"
+
+#: src/pages/battery/batterypage.cpp
+#, python-brace-format
+msgid "Last charged to {percent}%"
+msgstr "آخر شحن إلى {percent}%"
+
+#: src/pages/battery/batterypage.cpp
+#, python-brace-format
+msgid "Limit charging to {percent}%"
+msgstr "تحديد الشحن عند {percent}%"
+
+#: src/pages/battery/batterypage.cpp
+#, python-brace-format
+msgid "While plugged in, charging stops at {end}% and resumes below {start}%, so the battery wears more slowly."
+msgstr "أثناء التوصيل بالطاقة، يتوقف الشحن عند {end}% ويُستأنف دون {start}%، لإبطاء تآكل البطارية."
+
+#: src/pages/battery/batterypage.cpp
+msgid "This computer's battery controller did not keep the limit, so the battery still charges fully."
+msgstr "لم يحتفظ متحكم بطارية هذا الكمبيوتر بالحد المعيّن، لذا لا تزال البطارية تشحن بالكامل."
+
+#: src/pages/battery/historygraph.cpp
+msgid "Fully charged"
+msgstr "مشحونة بالكامل"
+
+#: src/pages/battery/historygraph.cpp
+msgid "Not charging"
+msgstr "لا تشحن"
+
+#: src/pages/battery/historygraph.cpp
+msgid "On battery"
+msgstr "على البطارية"
+
+#: src/pages/battery/historygraph.cpp
+msgid "Plugged in"
+msgstr "متصل بالطاقة"
+
+#. TRANSLATORS: a weekday and a time in the graph's readout, such as "Mon 9:41 AM".
+#: src/pages/battery/historygraph.cpp
+#, python-brace-format
+msgid "{day} {time}"
+msgstr "{day} {time}"
+
+#. TRANSLATORS: the battery state and the time in the graph's readout, such as "Charging · 9:41 AM".
+#: src/pages/battery/historygraph.cpp
+#, python-brace-format
+msgid "{state} · {time}"
+msgstr "{state} · {time}"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Audio device"
+msgstr "جهاز صوت"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Headphones"
+msgstr "سماعات رأس"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Headset"
+msgstr "سماعة رأس بميكروفون"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Camera"
+msgstr "كاميرا"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Video camera"
+msgstr "كاميرا فيديو"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Computer"
+msgstr "كمبيوتر"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Game controller"
+msgstr "وحدة تحكم بالألعاب"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/window/pagelist.cpp
+msgid "Keyboard"
+msgstr "لوحة المفاتيح"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/mouse/mousepage.cpp
+#: src/window/pagelist.cpp
+msgid "Mouse"
+msgstr "الفأرة"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Drawing tablet"
+msgstr "لوح رسم"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Modem"
+msgstr "مودم"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Media player"
+msgstr "مشغل وسائط"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Network device"
+msgstr "جهاز شبكة"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Phone"
+msgstr "هاتف"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Printer"
+msgstr "طابعة"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Scanner"
+msgstr "ماسح ضوئي"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgctxt "device type"
+msgid "Display"
+msgstr "شاشة عرض"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/network/vpn/vpneditor.cpp
+msgid "Address"
+msgstr "العنوان"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Powered"
+msgstr "مُشغَّل"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Visible to other devices"
+msgstr "مرئي للأجهزة الأخرى"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Allow incoming pairing"
+msgstr "السماح بالاقتران الوارد"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Device type"
+msgstr "نوع الجهاز"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Model number"
+msgstr "رقم الطراز"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Version"
+msgstr "الإصدار"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Trusted"
+msgstr "موثوق"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Blocked"
+msgstr "محظور"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Forget this device"
+msgstr "نسيان هذا الجهاز"
+
+#: src/pages/bluetooth/bluetoothpage.cpp src/pages/network/vpn/vpndialogs.cpp
+msgid "Connected"
+msgstr "متصل"
+
+#: src/pages/bluetooth/bluetoothpage.cpp src/pages/network/vpn/vpndialogs.cpp
+msgid "Not connected"
+msgstr "غير متصل"
+
+#. TRANSLATORS: a device's connection and its battery level, such as "Connected · 80%".
+#: src/pages/bluetooth/bluetoothpage.cpp
+#, python-brace-format
+msgid "{status} · {percent}%"
+msgstr "{status} · {percent}%"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Cancel pairing"
+msgstr "إلغاء الاقتران"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Disconnect"
+msgstr "قطع الاتصال"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Discoverable"
+msgstr "قابل للاكتشاف"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Not discoverable"
+msgstr "غير قابل للاكتشاف"
+
+#: src/pages/bluetooth/bluetoothpage.cpp src/pages/sound/soundpage.cpp
+#: src/window/pagelist.cpp
+msgid "Bluetooth"
+msgstr "البلوتوث"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "My devices"
+msgstr "أجهزتي"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Other devices"
+msgstr "أجهزة أخرى"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Bluetooth service is unavailable"
+msgstr "خدمة البلوتوث غير متوفرة"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Bluetooth is blocked by a hardware switch"
+msgstr "البلوتوث محظور بواسطة مفتاح عتادي"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "No Bluetooth adapters found"
+msgstr "لم يتم العثور على محولات بلوتوث"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "No devices found. Make sure your device is discoverable."
+msgstr "لم يتم العثور على أجهزة. تأكد من أن جهازك قابل للاكتشاف."
+
+#: src/pages/cursortheme/cursorthemepage.cpp
+msgid "Cursor theme"
+msgstr "سمة المؤشر"
+
+#: src/pages/cursortheme/cursorthemepage.cpp
+msgid "Cursor size"
+msgstr "حجم المؤشر"
+
+#: src/pages/datetime/datetimepage.cpp src/window/pagelist.cpp
+msgid "Date & Time"
+msgstr "التاريخ والوقت"
+
+#: src/pages/datetime/datetimepage.cpp
+msgid "Auto sync"
+msgstr "المزامنة التلقائية"
+
+#: src/pages/datetime/datetimepage.cpp
+msgid "24-hour time"
+msgstr "توقيت 24 ساعة"
+
+#: src/pages/datetime/datetimepage.cpp
+msgid "Time zone"
+msgstr "المنطقة الزمنية"
+
+#: src/pages/datetime/datetimepage.cpp
+msgid "Unable to use auto sync. Please ensure your NTP service is installed."
+msgstr "تعذر استخدام المزامنة التلقائية. يرجى التأكد من تثبيت خدمة NTP."
+
+#: src/pages/datetime/timezonedialog.cpp
+msgid "Search city or country"
+msgstr "ابحث عن مدينة أو بلد"
+
+#: src/pages/datetime/timezonedialog.cpp
+msgid "No matching time zones"
+msgstr "لا توجد مناطق زمنية مطابقة"
+
+#: src/pages/datetime/timezonedialog.cpp
+msgid "Time Zone"
+msgstr "المنطقة الزمنية"
+
+#. TRANSLATORS: the button that makes the chosen time zone the system's.
+#: src/pages/datetime/timezonedialog.cpp
+msgid "Set"
+msgstr "تعيين"
+
+#: src/pages/datetime/timezonedialog.cpp
+msgid "Click the map or search to choose a time zone"
+msgstr "انقر على الخريطة أو ابحث لاختيار منطقة زمنية"
+
+#. TRANSLATORS: a time zone's city and its country or region, such as "Paris, France".
+#: src/pages/datetime/timezonedialog.cpp
+#, python-brace-format
+msgid "{city}, {region}"
+msgstr "{city}، {region}"
+
+#: src/pages/datetime/timezonedialog.cpp
+msgid "Current time zone"
+msgstr "المنطقة الزمنية الحالية"
+
+#: src/pages/datetime/timezonedialog.cpp
+#, python-brace-format
+msgid "Currently {zone}"
+msgstr "حاليًا {zone}"
+
+#: src/pages/datetime/timezonemap.cpp
+msgid "Same time as now"
+msgstr "نفس التوقيت الحالي"
+
+#: src/pages/datetime/timezonemap.cpp
+#, python-brace-format
+msgid "{n} hour ahead"
+msgid_plural "{n} hours ahead"
+msgstr[0] "متقدم بـ {n} ساعة"
+msgstr[1] "متقدم بساعة واحدة"
+msgstr[2] "متقدم بساعتين"
+msgstr[3] "متقدم بـ {n} ساعات"
+msgstr[4] "متقدم بـ {n} ساعة"
+msgstr[5] "متقدم بـ {n} ساعة"
+
+#: src/pages/datetime/timezonemap.cpp
+#, python-brace-format
+msgid "{n} hour behind"
+msgid_plural "{n} hours behind"
+msgstr[0] "متأخر بـ {n} ساعة"
+msgstr[1] "متأخر بساعة واحدة"
+msgstr[2] "متأخر بساعتين"
+msgstr[3] "متأخر بـ {n} ساعات"
+msgstr[4] "متأخر بـ {n} ساعة"
+msgstr[5] "متأخر بـ {n} ساعة"
+
+#: src/pages/datetime/timezonemap.cpp
+#, python-brace-format
+msgid "{n} min ahead"
+msgid_plural "{n} min ahead"
+msgstr[0] "متقدم بـ {n} دقيقة"
+msgstr[1] "متقدم بدقيقة واحدة"
+msgstr[2] "متقدم بدقيقتين"
+msgstr[3] "متقدم بـ {n} دقائق"
+msgstr[4] "متقدم بـ {n} دقيقة"
+msgstr[5] "متقدم بـ {n} دقيقة"
+
+#: src/pages/datetime/timezonemap.cpp
+#, python-brace-format
+msgid "{n} min behind"
+msgid_plural "{n} min behind"
+msgstr[0] "متأخر بـ {n} دقيقة"
+msgstr[1] "متأخر بدقيقة واحدة"
+msgstr[2] "متأخر بدقيقتين"
+msgstr[3] "متأخر بـ {n} دقائق"
+msgstr[4] "متأخر بـ {n} دقيقة"
+msgstr[5] "متأخر بـ {n} دقيقة"
+
+#: src/pages/datetime/timezonemap.cpp
+#, python-brace-format
+msgid "{hours} h {minutes} min ahead"
+msgstr "متقدم بـ {hours} س و{minutes} د"
+
+#: src/pages/datetime/timezonemap.cpp
+#, python-brace-format
+msgid "{hours} h {minutes} min behind"
+msgstr "متأخر بـ {hours} س و{minutes} د"
+
+#: src/pages/datetime/timezonemap.cpp
+msgid "Tomorrow"
+msgstr "غدًا"
+
+#: src/pages/datetime/timezonemap.cpp
+msgid "Yesterday"
+msgstr "أمس"
+
+#: src/pages/defaultapps/defaultappspage.cpp src/window/pagelist.cpp
+msgid "Default Apps"
+msgstr "التطبيقات الافتراضية"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Web browser"
+msgstr "متصفح الويب"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Email client"
+msgstr "عميل البريد الإلكتروني"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Text editor"
+msgstr "محرر النصوص"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Music player"
+msgstr "مشغل الموسيقى"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Video player"
+msgstr "مشغل الفيديو"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Image viewer"
+msgstr "عارض الصور"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Terminal"
+msgstr "الوحدة الطرفية"
+
+#: src/pages/defaultapps/defaultappspage.cpp src/pages/fonts/fontspage.cpp
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "None"
+msgstr "بلا"
+
+#: src/pages/display/displaypage.cpp
+#, python-brace-format
+msgid "{item} (Recommended)"
+msgstr "{item} (موصى به)"
+
+#: src/pages/display/displaypage.cpp src/window/pagelist.cpp
+msgid "Display"
+msgstr "العرض"
+
+#: src/pages/display/displaypage.cpp
+msgid "Brightness"
+msgstr "السطوع"
+
+#: src/pages/display/displaypage.cpp
+msgid "Resolution"
+msgstr "الدقة"
+
+#: src/pages/display/displaypage.cpp
+msgid "Refresh rate"
+msgstr "معدل التحديث"
+
+#: src/pages/display/displaypage.cpp
+msgid "Scale"
+msgstr "المقياس"
+
+#: src/pages/display/displaypage.cpp
+msgid "Rotation"
+msgstr "التدوير"
+
+#: src/pages/display/displaypage.cpp
+msgctxt "rotation"
+msgid "Normal"
+msgstr "عادي"
+
+#: src/pages/display/displaypage.cpp
+msgid "Enabled"
+msgstr "مفعّل"
+
+#: src/pages/display/displaypage.cpp
+msgid "Primary"
+msgstr "أساسي"
+
+#: src/pages/display/displaypage.cpp src/pages/power/powerpage.cpp
+msgid "Mode"
+msgstr "الوضع"
+
+#: src/pages/display/displaypage.cpp
+msgid "Position"
+msgstr "الموضع"
+
+#: src/pages/display/displaypage.cpp
+msgid "Night Light"
+msgstr "الإضاءة الليلية"
+
+#: src/pages/display/displaypage.cpp
+msgid "Color temperature"
+msgstr "درجة حرارة اللون"
+
+#: src/pages/display/displaypage.cpp
+msgid "Less warm"
+msgstr "أقل دفئًا"
+
+#: src/pages/display/displaypage.cpp
+msgid "More warm"
+msgstr "أكثر دفئًا"
+
+#: src/pages/display/displaypage.cpp
+msgid "Schedule"
+msgstr "الجدول"
+
+#: src/pages/display/displaypage.cpp src/pages/power/powerpage.cpp
+msgid "Never"
+msgstr "أبدًا"
+
+#: src/pages/display/displaypage.cpp
+msgid "Sunset to sunrise"
+msgstr "من الغروب إلى الشروق"
+
+#: src/pages/display/displaypage.cpp src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Custom"
+msgstr "مخصص"
+
+#: src/pages/display/displaypage.cpp
+msgid "Sunset"
+msgstr "الغروب"
+
+#: src/pages/display/displaypage.cpp
+msgid "Sunrise"
+msgstr "الشروق"
+
+#: src/pages/display/displaypage.cpp
+msgid "From"
+msgstr "من"
+
+#: src/pages/display/displaypage.cpp
+msgid "To"
+msgstr "إلى"
+
+#: src/pages/display/displaypage.cpp
+msgid "Screen"
+msgstr "الشاشة"
+
+#: src/pages/display/displaypage.cpp
+msgid "Display configuration is unavailable in this session."
+msgstr "إعدادات العرض غير متوفرة في هذه الجلسة."
+
+#: src/pages/display/displaypage.cpp
+#, python-brace-format
+msgid "The previous settings come back in {n} second."
+msgid_plural "The previous settings come back in {n} seconds."
+msgstr[0] "ستعود الإعدادات السابقة خلال {n} ثانية."
+msgstr[1] "ستعود الإعدادات السابقة خلال ثانية واحدة."
+msgstr[2] "ستعود الإعدادات السابقة خلال ثانيتين."
+msgstr[3] "ستعود الإعدادات السابقة خلال {n} ثوانٍ."
+msgstr[4] "ستعود الإعدادات السابقة خلال {n} ثانية."
+msgstr[5] "ستعود الإعدادات السابقة خلال {n} ثانية."
+
+#: src/pages/display/displaypage.cpp
+msgid "Keep these display settings?"
+msgstr "هل تريد الاحتفاظ بإعدادات العرض هذه؟"
+
+#: src/pages/display/displaypage.cpp
+msgid "Revert"
+msgstr "تراجع"
+
+#: src/pages/display/displaypage.cpp
+msgid "Keep"
+msgstr "الاحتفاظ"
+
+#: src/pages/dock/dockpage.cpp src/window/pagelist.cpp
+msgid "Dock & Desktop"
+msgstr "الشريط وسطح المكتب"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Dock"
+msgstr "الشريط"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Left"
+msgstr "يسار"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Bottom"
+msgstr "أسفل"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Right"
+msgstr "يمين"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Size"
+msgstr "الحجم"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Small"
+msgstr "صغير"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Large"
+msgstr "كبير"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Magnification"
+msgstr "التكبير"
+
+#: src/pages/dock/dockpage.cpp src/pages/network/vpn/vpneditor.cpp
+#: src/pages/notifications/notificationspage.cpp
+msgid "Off"
+msgstr "متوقف"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Glass effect"
+msgstr "التأثير الزجاجي"
+
+#: src/pages/dock/dockpage.cpp
+msgid "More clear"
+msgstr "أكثر شفافية"
+
+#: src/pages/dock/dockpage.cpp
+msgid "More tinted"
+msgstr "أكثر تلوينًا"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Style"
+msgstr "النمط"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Floating"
+msgstr "عائم"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Docked"
+msgstr "ملتصق"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Display mode"
+msgstr "وضع العرض"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Always show"
+msgstr "إظهار دائمًا"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Always hide"
+msgstr "إخفاء دائمًا"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Smart hide"
+msgstr "إخفاء ذكي"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Minimized windows area"
+msgstr "منطقة النوافذ المصغرة"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Desktop"
+msgstr "سطح المكتب"
+
+#: src/pages/dock/dockpage.cpp src/pages/hotcorners/hotcornerspage.cpp
+#: src/window/pagelist.cpp
+msgid "Hot Corners"
+msgstr "الزوايا النشطة"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "The sensor could not read your finger. Try again."
+msgstr "تعذر على المستشعر قراءة إصبعك. حاول مرة أخرى."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "The swipe was too short. Try again."
+msgstr "كانت حركة التمرير قصيرة جدًا. حاول مرة أخرى."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "That was too fast. Try again, a little slower."
+msgstr "كان ذلك سريعًا جدًا. حاول مرة أخرى ببطء أكثر قليلًا."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Center your finger on the sensor and try again."
+msgstr "ضع إصبعك في منتصف المستشعر وحاول مرة أخرى."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Lift your finger, then place it on the sensor again."
+msgstr "ارفع إصبعك، ثم ضعه على المستشعر مرة أخرى."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "The sensor is busy"
+msgstr "المستشعر مشغول"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Another program is using the fingerprint sensor. Close it and try again."
+msgstr "يستخدم برنامج آخر مستشعر البصمة. أغلقه وحاول مرة أخرى."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "This fingerprint is already added"
+msgstr "هذه البصمة مضافة بالفعل"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Try a different finger, or delete the fingerprint that is already stored."
+msgstr "جرّب إصبعًا آخر، أو احذف البصمة المحفوظة بالفعل."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "The sensor is full"
+msgstr "المستشعر ممتلئ"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "The fingerprint sensor has no room for another fingerprint. Delete one and try again."
+msgstr "لا توجد مساحة في مستشعر البصمة لبصمة أخرى. احذف واحدة وحاول مرة أخرى."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "The sensor was disconnected"
+msgstr "تم فصل المستشعر"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Connect the fingerprint sensor again and try once more."
+msgstr "أعد توصيل مستشعر البصمة وحاول مرة أخرى."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Couldn’t add the fingerprint"
+msgstr "تعذر إضافة البصمة"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Something went wrong while reading your finger. Try again."
+msgstr "حدث خطأ أثناء قراءة إصبعك. حاول مرة أخرى."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Swipe your finger across the sensor"
+msgstr "مرّر إصبعك عبر المستشعر"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Place your finger on the sensor"
+msgstr "ضع إصبعك على المستشعر"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Repeat until the fingerprint is complete."
+msgstr "كرر ذلك حتى تكتمل البصمة."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Adjust your grip"
+msgstr "عدّل موضع إصبعك"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Keep lifting and resting your finger, changing its position a little each time."
+msgstr "استمر في رفع إصبعك ووضعه، مع تغيير موضعه قليلًا في كل مرة."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Lift and rest your finger repeatedly."
+msgstr "ارفع إصبعك وضعه بشكل متكرر."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Add Fingerprint"
+msgstr "إضافة بصمة"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Fingerprint added"
+msgstr "تمت إضافة البصمة"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Your fingerprint is ready to use."
+msgstr "بصمتك جاهزة للاستخدام."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Try Again"
+msgstr "حاول مرة أخرى"
+
+#: src/pages/fingerprint/fingerprintpage.cpp src/window/pagelist.cpp
+msgid "Fingerprint"
+msgstr "بصمة الإصبع"
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+msgid "No fingerprints added"
+msgstr "لم تُضف أي بصمات"
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+msgid "Add Fingerprint…"
+msgstr "إضافة بصمة…"
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+msgid "The fingerprints cannot be read. Manage them from your own desktop session."
+msgstr "تعذرت قراءة البصمات. أدرها من جلسة سطح المكتب الخاصة بك."
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+msgid "Delete this fingerprint"
+msgstr "حذف هذه البصمة"
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+#, python-brace-format
+msgid "Delete “{name}”? You will no longer be able to use it to authenticate."
+msgstr "هل تريد حذف \"{name}\"؟ لن تتمكن بعد الآن من استخدامها للمصادقة."
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+msgid "The sensor is being used by another program. Try again in a moment."
+msgstr "المستشعر قيد الاستخدام بواسطة برنامج آخر. حاول مرة أخرى بعد لحظة."
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+msgid "The fingerprint could not be deleted."
+msgstr "تعذر حذف البصمة."
+
+#: src/pages/fingerprint/fingers.cpp
+#, python-brace-format
+msgid "Fingerprint {number}"
+msgstr "البصمة {number}"
+
+#. TRANSLATORS: a font size in points, such as "9pt".
+#: src/pages/fonts/fontspage.cpp
+#, python-brace-format
+msgid "{size}pt"
+msgstr "{size} نقطة"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "General font"
+msgstr "الخط العام"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Fixed font"
+msgstr "الخط ثابت العرض"
+
+#: src/pages/fonts/fontspage.cpp
+#, python-brace-format
+msgid "{size} (Default)"
+msgstr "{size} (افتراضي)"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Font size"
+msgstr "حجم الخط"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Hinting"
+msgstr "التلميح"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Slight"
+msgstr "خفيف"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Medium"
+msgstr "متوسط"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Full"
+msgstr "كامل"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Anti-Aliasing"
+msgstr "تنعيم الحواف"
+
+#: src/pages/general/generalpage.cpp src/pages/shortcuts/shortcutsmodel.cpp
+#: src/window/pagelist.cpp
+msgid "General"
+msgstr "عام"
+
+#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Control"
+msgstr "Control"
+
+#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Option"
+msgstr "Option"
+
+#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Command"
+msgstr "Command"
+
+#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Meta"
+msgstr "Meta"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Show All Windows"
+msgstr "إظهار جميع النوافذ"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Show Desktop"
+msgstr "إظهار سطح المكتب"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Apps"
+msgstr "التطبيقات"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Lock Screen"
+msgstr "قفل الشاشة"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Hot corners are managed by the Cutefish compositor, which is not running."
+msgstr "تُدار الزوايا النشطة بواسطة مؤلف Cutefish، وهو لا يعمل."
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Top left"
+msgstr "أعلى اليسار"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Top right"
+msgstr "أعلى اليمين"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Bottom left"
+msgstr "أسفل اليسار"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Bottom right"
+msgstr "أسفل اليمين"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Move the pointer into a corner of the screen to run its action. Hold modifier keys while choosing an action to make the corner work only while they are held."
+msgstr "حرّك المؤشر إلى إحدى زوايا الشاشة لتنفيذ إجرائها. اضغط باستمرار على مفاتيح التعديل أثناء اختيار الإجراء لجعل الزاوية تعمل فقط أثناء الضغط عليها."
+
+#. TRANSLATORS: the keys a hot corner needs held and its action, such as "Ctrl + Alt – Lock Screen".
+#: src/pages/hotcorners/hotcornerspage.cpp
+#, python-brace-format
+msgid "{keys} – {action}"
+msgstr "{keys} – {action}"
+
+#: src/pages/icontheme/iconthemepage.cpp
+msgid "Icon theme"
+msgstr "سمة الأيقونات"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Input method"
+msgstr "طريقة الإدخال"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Input methods can only be selected in a Cutefish Wayland session."
+msgstr "لا يمكن تحديد طرق الإدخال إلا في جلسة Cutefish Wayland."
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "The selected input method is not running."
+msgstr "طريقة الإدخال المحددة لا تعمل."
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Applications started before the input method may need to be restarted."
+msgstr "قد يلزم إعادة تشغيل التطبيقات التي بدأت قبل طريقة الإدخال."
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Shortcut key"
+msgstr "مفتاح الاختصار"
+
+#: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
+msgid "Layout"
+msgstr "التخطيط"
+
+#: src/pages/keyboard/keyboardpage.cpp src/pages/shortcuts/shortcutspage.cpp
+#: src/window/pagelist.cpp
+msgid "Keyboard Shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Key repeat"
+msgstr "تكرار المفاتيح"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Delay until repeat"
+msgstr "التأخير قبل التكرار"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Repeat rate"
+msgstr "معدل التكرار"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "The key next to the space bar works as Command and the one beside it as Option, on any keyboard: Command+C copies, Command+Tab switches windows, Command+Q quits. The shortcuts can be changed in Keyboard Shortcuts."
+msgstr "يعمل المفتاح المجاور لمفتاح المسافة بصفته Command والمفتاح الذي يليه بصفته Option على أي لوحة مفاتيح: Command+C للنسخ، وCommand+Tab للتبديل بين النوافذ، وCommand+Q للإنهاء. يمكن تغيير الاختصارات من اختصارات لوحة المفاتيح."
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be changed in Keyboard Shortcuts."
+msgstr "يُعد Ctrl مفتاح الاختصار، ويُستخدم Alt للتبديل بين النوافذ. يمكن تغيير الاختصارات من اختصارات لوحة المفاتيح."
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No layouts found"
+msgstr "لم يتم العثور على تخطيطات"
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Search layouts"
+msgstr "البحث في التخطيطات"
+
+#: src/pages/language/addlanguagedialog.cpp
+msgid "Add Language"
+msgstr "إضافة لغة"
+
+#: src/pages/language/addlanguagedialog.cpp
+msgid "Search languages"
+msgstr "البحث في اللغات"
+
+#: src/pages/language/addlanguagedialog.cpp
+msgid "Loading languages…"
+msgstr "جارٍ تحميل اللغات…"
+
+#: src/pages/language/addlanguagedialog.cpp
+msgid "No languages found"
+msgstr "لم يتم العثور على لغات"
+
+#: src/pages/language/chooseregiondialog.cpp
+msgid "Choose Region"
+msgstr "اختيار المنطقة"
+
+#: src/pages/language/chooseregiondialog.cpp
+msgid "Search regions"
+msgstr "البحث في المناطق"
+
+#: src/pages/language/chooseregiondialog.cpp
+msgid "Choose"
+msgstr "اختيار"
+
+#: src/pages/language/chooseregiondialog.cpp
+msgid "Loading regions…"
+msgstr "جارٍ تحميل المناطق…"
+
+#: src/pages/language/chooseregiondialog.cpp
+msgid "No regions found"
+msgstr "لم يتم العثور على مناطق"
+
+#: src/pages/language/language.cpp
+msgid "Could not save preferred languages. Please try again."
+msgstr "تعذر حفظ اللغات المفضلة. يرجى المحاولة مرة أخرى."
+
+#: src/pages/language/languagepage.cpp
+#, python-brace-format
+msgid "Automatic ({value})"
+msgstr "تلقائي ({value})"
+
+#: src/pages/language/languagepage.cpp
+msgctxt "measurement system"
+msgid "US"
+msgstr "أمريكي"
+
+#: src/pages/language/languagepage.cpp
+msgctxt "measurement system"
+msgid "UK"
+msgstr "بريطاني"
+
+#: src/pages/language/languagepage.cpp
+msgctxt "measurement system"
+msgid "Metric"
+msgstr "متري"
+
+#: src/pages/language/languagepage.cpp
+msgid "Fahrenheit (°F)"
+msgstr "فهرنهايت (°F)"
+
+#: src/pages/language/languagepage.cpp
+msgid "Celsius (°C)"
+msgstr "مئوية (°C)"
+
+#: src/pages/language/languagepage.cpp src/window/pagelist.cpp
+msgid "Language & Region"
+msgstr "اللغة والمنطقة"
+
+#: src/pages/language/languagepage.cpp
+msgid "Preferred languages"
+msgstr "اللغات المفضلة"
+
+#: src/pages/language/languagepage.cpp
+msgid "Add language…"
+msgstr "إضافة لغة…"
+
+#: src/pages/language/languagepage.cpp
+msgid "Drag a language to the top to make it the system language. Right-click a language to remove it."
+msgstr "اسحب لغة إلى الأعلى لجعلها لغة النظام. انقر بزر الفأرة الأيمن على لغة لإزالتها."
+
+#: src/pages/language/languagepage.cpp
+msgid "Region"
+msgstr "المنطقة"
+
+#: src/pages/language/languagepage.cpp
+msgid "First day of week"
+msgstr "أول أيام الأسبوع"
+
+#: src/pages/language/languagepage.cpp
+msgid "Measurement system"
+msgstr "نظام القياس"
+
+#: src/pages/language/languagepage.cpp
+msgid "Temperature"
+msgstr "درجة الحرارة"
+
+#: src/pages/language/languagepage.cpp
+msgid "Applications that are already open may use the new region after they restart."
+msgstr "قد تستخدم التطبيقات المفتوحة بالفعل المنطقة الجديدة بعد إعادة تشغيلها."
+
+#: src/pages/language/languagepage.cpp
+msgid "Format preview"
+msgstr "معاينة التنسيق"
+
+#: src/pages/language/languagepage.cpp
+msgid "Date"
+msgstr "التاريخ"
+
+#: src/pages/language/languagepage.cpp
+msgid "Date and time"
+msgstr "التاريخ والوقت"
+
+#: src/pages/language/languagepage.cpp
+msgid "Number"
+msgstr "الرقم"
+
+#: src/pages/language/languagepage.cpp
+msgid "Currency"
+msgstr "العملة"
+
+#: src/pages/language/preferredlanguagelist.cpp
+msgid "System language"
+msgstr "لغة النظام"
+
+#: src/pages/language/preferredlanguagelist.cpp
+msgid "Remove language"
+msgstr "إزالة اللغة"
+
+#: src/pages/menubar/menubarpage.cpp src/window/pagelist.cpp
+msgid "Menu Bar"
+msgstr "شريط القوائم"
+
+#: src/pages/menubar/menubarpage.cpp
+msgid "Show menu bar background"
+msgstr "إظهار خلفية شريط القوائم"
+
+#: src/pages/menubar/menubarpage.cpp
+msgid "Menu Bar Controls"
+msgstr "عناصر تحكم شريط القوائم"
+
+#: src/pages/mouse/mousepage.cpp
+msgid "Left hand"
+msgstr "اليد اليسرى"
+
+#: src/pages/mouse/mousepage.cpp src/pages/touchpad/touchpadpage.cpp
+msgid "Natural scrolling"
+msgstr "التمرير الطبيعي"
+
+#: src/pages/mouse/mousepage.cpp
+msgid "Mouse acceleration"
+msgstr "تسارع الفأرة"
+
+#: src/pages/mouse/mousepage.cpp src/pages/touchpad/touchpadpage.cpp
+msgid "Pointer speed"
+msgstr "سرعة المؤشر"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Auto-Join"
+msgstr "الانضمام التلقائي"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Connect Automatically"
+msgstr "الاتصال تلقائيًا"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IP Settings"
+msgstr "إعدادات IP"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Wi-Fi type"
+msgstr "نوع Wi-Fi"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Security"
+msgstr "الأمان"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Signal"
+msgstr "الإشارة"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "IPv4 address"
+msgstr "عنوان IPv4"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IPv6 address"
+msgstr "عنوان IPv6"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "MAC address"
+msgstr "عنوان MAC"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Gateway"
+msgstr "البوابة"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "DNS"
+msgstr "DNS"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Forget this network"
+msgstr "نسيان هذه الشبكة"
+
+#: src/pages/network/common/ipsettingsview.cpp
+msgid "Configure IPv4"
+msgstr "تكوين IPv4"
+
+#: src/pages/network/common/ipsettingsview.cpp
+msgid "IP Address"
+msgstr "عنوان IP"
+
+#: src/pages/network/common/ipsettingsview.cpp
+msgid "Subnet Mask"
+msgstr "قناع الشبكة الفرعية"
+
+#: src/pages/network/common/ipsettingsview.cpp
+msgid "Router"
+msgstr "الموجه"
+
+#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Optional"
+msgstr "اختياري"
+
+#: src/pages/network/common/ipsettingsview.cpp
+msgid "Configure IPv6"
+msgstr "تكوين IPv6"
+
+#: src/pages/network/common/ipsettingsview.cpp
+msgid "Prefix Length"
+msgstr "طول البادئة"
+
+#: src/pages/network/common/ipsettingsview.cpp
+msgid "Automatic DNS"
+msgstr "DNS تلقائي"
+
+#: src/pages/network/common/ipsettingsview.cpp
+msgid "DNS Servers"
+msgstr "خوادم DNS"
+
+#: src/pages/network/common/ipsettingsview.cpp
+msgid "These servers are asked before the network's own."
+msgstr "يتم الاستعلام من هذه الخوادم قبل خوادم الشبكة نفسها."
+
+#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Saving…"
+msgstr "جارٍ الحفظ…"
+
+#: src/pages/network/ethernet/ethernetpage.cpp src/window/pagelist.cpp
+msgid "Ethernet"
+msgstr "إيثرنت"
+
+#: src/pages/network/hotspot/hotspotpage.cpp src/pages/network/networkpage.cpp
+#: src/pages/network/wlan/wlanpage.cpp src/window/pagelist.cpp
+msgid "Hotspot"
+msgstr "نقطة الاتصال"
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Wi-Fi hotspot"
+msgstr "نقطة اتصال Wi-Fi"
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Network name"
+msgstr "اسم الشبكة"
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Generate password"
+msgstr "إنشاء كلمة سر"
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Turn On Wi-Fi Hotspot?"
+msgstr "هل تريد تشغيل نقطة اتصال Wi-Fi؟"
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+#, python-brace-format
+msgid "Turning on the hotspot will disconnect from “{network}”, and you will not have access to the internet it provides."
+msgstr "سيؤدي تشغيل نقطة الاتصال إلى قطع الاتصال بـ \"{network}\"، ولن تتمكن من الوصول إلى الإنترنت الذي توفره."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Turn on"
+msgstr "تشغيل"
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Share this computer's internet connection by creating a Wi-Fi network other devices can join. The connection to share must come from a source other than Wi-Fi."
+msgstr "شارك اتصال الإنترنت الخاص بهذا الحاسوب عبر إنشاء شبكة Wi-Fi يمكن للأجهزة الأخرى الانضمام إليها. يجب أن يكون الاتصال المراد مشاركته من مصدر غير Wi-Fi."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Turn on Wi-Fi to use the hotspot."
+msgstr "شغّل Wi-Fi لاستخدام نقطة الاتصال."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "System policy prohibits use as a hotspot."
+msgstr "تمنع سياسة النظام الاستخدام كنقطة اتصال."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+#, python-brace-format
+msgid "Other devices can join “{network}” with the password below. Turn off the hotspot to use Wi-Fi on this computer."
+msgstr "يمكن للأجهزة الأخرى الانضمام إلى \"{network}\" باستخدام كلمة السر أدناه. أوقف تشغيل نقطة الاتصال لاستخدام Wi-Fi على هذا الحاسوب."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Network name cannot be empty."
+msgstr "لا يمكن أن يكون اسم الشبكة فارغًا."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Network name is too long."
+msgstr "اسم الشبكة طويل جدًا."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "The password must have at least 8 characters."
+msgstr "يجب أن تتكون كلمة السر من 8 أحرف على الأقل."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "The password must have at most 63 characters."
+msgstr "يجب أن تتكون كلمة السر من 63 حرفًا على الأكثر."
+
+#: src/pages/network/networkpage.cpp src/window/pagelist.cpp
+msgid "Network"
+msgstr "الشبكة"
+
+#: src/pages/network/networkpage.cpp src/pages/network/vpn/vpnpage.cpp
+#: src/window/pagelist.cpp
+msgid "VPN"
+msgstr "VPN"
+
+#: src/pages/network/networkpage.cpp src/pages/network/proxy/proxypage.cpp
+#: src/window/pagelist.cpp
+msgid "Proxy"
+msgstr "الوكيل"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "No proxy"
+msgstr "بلا وكيل"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "Use proxy auto configuration URL"
+msgstr "استخدام عنوان URL للتكوين التلقائي للوكيل"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "Use manually specified proxy configuration"
+msgstr "استخدام تكوين الوكيل المحدد يدويًا"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "Select file"
+msgstr "تحديد ملف"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "HTTP proxy"
+msgstr "وكيل HTTP"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "Port"
+msgstr "المنفذ"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "Also use this proxy for FTP"
+msgstr "استخدام هذا الوكيل لبروتوكول FTP أيضًا"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "FTP proxy"
+msgstr "وكيل FTP"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "SOCKS proxy"
+msgstr "وكيل SOCKS"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Add VPN"
+msgstr "إضافة VPN"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Type"
+msgstr "النوع"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+#, python-brace-format
+msgid "{type} (Not Installed)"
+msgstr "{type} (غير مثبّت)"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Status"
+msgstr "الحالة"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Export to file…"
+msgstr "تصدير إلى ملف…"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Export VPN Configuration"
+msgstr "تصدير تكوين VPN"
+
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/network/vpn/vpndialogs.cpp src/pages/network/vpn/vpnpage.cpp
+#, python-brace-format
+msgid "VPN configurations ({patterns})"
+msgstr "تكوينات VPN ({patterns})"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Remove VPN"
+msgstr "إزالة VPN"
+
+#: src/pages/network/vpn/vpndialogs.cpp src/pages/network/vpn/vpnpage.cpp
+msgid "Connecting…"
+msgstr "جارٍ الاتصال…"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Show advanced options"
+msgstr "إظهار الخيارات المتقدمة"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Asked on connect"
+msgstr "يُطلب عند الاتصال"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Choose…"
+msgstr "اختيار…"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Hide advanced options"
+msgstr "إخفاء الخيارات المتقدمة"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Private key"
+msgstr "المفتاح الخاص"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Interface name"
+msgstr "اسم الواجهة"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "From the name"
+msgstr "من الاسم"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Listen port"
+msgstr "منفذ الاستماع"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Automatic"
+msgstr "تلقائي"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Firewall mark"
+msgstr "علامة جدار الحماية"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "MTU"
+msgstr "MTU"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Add routes for the peers' allowed IPs"
+msgstr "إضافة مسارات لعناوين IP المسموح بها للأقران"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Add peer"
+msgstr "إضافة قرين"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Peer"
+msgstr "القرين"
+
+#: src/pages/network/vpn/vpneditor.cpp src/pages/privacy/privacypage.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Remove"
+msgstr "إزالة"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Public key"
+msgstr "المفتاح العام"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Preshared key"
+msgstr "المفتاح المشترك مسبقًا"
+
+#. TRANSLATORS: a placeholder: the stored key stays unless a new one is typed.
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Kept"
+msgstr "محتفظ به"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Endpoint"
+msgstr "نقطة النهاية"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Allowed IPs"
+msgstr "عناوين IP المسموح بها"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "All traffic"
+msgstr "كل حركة المرور"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Keepalive"
+msgstr "إبقاء الاتصال"
+
+#: src/pages/network/vpn/vpneditor.cpp
+#, python-brace-format
+msgid "Peer {number}"
+msgstr "النظير {number}"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Name"
+msgstr "الاسم"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Available to all users"
+msgstr "متاح لجميع المستخدمين"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Use only for resources on its network"
+msgstr "استخدامه لموارد شبكته فقط"
+
+#: src/pages/network/vpn/vpneditor.cpp
+#, python-brace-format
+msgid "Install {package} to set up this kind of VPN."
+msgstr "ثبّت {package} لإعداد هذا النوع من VPN."
+
+#: src/pages/network/vpn/vpnformmodel.cpp
+msgid "Saved for all"
+msgstr "محفوظ للجميع"
+
+#: src/pages/network/vpn/vpnformmodel.cpp
+msgid "Saved"
+msgstr "محفوظ"
+
+#: src/pages/network/vpn/vpnformmodel.cpp
+msgid "Ask each time"
+msgstr "السؤال في كل مرة"
+
+#: src/pages/network/vpn/vpnformmodel.cpp
+msgid "Not needed"
+msgstr "غير مطلوب"
+
+#: src/pages/network/vpn/vpnpage.cpp
+msgid "Add your user name to connect."
+msgstr "أضف اسم المستخدم الخاص بك للاتصال."
+
+#: src/pages/network/vpn/vpnpage.cpp
+msgid "Add VPN…"
+msgstr "إضافة VPN…"
+
+#: src/pages/network/vpn/vpnpage.cpp
+msgid "Import from file…"
+msgstr "استيراد من ملف…"
+
+#: src/pages/network/vpn/vpnpage.cpp
+msgid "Import VPN Configuration"
+msgstr "استيراد إعدادات VPN"
+
+#: src/pages/network/vpn/vpnpage.cpp
+msgid "Importing…"
+msgstr "جارٍ الاستيراد…"
+
+#: src/pages/network/vpn/vpnpage.cpp
+msgid "Import the configuration file your VPN provider gives you, such as an OpenVPN .ovpn or a WireGuard .conf file."
+msgstr "استورد ملف الإعدادات الذي يقدمه لك مزود خدمة VPN، مثل ملف OpenVPN .ovpn أو ملف WireGuard .conf."
+
+#. TRANSLATORS: a Wi-Fi network's security: none, anyone can join.
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Open"
+msgstr "مفتوحة"
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "WPA Enterprise"
+msgstr "WPA للمؤسسات"
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "WPA2 Enterprise"
+msgstr "WPA2 للمؤسسات"
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "WPA3 Enterprise"
+msgstr "WPA3 للمؤسسات"
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Add Other Network"
+msgstr "إضافة شبكة أخرى"
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+#, python-brace-format
+msgid "Join “{network}”"
+msgstr "الانضمام إلى \"{network}\""
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Username"
+msgstr "اسم المستخدم"
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "This network signs in with a certificate, which can't be set up here yet."
+msgstr "تسجّل هذه الشبكة الدخول باستخدام شهادة، ولا يمكن إعداد ذلك من هنا بعد."
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Join"
+msgstr "انضمام"
+
+#: src/pages/network/wlan/wlanpage.cpp src/window/pagelist.cpp
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/pages/network/wlan/wlanpage.cpp
+msgid "Known networks"
+msgstr "الشبكات المعروفة"
+
+#: src/pages/network/wlan/wlanpage.cpp
+msgid "Other networks"
+msgstr "شبكات أخرى"
+
+#: src/pages/network/wlan/wlanpage.cpp
+msgid "Add other…"
+msgstr "إضافة شبكة أخرى…"
+
+#: src/pages/notifications/notificationspage.cpp src/window/pagelist.cpp
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#: src/pages/notifications/notificationspage.cpp
+msgid "Do Not Disturb"
+msgstr "عدم الإزعاج"
+
+#: src/pages/notifications/notificationspage.cpp
+msgid "Applications"
+msgstr "التطبيقات"
+
+#: src/pages/notifications/notificationspage.cpp
+msgid "Applications appear here after they send a notification."
+msgstr "تظهر التطبيقات هنا بعد إرسالها إشعارًا."
+
+#: src/pages/notifications/notificationspage.cpp
+msgid "Notifications that skip the banner still go to the Notification Center. Turned off, they are dropped."
+msgstr "الإشعارات التي تتخطى اللافتة تظل تصل إلى مركز الإشعارات. وعند إيقافها، يتم تجاهلها."
+
+#: src/pages/notifications/notificationspage.cpp
+msgid "Banners"
+msgstr "اللافتات"
+
+#: src/pages/notifications/notificationspage.cpp
+msgid "Notification Center only"
+msgstr "مركز الإشعارات فقط"
+
+#: src/pages/power/powerpage.cpp
+#, python-brace-format
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} دقيقة"
+msgstr[1] "دقيقة واحدة"
+msgstr[2] "دقيقتان"
+msgstr[3] "{n} دقائق"
+msgstr[4] "{n} دقيقة"
+msgstr[5] "{n} دقيقة"
+
+#: src/pages/power/powerpage.cpp
+msgid "Power save"
+msgstr "توفير الطاقة"
+
+#: src/pages/power/powerpage.cpp
+msgid "Balanced"
+msgstr "متوازن"
+
+#: src/pages/power/powerpage.cpp
+msgid "Performance"
+msgstr "الأداء"
+
+#: src/pages/power/powerpage.cpp src/window/pagelist.cpp
+msgid "Power"
+msgstr "الطاقة"
+
+#: src/pages/power/powerpage.cpp
+msgid "Turn off display when inactive on battery"
+msgstr "إيقاف تشغيل الشاشة عند عدم النشاط على البطارية"
+
+#: src/pages/power/powerpage.cpp
+msgid "Reduces performance and power consumption."
+msgstr "يقلل الأداء واستهلاك الطاقة."
+
+#: src/pages/power/powerpage.cpp
+msgid "Standard performance and power consumption."
+msgstr "أداء واستهلاك طاقة قياسيان."
+
+#: src/pages/power/powerpage.cpp
+msgid "Higher performance, with more power consumption and heat."
+msgstr "أداء أعلى، مع مزيد من استهلاك الطاقة والحرارة."
+
+#: src/pages/power/powerpage.cpp
+msgid "Performance is limited because the computer is on your lap."
+msgstr "الأداء محدود لأن الحاسوب موضوع على حجرك."
+
+#: src/pages/power/powerpage.cpp
+msgid "Performance is limited because the computer is too hot."
+msgstr "الأداء محدود لأن الحاسوب ساخن جدًا."
+
+#: src/pages/power/powerpage.cpp
+msgid "Performance is currently limited."
+msgstr "الأداء محدود حاليًا."
+
+#: src/pages/power/powerpage.cpp
+msgid "Turn off display when inactive on power adapter"
+msgstr "إيقاف تشغيل الشاشة عند عدم النشاط على محول الطاقة"
+
+#: src/pages/power/powerpage.cpp
+msgid "Turn off display when inactive"
+msgstr "إيقاف تشغيل الشاشة عند عدم النشاط"
+
+#: src/pages/power/powerpage.cpp
+msgid "Prevent automatic sleeping on power adapter when the display is off"
+msgstr "منع السكون التلقائي على محول الطاقة عندما تكون الشاشة مطفأة"
+
+#: src/pages/power/powerpage.cpp
+msgid "Prevent automatic sleeping when the display is off"
+msgstr "منع السكون التلقائي عندما تكون الشاشة مطفأة"
+
+#: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
+msgid "Privacy"
+msgstr "الخصوصية"
+
+#: src/pages/privacy/privacypage.cpp
+msgid "Computer control"
+msgstr "التحكم بالحاسوب"
+
+#: src/pages/privacy/privacypage.cpp
+msgid "Computer control is managed by the Cutefish compositor, which is not running."
+msgstr "يُدار التحكم بالحاسوب بواسطة مؤلف Cutefish، وهو لا يعمل حاليًا."
+
+#: src/pages/privacy/privacypage.cpp
+msgid "No apps are allowed to control this computer without asking."
+msgstr "لا يُسمح لأي تطبيق بالتحكم في هذا الحاسوب دون استئذان."
+
+#: src/pages/privacy/privacypage.cpp
+msgid "An app you always allow can let its agent see the screen and use the pointer and keyboard without asking first. The Stop button in the menu bar still shows while it is in control."
+msgstr "يمكن للتطبيق الذي تسمح له دائمًا أن يتيح لوكيله رؤية الشاشة واستخدام المؤشر ولوحة المفاتيح دون استئذان مسبق. ويظل زر إيقاف ظاهرًا في شريط القوائم أثناء تحكمه."
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Press the new shortcut…"
+msgstr "اضغط على الاختصار الجديد…"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Press the shortcut…"
+msgstr "اضغط على الاختصار…"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "No shortcut. Add one below."
+msgstr "لا يوجد اختصار. أضف واحدًا أدناه."
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Add shortcut"
+msgstr "إضافة اختصار"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Restore default"
+msgstr "استعادة الافتراضي"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Change"
+msgstr "تغيير"
+
+#. TRANSLATORS: the group of keyboard shortcuts that act on windows.
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Windows"
+msgstr "النوافذ"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Desks"
+msgstr "أسطح المكتب"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Screenshots and Recording"
+msgstr "لقطات الشاشة والتسجيل"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Open Apps"
+msgstr "فتح التطبيقات"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Lock the screen"
+msgstr "قفل الشاشة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Show the clipboard history"
+msgstr "إظهار سجل الحافظة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to the next window"
+msgstr "التبديل إلى النافذة التالية"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to the previous window"
+msgstr "التبديل إلى النافذة السابقة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Show all windows"
+msgstr "إظهار جميع النوافذ"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Show the desktop"
+msgstr "إظهار سطح المكتب"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Maximize or restore the window"
+msgstr "تكبير النافذة أو استعادتها"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Minimize the window"
+msgstr "تصغير النافذة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Quit the application"
+msgstr "إنهاء التطبيق"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Hide the application"
+msgstr "إخفاء التطبيق"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Hide other applications"
+msgstr "إخفاء التطبيقات الأخرى"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Toggle full screen"
+msgstr "تبديل وضع ملء الشاشة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Snap the window to the left"
+msgstr "محاذاة النافذة إلى اليسار"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Snap the window to the right"
+msgstr "محاذاة النافذة إلى اليمين"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Close the window"
+msgstr "إغلاق النافذة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Move the window to the next display"
+msgstr "نقل النافذة إلى الشاشة التالية"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to the desk on the left"
+msgstr "التبديل إلى سطح المكتب على اليسار"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to the desk on the right"
+msgstr "التبديل إلى سطح المكتب على اليمين"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Move the window to the desk on the left"
+msgstr "نقل النافذة إلى سطح المكتب على اليسار"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Move the window to the desk on the right"
+msgstr "نقل النافذة إلى سطح المكتب على اليمين"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Add a desk"
+msgstr "إضافة سطح مكتب"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Remove the desk"
+msgstr "إزالة سطح المكتب"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 1"
+msgstr "التبديل إلى سطح المكتب 1"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 2"
+msgstr "التبديل إلى سطح المكتب 2"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 3"
+msgstr "التبديل إلى سطح المكتب 3"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 4"
+msgstr "التبديل إلى سطح المكتب 4"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 5"
+msgstr "التبديل إلى سطح المكتب 5"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 6"
+msgstr "التبديل إلى سطح المكتب 6"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 7"
+msgstr "التبديل إلى سطح المكتب 7"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 8"
+msgstr "التبديل إلى سطح المكتب 8"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Show the window on every desk"
+msgstr "إظهار النافذة على كل سطح مكتب"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Save a picture of the screen"
+msgstr "حفظ صورة للشاشة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Copy a picture of the screen"
+msgstr "نسخ صورة للشاشة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Save a picture of the selected area"
+msgstr "حفظ صورة للمنطقة المحددة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Copy a picture of the selected area"
+msgstr "نسخ صورة للمنطقة المحددة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Screenshot and recording options"
+msgstr "خيارات لقطة الشاشة والتسجيل"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Stop screen recording"
+msgstr "إيقاف تسجيل الشاشة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Enter"
+msgstr "إدخال"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Space"
+msgstr "مسافة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Backspace"
+msgstr "مسافة للخلف"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Delete"
+msgstr "حذف"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Insert"
+msgstr "إدراج"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Home"
+msgstr "البداية"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "End"
+msgstr "النهاية"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Page Up"
+msgstr "صفحة للأعلى"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Page Down"
+msgstr "صفحة للأسفل"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Print Screen"
+msgstr "طباعة الشاشة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Menu"
+msgstr "القائمة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Volume Up"
+msgstr "رفع مستوى الصوت"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Volume Down"
+msgstr "خفض مستوى الصوت"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Mute"
+msgstr "كتم الصوت"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Brightness Up"
+msgstr "زيادة السطوع"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Brightness Down"
+msgstr "خفض السطوع"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Play/Pause"
+msgstr "تشغيل/إيقاف مؤقت"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Next Track"
+msgstr "المسار التالي"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Previous Track"
+msgstr "المسار السابق"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Stop"
+msgstr "إيقاف"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Calculator"
+msgstr "الحاسبة"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "File Manager"
+msgstr "مدير الملفات"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Search"
+msgstr "بحث"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Home Page"
+msgstr "الصفحة الرئيسية"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Mail"
+msgstr "البريد"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "The shortcut service is not available."
+msgstr "خدمة الاختصارات غير متوفرة."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+#, python-brace-format
+msgid "This shortcut is already used by “{action}”."
+msgstr "هذا الاختصار مستخدم بالفعل بواسطة \"{action}\"."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+#, python-brace-format
+msgid "This shortcut is used by “{action}”. Press it again to reassign it."
+msgstr "هذا الاختصار مستخدم بواسطة \"{action}\". اضغط عليه مرة أخرى لإعادة تعيينه."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Include Control, Option or Command, or use a function key."
+msgstr "ضمّن مفتاح Control أو Option أو Command، أو استخدم مفتاح وظيفة."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Include Ctrl, Alt or Meta, or use a function key."
+msgstr "ضمّن Ctrl أو Alt أو Meta، أو استخدم مفتاح دالة."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Shift cannot be the only modifier. Add Control, Option or Command."
+msgstr "لا يمكن أن يكون Shift مفتاح التعديل الوحيد. أضف Control أو Option أو Command."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Shift cannot be the only modifier. Add Ctrl, Alt or Meta."
+msgstr "لا يمكن أن يكون Shift مفتاح التعديل الوحيد. أضف Ctrl أو Alt أو Meta."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "This key cannot be used in a shortcut."
+msgstr "لا يمكن استخدام هذا المفتاح في اختصار."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "This action already has the maximum of five shortcuts."
+msgstr "لدى هذا الإجراء بالفعل الحد الأقصى وهو خمسة اختصارات."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Shortcuts without both Control and Command may be intercepted before applications see them. Press it again to keep it."
+msgstr "قد يتم اعتراض الاختصارات التي لا تتضمن كلاً من Control وCommand قبل أن تصل إلى التطبيقات. اضغط عليه مجددًا للإبقاء عليه."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Shortcuts without Meta may be intercepted before applications see them. Press it again to keep it."
+msgstr "قد يتم اعتراض الاختصارات التي لا تتضمن Meta قبل أن تصل إلى التطبيقات. اضغط عليه مجددًا للإبقاء عليه."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Some default shortcuts are in use by other actions and were not restored."
+msgstr "بعض الاختصارات الافتراضية قيد الاستخدام من قِبل إجراءات أخرى ولم تتم استعادتها."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "This shortcut no longer exists."
+msgstr "لم يعد هذا الاختصار موجودًا."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "The shortcut could not be changed."
+msgstr "تعذر تغيير الاختصار."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
+msgstr "تُدار اختصارات لوحة المفاتيح عبر مؤلف Cutefish، وهو لا يعمل."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Restore all defaults"
+msgstr "استعادة جميع القيم الافتراضية"
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Click a system shortcut to change it. Shortcuts with both Control and Command are the safest choice: applications never get them."
+msgstr "انقر على اختصار نظام لتغييره. الاختصارات التي تتضمن كلاً من Control وCommand هي الخيار الأكثر أمانًا: لا تحصل التطبيقات عليها أبدًا."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Click a system shortcut to change it. Shortcuts with Meta are the safest choice: applications never use them."
+msgstr "انقر على اختصار نظام لتغييره. الاختصارات التي تتضمن Meta هي الخيار الأكثر أمانًا: لا تستخدمها التطبيقات أبدًا."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Every shortcut goes back to its default. Your changes will be lost."
+msgstr "سيعود كل اختصار إلى وضعه الافتراضي. ستفقد تغييراتك."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Restore"
+msgstr "استعادة"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Stop"
+msgstr "إيقاف"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp src/window/pagelist.cpp
+msgid "Software Update"
+msgstr "تحديث البرامج"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Updates"
+msgstr "التحديثات"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Restart Now?"
+msgstr "إعادة التشغيل الآن؟"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "The applications close and the computer starts again, which finishes installing the updates. Save your work first."
+msgstr "تُغلق التطبيقات ويُعاد تشغيل الحاسوب، مما يُكمل تثبيت التحديثات. احفظ عملك أولاً."
+
+#. TRANSLATORS: the button that restarts the computer.
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Checking for updates…"
+msgstr "جارٍ التحقق من وجود تحديثات…"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "The system is up to date"
+msgstr "النظام محدّث"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Check Now"
+msgstr "التحقق الآن"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+#, python-brace-format
+msgid "{n} update available"
+msgid_plural "{n} updates available"
+msgstr[0] "{n} تحديث متاح"
+msgstr[1] "تحديث واحد متاح"
+msgstr[2] "تحديثان متاحان"
+msgstr[3] "{n} تحديثات متاحة"
+msgstr[4] "{n} تحديثًا متاحًا"
+msgstr[5] "{n} تحديث متاح"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "You can keep working while they install."
+msgstr "يمكنك مواصلة العمل أثناء تثبيتها."
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Update Now"
+msgstr "التحديث الآن"
+
+#. TRANSLATORS: {percent} is how far the update has come, such as 80.
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+#, python-brace-format
+msgid "Installing updates… {percent}%"
+msgstr "جارٍ تثبيت التحديثات… {percent}%"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Installing updates…"
+msgstr "جارٍ تثبيت التحديثات…"
+
+#. TRANSLATORS: {percent} is how far the update has come, such as 42.
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+#, python-brace-format
+msgid "Downloading updates… {percent}%"
+msgstr "جارٍ تنزيل التحديثات… {percent}%"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Downloading updates…"
+msgstr "جارٍ تنزيل التحديثات…"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Updates installed"
+msgstr "تم تثبيت التحديثات"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Restart the computer to finish installing them."
+msgstr "أعد تشغيل الحاسوب لإكمال تثبيتها."
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "The updates could not be installed"
+msgstr "تعذر تثبيت التحديثات"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Cannot check for updates"
+msgstr "تعذر التحقق من وجود تحديثات"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Check the network connection and try again."
+msgstr "تحقق من اتصال الشبكة وحاول مجددًا."
+
+#: src/pages/sound/soundpage.cpp
+msgid "Virtual"
+msgstr "ظاهري"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Built-in"
+msgstr "مدمج"
+
+#: src/pages/sound/soundpage.cpp src/window/pagelist.cpp
+msgid "Sound"
+msgstr "الصوت"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Connecting to the audio service…"
+msgstr "جارٍ الاتصال بخدمة الصوت…"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Dismiss"
+msgstr "تجاهل"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Output"
+msgstr "الإخراج"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Input"
+msgstr "الإدخال"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Output volume"
+msgstr "مستوى صوت الإخراج"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Balance"
+msgstr "التوازن"
+
+#: src/pages/sound/soundpage.cpp src/widgets/sliderrow.cpp
+msgctxt "balance"
+msgid "Left"
+msgstr "يسار"
+
+#: src/pages/sound/soundpage.cpp src/widgets/sliderrow.cpp
+msgctxt "balance"
+msgid "Right"
+msgstr "يمين"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Input volume"
+msgstr "مستوى صوت الإدخال"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Input level"
+msgstr "مستوى الإدخال"
+
+#: src/pages/sound/soundpage.cpp
+#, python-brace-format
+msgid "Could not apply the audio change: {error}"
+msgstr "تعذر تطبيق تغيير الصوت: {error}"
+
+#: src/pages/sound/soundpage.cpp
+msgid "No input devices"
+msgstr "لا توجد أجهزة إدخال"
+
+#: src/pages/sound/soundpage.cpp
+msgid "No output devices"
+msgstr "لا توجد أجهزة إخراج"
+
+#: src/pages/touchpad/touchpadpage.cpp src/window/pagelist.cpp
+msgid "Touchpad"
+msgstr "لوحة اللمس"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Enable"
+msgstr "تمكين"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Disable when a mouse is connected"
+msgstr "تعطيل عند توصيل فأرة"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Disable while typing"
+msgstr "تعطيل أثناء الكتابة"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Tap to click"
+msgstr "اللمس للنقر"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Tap and drag"
+msgstr "اللمس والسحب"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Secondary click"
+msgstr "النقر الثانوي"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Two-finger press"
+msgstr "الضغط بإصبعين"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Bottom-right corner press"
+msgstr "الضغط على الزاوية السفلية اليمنى"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Scroll speed"
+msgstr "سرعة التمرير"
+
+#: src/pages/touchscreen/touchscreenpage.cpp src/window/pagelist.cpp
+msgid "Touchscreen"
+msgstr "شاشة اللمس"
+
+#: src/pages/wallpaper/wallpapergrid.cpp src/pages/wallpaper/wallpaperpage.cpp
+msgid "Add wallpaper"
+msgstr "إضافة خلفية"
+
+#. TRANSLATORS: the number of wallpapers after a section's title, such as "(12)".
+#: src/pages/wallpaper/wallpapergrid.cpp
+#, python-brace-format
+msgid "({count})"
+msgstr "({count})"
+
+#: src/pages/wallpaper/wallpapergrid.cpp
+msgid "Show less"
+msgstr "عرض أقل"
+
+#: src/pages/wallpaper/wallpapergrid.cpp
+msgid "Show all"
+msgstr "عرض الكل"
+
+#: src/pages/wallpaper/wallpaperpage.cpp src/window/pagelist.cpp
+msgid "Wallpaper"
+msgstr "الخلفية"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Your wallpapers"
+msgstr "خلفياتك"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgctxt "wallpaper section"
+msgid "System"
+msgstr "النظام"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Colors"
+msgstr "الألوان"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Choose file…"
+msgstr "اختيار ملف…"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Choose folder…"
+msgstr "اختيار مجلد…"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Add Wallpaper Folder"
+msgstr "إضافة مجلد خلفيات"
+
+#: src/widgets/searchfield.cpp src/window/sidebar.cpp
+msgid "Search"
+msgstr "بحث"
+
+#: src/window/page.cpp
+msgid "This page is not ported yet."
+msgstr "لم يتم نقل هذه الصفحة بعد."
+
+#: src/window/pagelist.cpp
+msgid "wireless, WLAN, network, internet, password, DNS, IP address"
+msgstr "لاسلكي، WLAN، شبكة، إنترنت، كلمة سر، DNS، عنوان IP"
+
+#: src/window/pagelist.cpp
+msgid "wired, LAN, network, internet, cable, IP address"
+msgstr "سلكي، LAN، شبكة، إنترنت، كابل، عنوان IP"
+
+#: src/window/pagelist.cpp
+msgid "wireless, devices, pairing, headphones"
+msgstr "لاسلكي، أجهزة، إقران، سماعات رأس"
+
+#: src/window/pagelist.cpp
+msgid "VPN, proxy, hotspot, tethering, internet"
+msgstr "VPN، وكيل، نقطة اتصال، ربط الشبكة، إنترنت"
+
+#: src/window/pagelist.cpp
+msgid "charge, charging limit, battery health, capacity, history, percentage"
+msgstr "شحن، حد الشحن، صحة البطارية، السعة، السجل، النسبة المئوية"
+
+#: src/window/pagelist.cpp
+msgid "theme, dark mode, light mode, accent color, dim wallpaper"
+msgstr "سمة، الوضع الداكن، الوضع الفاتح، لون التمييز، تعتيم الخلفية"
+
+#: src/window/pagelist.cpp
+msgid "taskbar, position, size, auto hide, glass effect"
+msgstr "شريط المهام، الموضع، الحجم، إخفاء تلقائي، تأثير زجاجي"
+
+#: src/window/pagelist.cpp
+msgid "monitor, screen, resolution, refresh rate, scaling, brightness, rotation"
+msgstr "شاشة، عرض، دقة، معدل التحديث، التحجيم، السطوع، التدوير"
+
+#: src/window/pagelist.cpp
+msgid "top bar, controls, Wi-Fi, Bluetooth, battery, sound, volume"
+msgstr "الشريط العلوي، عناصر التحكم، Wi-Fi، بلوتوث، البطارية، الصوت، مستوى الصوت"
+
+#: src/window/pagelist.cpp
+msgid "background, desktop picture, image"
+msgstr "خلفية، صورة سطح المكتب، صورة"
+
+#: src/window/pagelist.cpp
+msgid "do not disturb, banners, alerts"
+msgstr "عدم الإزعاج، لافتات، تنبيهات"
+
+#: src/window/pagelist.cpp
+msgid "audio, volume, speakers, headphones, microphone, input, output"
+msgstr "صوت، مستوى الصوت، مكبرات الصوت، سماعات رأس، ميكروفون، إدخال، إخراج"
+
+#: src/window/pagelist.cpp
+msgid "computer control, agents, allowed apps, permissions"
+msgstr "التحكم بالحاسوب، الوكلاء، التطبيقات المسموح بها، الأذونات"
+
+#: src/window/pagelist.cpp
+msgid "energy, performance, power saving, sleep, turn off display"
+msgstr "طاقة، أداء، توفير الطاقة، سكون، إيقاف تشغيل الشاشة"
+
+#: src/window/pagelist.cpp
+msgid "fingerprint reader, sensor, biometrics, unlock, authenticate, scan, finger"
+msgstr "قارئ بصمة الإصبع، مستشعر، القياسات الحيوية، إلغاء القفل، مصادقة، مسح، إصبع"
+
+#: src/window/pagelist.cpp
+msgid "accounts, password, login, administrator, avatar"
+msgstr "حسابات، كلمة سر، تسجيل الدخول، مسؤول، صورة رمزية"
+
+#: src/window/pagelist.cpp
+msgid "input method, key repeat, keyboard style"
+msgstr "طريقة الإدخال، تكرار المفاتيح، نمط لوحة المفاتيح"
+
+#: src/window/pagelist.cpp
+msgid "pointer speed, acceleration, natural scrolling, left-handed"
+msgstr "سرعة المؤشر، التسارع، التمرير الطبيعي، أعسر"
+
+#: src/window/pagelist.cpp
+msgid "trackpad, tap to click, natural scrolling, secondary click, pointer speed"
+msgstr "لوحة اللمس، اللمس للنقر، التمرير الطبيعي، النقر الثانوي، سرعة المؤشر"
+
+#: src/window/pagelist.cpp
+msgid "touch, touch screen, touch panel"
+msgstr "لمس، شاشة اللمس، لوحة اللمس"
+
+#: src/window/pagelist.cpp
+msgid "system, version, kernel, processor, memory, storage, hardware"
+msgstr "نظام، إصدار، نواة، معالج، ذاكرة، تخزين، عتاد"
+
+#: src/window/pagelist.cpp
+msgid "region, locale, system language, country, formats, first day of week, measurement system, temperature"
+msgstr "منطقة، إعدادات محلية، لغة النظام، بلد، تنسيقات، أول يوم في الأسبوع، نظام القياس، درجة الحرارة"
+
+#: src/window/pagelist.cpp
+msgid "clock, time zone, 24-hour time, NTP, sync"
+msgstr "ساعة، منطقة زمنية، نظام 24 ساعة، NTP، مزامنة"
+
+#: src/window/pagelist.cpp
+msgid "web browser, email client, terminal"
+msgstr "متصفح ويب، عميل بريد إلكتروني، وحدة طرفية"
+
+#: src/window/pagelist.cpp
+msgid "updates, upgrade, packages, security, install, restart"
+msgstr "تحديثات، ترقية، حزم، أمان، تثبيت، إعادة التشغيل"
+
+#: src/window/pagelist.cpp
+msgid "VPN, WireGuard, OpenVPN, tunnel, network"
+msgstr "VPN، WireGuard، OpenVPN، نفق، شبكة"
+
+#: src/window/pagelist.cpp
+msgid "HTTP, HTTPS, SOCKS, FTP, PAC, network"
+msgstr "HTTP، HTTPS، SOCKS، FTP، PAC، شبكة"
+
+#: src/window/pagelist.cpp
+msgid "tethering, share internet, access point, Wi-Fi, wireless"
+msgstr "ربط الشبكة، مشاركة الإنترنت، نقطة وصول، Wi-Fi، لاسلكي"
+
+#: src/window/pagelist.cpp
+msgid "general font, fixed font, font size, anti-aliasing, hinting"
+msgstr "خط عام، خط ثابت العرض، حجم الخط، تنعيم الحواف، تلميح الخطوط"
+
+#: src/window/pagelist.cpp
+msgid "icons"
+msgstr "أيقونات"
+
+#: src/window/pagelist.cpp
+msgid "cursor theme, cursor size, pointer"
+msgstr "سمة المؤشر، حجم المؤشر، مؤشر"
+
+#: src/window/pagelist.cpp
+msgid "Keyboard Layout"
+msgstr "تخطيط لوحة المفاتيح"
+
+#: src/window/pagelist.cpp
+msgid "input source"
+msgstr "مصدر الإدخال"
+
+#: src/window/pagelist.cpp
+msgid "screen corners, show desktop, show all windows"
+msgstr "زوايا الشاشة، إظهار سطح المكتب، إظهار جميع النوافذ"
+
+#: src/window/pagelist.cpp
+msgid "hotkeys, key bindings"
+msgstr "مفاتيح الاختصار، ارتباطات المفاتيح"
+
+#: src/window/pagelist.cpp
+msgid "license, copyright, source code, open source"
+msgstr "ترخيص، حقوق النشر، الشيفرة المصدرية، مفتوح المصدر"
+
+#: src/window/settingswindow.cpp src/window/sidebar.cpp
+#: cutefish-settings.desktop
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: src/window/sidebar.cpp
+msgid "No results"
+msgstr "لا توجد نتائج"
