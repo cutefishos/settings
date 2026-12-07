@@ -1,20 +1,20 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
 // SPDX-License-Identifier: BSD-3-Clause
 
-#include <algorithm>
 #include <memory>
 #include <string>
 #include <vector>
 
-#include "base/event_loop.h"
 #include "base/i18n.h"
 #include "pages/shortcuts/shortcuteditdialog.h"
 #include "pages/shortcuts/shortcutkeys.h"
 #include "pages/shortcuts/shortcutsmodel.h"
+#include "ui/cell_layout.h"
+#include "ui/color_provider.h"
 #include "ui/dialog_window.h"
 #include "ui/label.h"
-#include "ui/theme.h"
 #include "widgets/card.h"
+#include "widgets/formdialog.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "widgets/sections.h"
@@ -31,49 +31,6 @@ namespace settings {
 
 namespace {
 
-// An action's shortcuts stacked at the end of its row: a Column positioner,
-// each shortcut anchored to its right edge.
-class AcceleratorStack : public View
-{
-public:
-    void setAccelerators(const std::vector<ShortcutsModel::Accelerator>& accelerators)
-    {
-        while (!children().empty())
-            takeChild(children().back().get());
-        m_keys.clear();
-        for (const ShortcutsModel::Accelerator& accelerator : accelerators)
-            m_keys.push_back(addChild<ShortcutKeys>(accelerator.parts));
-        requestLayout();
-    }
-
-    SizeF sizeHint() const override
-    {
-        double width = 0;
-        double height = 0;
-        for (size_t i = 0; i < m_keys.size(); ++i) {
-            const SizeF keys = m_keys[i]->sizeHint();
-            width = std::max(width, keys.width);
-            height += (i > 0 ? metrics::xs : 0) + keys.height;
-        }
-        return {width, height};
-    }
-
-protected:
-    void layout() override
-    {
-        double y = 0;
-        for (ShortcutKeys* keys : m_keys) {
-            const SizeF size = keys->sizeHint();
-            keys->setDimmed(!isEnabled());
-            keys->setGeometry({geometry().width - size.width, y, size.width, size.height});
-            y += size.height + metrics::xs;
-        }
-    }
-
-private:
-    std::vector<ShortcutKeys*> m_keys;
-};
-
 // One action: what it does on the left, how to trigger it on the right.
 class ShortcutRow : public ListRow
 {
@@ -81,46 +38,20 @@ public:
     explicit ShortcutRow(const ShortcutsModel::Action& action)
         : ListRow(action.description)
     {
-        m_none = addContent<Label>(tr("None"));
-        m_none->setVisible(action.accelerators.empty());
-        m_keys = addContent<AcceleratorStack>();
+        if (action.accelerators.empty()) {
+            Label* none = addContent<Label>(tr("None"));
+            none->setColor(ColorId::DisabledText);
+            return;
+        }
+        ColumnLayout* keys = addContent<ColumnLayout>();
+        keys->setSpacing(metrics::xs);
         // Air above and below, so a stack of two makes the row grow.
-        m_keys->setLayoutHints({.margins = {0, metrics::xs, 0, metrics::xs}});
-        m_keys->setAccelerators(action.accelerators);
+        keys->setLayoutHints({.margins = {0, metrics::xs, 0, metrics::xs}});
+        for (const ShortcutsModel::Accelerator& accelerator : action.accelerators) {
+            ShortcutKeys* item = keys->addChild<ShortcutKeys>(accelerator.parts);
+            item->setLayoutHints({.horizontalAlignment = Alignment::End});
+        }
     }
-
-protected:
-    void layout() override
-    {
-        m_none->setColor(Theme::current().disabledText);
-        ListRow::layout();
-    }
-
-private:
-    Label* m_none;
-    AcceleratorStack* m_keys;
-};
-
-// A wrapped secondary text in a padded card.
-class NoteCard : public Card
-{
-public:
-    explicit NoteCard(std::string text)
-    {
-        m_label = addChild<Label>(std::move(text));
-        m_label->setWrap(true);
-        m_label->setLayoutHints({.fillWidth = true});
-    }
-
-protected:
-    void layout() override
-    {
-        m_label->setColor(Theme::current().disabledText);
-        Card::layout();
-    }
-
-private:
-    Label* m_label;
 };
 
 class ShortcutsPage : public Page
@@ -178,14 +109,7 @@ private:
     void edit(const std::string& action)
     {
         m_editor = std::make_unique<ShortcutEditDialog>(settingsWindow(), m_model, action);
-        ShortcutEditDialog* editor = m_editor.get();
-        m_editor->onFinished = [this, editor] {
-            // Not from inside the dialog's own close.
-            base::EventLoop::current()->post([this, editor, alive = std::weak_ptr<int>(m_alive)] {
-                if (alive.lock() && m_editor.get() == editor)
-                    m_editor.reset();
-            });
-        };
+        m_editor->onFinished = [this] { disposeDialog(m_editor); };
         m_editor->show();
     }
 
@@ -210,7 +134,6 @@ private:
     StandardButton* m_restoreAll;
     std::unique_ptr<ShortcutEditDialog> m_editor;
     std::unique_ptr<ConfirmDialog> m_confirm;
-    std::shared_ptr<int> m_alive = std::make_shared<int>(0);
 };
 
 } // namespace

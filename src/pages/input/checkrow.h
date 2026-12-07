@@ -21,7 +21,6 @@ public:
     explicit CheckRow(std::string text = {});
 
     void setChecked(bool checked);
-    bool isChecked() const { return m_checked; }
 
     // An 18 px theme icon centred in a 24 px slot before the label.
     void setIcon(const std::string& name);

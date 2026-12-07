@@ -65,7 +65,7 @@ public:
     void setOwnerHovered(bool hovered)
     {
         m_ownerHovered = hovered;
-        update();
+        requestPaint();
     }
 
     bool isHovered() const { return m_hovered; }
@@ -140,12 +140,10 @@ private:
 
     void hoverChanged()
     {
-        update();
+        requestPaint();
         if (onHoverChanged)
             onHoverChanged();
     }
-
-    void update() { requestPaint(); }
 
     Style m_style;
     bool m_ownerHovered = false;
@@ -474,10 +472,7 @@ WallpaperGrid::WallpaperGrid(std::string title, std::string icon)
             onCloseRequested();
     };
     m_title = header;
-    m_icon = header->icon;
-    m_label = header->label;
     m_count = header->count;
-    m_close = header->close;
     m_header->addChild<View>()->setLayoutHints({.fillWidth = true});
     m_showAll = m_header->addChild<WallpaperLinkButton>();
     m_showAll->setName("wallpaper:showAll");
@@ -524,7 +519,6 @@ void WallpaperGrid::setRemovable(bool removable)
 
 void WallpaperGrid::setClosable(bool closable)
 {
-    m_closable = closable;
     static_cast<SectionTitle*>(m_title)->setClosable(closable);
 }
 
@@ -568,28 +562,24 @@ void WallpaperGrid::rebuildTiles()
     while (!m_tiles->children().empty())
         m_tiles->takeChild(m_tiles->children().back().get());
     m_tileViews.clear();
-    std::vector<std::string> items;
-    if (m_showAddWallpaper)
-        items.push_back({});
-    items.insert(items.end(), m_wallpapers.begin(), m_wallpapers.end());
-    for (size_t i = 0; i < items.size(); ++i) {
-        const bool addTile = m_showAddWallpaper && i == 0;
-        WallpaperTile* tile = m_tiles->addChild<WallpaperTile>(items[i], addTile);
-        if (addTile) {
-            tile->onClicked = [this](PointF position) {
-                if (onAddRequested)
-                    onAddRequested(position);
-            };
-        } else {
-            tile->onClicked = [this, path = items[i]](PointF) {
-                if (onSelected)
-                    onSelected(path);
-            };
-            tile->onRemove = [this, path = items[i]] {
-                if (onRemoveRequested)
-                    onRemoveRequested(path);
-            };
-        }
+    if (m_showAddWallpaper) {
+        WallpaperTile* tile = m_tiles->addChild<WallpaperTile>(std::string(), true);
+        tile->onClicked = [this](PointF position) {
+            if (onAddRequested)
+                onAddRequested(position);
+        };
+        m_tileViews.push_back(tile);
+    }
+    for (const std::string& path : m_wallpapers) {
+        WallpaperTile* tile = m_tiles->addChild<WallpaperTile>(path, false);
+        tile->onClicked = [this, path](PointF) {
+            if (onSelected)
+                onSelected(path);
+        };
+        tile->onRemove = [this, path] {
+            if (onRemoveRequested)
+                onRemoveRequested(path);
+        };
         m_tileViews.push_back(tile);
     }
     updateTiles();

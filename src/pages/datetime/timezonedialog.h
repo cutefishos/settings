@@ -57,11 +57,6 @@ public:
     void setHoveredZone(std::string id);
     void apply();
 
-    // After the selection, its candidates, the hovered zone or the clock changed.
-    cutefish::base::Signal<> changed;
-    // A new selection, or the dialog shown: the pin ripples.
-    cutefish::base::Signal<> selectionStarted;
-
 private:
     class Root;
 

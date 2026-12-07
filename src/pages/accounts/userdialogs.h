@@ -16,6 +16,7 @@ class AccountsManager;
 
 namespace cutefish::ui {
 class DialogButton;
+class RowComboBox;
 class TextField;
 }
 
@@ -23,7 +24,6 @@ namespace settings {
 
 class Card;
 class Footnote;
-class RowComboBox;
 
 // A new password for an account, typed twice. With a changer it is the
 // user's own: the current password is asked too, and the dialog stays open
@@ -70,7 +70,7 @@ private:
     cutefish::ui::TextField* m_name;
     cutefish::ui::TextField* m_password;
     cutefish::ui::TextField* m_verify;
-    RowComboBox* m_type;
+    cutefish::ui::RowComboBox* m_type;
     Footnote* m_error;
     cutefish::ui::DialogButton* m_cancel;
     cutefish::ui::DialogButton* m_add;

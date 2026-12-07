@@ -11,39 +11,9 @@ using namespace cutefish::networkmanager;
 
 namespace settings::network {
 
-NetworkList::NetworkList()
-{
-    if (options().mockNetwork) {
-        m_mock = mockNetworks();
-        return;
-    }
-    m_model = std::make_unique<NetworkModel>();
-    m_subscription = m_model->changed.connect([this] { changed.emit(); });
-}
-
-NetworkList::~NetworkList() = default;
-
-const std::vector<NetworkItem>& NetworkList::items() const
-{
-    return m_model ? m_model->items() : m_mock;
-}
-
-std::vector<NetworkItem> NetworkList::rows(ConnectionType type) const
-{
-    return listItems(items(), type);
-}
-
-std::optional<NetworkItem> NetworkList::find(const std::string& connectionPath, const std::string& ssid) const
-{
-    for (const NetworkItem& item : items()) {
-        if (!connectionPath.empty() ? item.connectionPath == connectionPath
-                                    : !ssid.empty() && item.connectionPath.empty() && item.ssid == ssid)
-            return item;
-    }
-    return std::nullopt;
-}
-
-std::vector<NetworkItem> mockNetworks()
+// The sample networks: a connected and a saved Wi-Fi network, two others,
+// and two wired connections.
+static std::vector<NetworkItem> mockNetworks()
 {
     const int64_t now = int64_t(std::time(nullptr));
     const auto wireless = [](std::string name, ConnectionStatus state, SecurityType security, std::string securityLabel,
@@ -114,6 +84,28 @@ std::vector<NetworkItem> mockNetworks()
         item.specificPath = "/mock/network/" + std::to_string(i);
     }
     return items;
+}
+
+NetworkList::NetworkList()
+{
+    if (options().mockNetwork) {
+        m_mock = mockNetworks();
+        return;
+    }
+    m_model = std::make_unique<NetworkModel>();
+    m_subscription = m_model->changed.connect([this] { changed.emit(); });
+}
+
+NetworkList::~NetworkList() = default;
+
+const std::vector<NetworkItem>& NetworkList::items() const
+{
+    return m_model ? m_model->items() : m_mock;
+}
+
+std::vector<NetworkItem> NetworkList::rows(ConnectionType type) const
+{
+    return listItems(items(), type);
 }
 
 } // namespace settings::network

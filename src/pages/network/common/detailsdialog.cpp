@@ -3,20 +3,28 @@
 
 #include "pages/network/common/detailsdialog.h"
 
+#include <functional>
+#include <vector>
+
 #include "base/event_loop.h"
 #include "base/i18n.h"
+#include "base/strings.h"
 #include "cutefish/networkmanager/connections.h"
 #include "cutefish/networkmanager/handler.h"
-#include "pages/network/common/ipsettingsview.h"
+#include "cutefish/networkmanager/ip_utils.h"
 #include "pages/network/common/networklist.h"
+#include "ui/cell_layout.h"
 #include "ui/dialog_window.h"
 #include "ui/keys.h"
-#include "ui/cell_layout.h"
 #include "ui/label.h"
+#include "ui/text_field.h"
+#include "ui/theme.h"
 #include "ui/window.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
+#include "widgets/rowcombobox.h"
+#include "widgets/sections.h"
 #include "window/settingswindow.h"
 
 using namespace cutefish::ui;
@@ -27,21 +35,230 @@ namespace nm = cutefish::networkmanager;
 namespace settings::network {
 
 static constexpr double kWidth = 400;
+static constexpr double kFieldWidth = 200;
 
-// The dialog's content below its title: the details, or the IP settings in
-// their place. Escape leaves the IP settings before it closes the dialog.
-class DetailsDialog::Content : public ColumnLayout
+static int indexOfMethod(const std::vector<nm::ip::Method>& methods, const std::string& value)
+{
+    for (size_t i = 0; i < methods.size(); ++i) {
+        if (methods[i].value == value)
+            return int(i);
+    }
+    return 0;
+}
+
+static std::vector<std::string> methodLabels(const std::vector<nm::ip::Method>& methods)
+{
+    std::vector<std::string> labels;
+    for (const nm::ip::Method& method : methods)
+        labels.push_back(method.label);
+    return labels;
+}
+
+static std::string currentValue(const RowComboBox* box, const std::vector<nm::ip::Method>& methods)
+{
+    const int index = box->currentIndex();
+    return index >= 0 && size_t(index) < methods.size() ? methods[size_t(index)].value : std::string();
+}
+
+namespace {
+
+// How a saved network gets its addresses and name servers, shown in place of
+// its details. Save writes the profile and applies it to the connection at
+// once; onFinished follows a save.
+class IpSettingsView : public ColumnLayout
 {
 public:
-    std::function<bool()> onEscape;
-
-protected:
-    bool keyPress(const KeyEvent& event) override
+    IpSettingsView(nm::Handler& handler, std::string connectionPath)
+        : m_handler(handler)
+        , m_connectionPath(std::move(connectionPath))
     {
-        if (event.key == key::Escape && event.modifiers == NoModifier && onEscape)
-            return onEscape();
-        return false;
+        setSpacing(metrics::dialogSpacing);
+        setLayoutHints({.fillWidth = true});
+
+        m_subscriptions.push_back(m_handler.ipSaved.connect([this](const std::string& connection) {
+            if (connection != m_connectionPath || !m_saving)
+                return;
+            m_saving = false;
+            if (onFinished)
+                onFinished();
+        }));
+        m_subscriptions.push_back(
+            m_handler.ipSaveFailed.connect([this](const std::string& connection, const std::string& message) {
+                if (connection != m_connectionPath || !m_saving)
+                    return;
+                m_saving = false;
+                m_error = message;
+                update();
+            }));
+
+        m_ipv4 = addFamily(tr("Configure IPv4"), tr("Subnet Mask"), "255.255.255.0", true);
+        m_ipv6 = addFamily(tr("Configure IPv6"), tr("Prefix Length"), "64", false);
+
+        Card* dns = addChild<Card>(Card::Style::List);
+        m_automaticDns = dns->addChild<SwitchRow>(tr("Automatic DNS"));
+        m_automaticDns->onToggled = [this](bool) { update(); };
+        m_dns = addField(dns, tr("DNS Servers"), {})->field();
+
+        m_message = addChild<Footnote>();
+
+        RowLayout* buttons = addChild<RowLayout>();
+        buttons->setSpacing(metrics::dialogButtonSpacing);
+        buttons->setLayoutHints({.horizontalAlignment = Alignment::End});
+        m_cancelButton = buttons->addChild<DialogButton>(tr("Cancel"));
+        m_cancelButton->onClicked = [this] {
+            if (!m_saving && onFinished)
+                onFinished();
+        };
+        m_saveButton = buttons->addChild<DialogButton>(tr("Save"), true);
+        m_saveButton->onClicked = [this] { save(); };
+
+        load();
     }
+
+    std::function<void()> onFinished;
+
+private:
+    struct FamilyFields
+    {
+        RowComboBox* method = nullptr;
+        TextFieldRow* address = nullptr;
+        TextFieldRow* mask = nullptr;
+        TextFieldRow* gateway = nullptr;
+
+        void setManual(bool manual)
+        {
+            for (TextFieldRow* row : {address, mask, gateway})
+                row->setVisible(manual);
+        }
+    };
+
+    FamilyFields addFamily(const std::string& methodLabel, const std::string& maskLabel,
+                           const std::string& maskPlaceholder, bool v4)
+    {
+        Card* card = addChild<Card>(Card::Style::List);
+        FamilyFields fields;
+        fields.method = card->addChild<ComboRow>(methodLabel)->control();
+        fields.method->onActivated = [this, v4](int) {
+            const auto& methods = v4 ? m_form.ipv4Methods : m_form.ipv6Methods;
+            const FamilyFields& family = v4 ? m_ipv4 : m_ipv6;
+            if (currentValue(family.method, methods) == "manual")
+                fillFromCurrent(v4);
+            update();
+        };
+        fields.address = addField(card, tr("IP Address"), tr("Required"));
+        fields.mask = addField(card, maskLabel, maskPlaceholder);
+        fields.gateway = addField(card, tr("Router"), tr("Optional"));
+        return fields;
+    }
+
+    TextFieldRow* addField(Card* card, const std::string& text, const std::string& placeholder)
+    {
+        TextFieldRow* row = card->addChild<TextFieldRow>(text, kFieldWidth);
+        row->field()->setPlaceholder(placeholder);
+        row->field()->onTextChanged = [this] { update(); };
+        row->field()->onAccepted = [this] { save(); };
+        return row;
+    }
+
+    void load()
+    {
+        m_form = m_handler.ipForm(m_connectionPath);
+        m_ipv4.method->setItems(methodLabels(m_form.ipv4Methods));
+        m_ipv4.method->setCurrentIndex(indexOfMethod(m_form.ipv4Methods, m_form.ipv4Method));
+        m_ipv4.address->field()->setText(m_form.ipv4Address);
+        m_ipv4.mask->field()->setText(m_form.ipv4Netmask);
+        m_ipv4.gateway->field()->setText(m_form.ipv4Gateway);
+        m_ipv6.method->setItems(methodLabels(m_form.ipv6Methods));
+        m_ipv6.method->setCurrentIndex(indexOfMethod(m_form.ipv6Methods, m_form.ipv6Method));
+        m_ipv6.address->field()->setText(m_form.ipv6Address);
+        m_ipv6.mask->field()->setText(m_form.ipv6Prefix);
+        m_ipv6.gateway->field()->setText(m_form.ipv6Gateway);
+        m_automaticDns->setChecked(m_form.automaticDns);
+        m_dns->setText(m_form.dns);
+        update();
+    }
+
+    nm::ip::Form collect() const
+    {
+        nm::ip::Form form;
+        form.ipv4Method = currentValue(m_ipv4.method, m_form.ipv4Methods);
+        form.ipv4Address = m_ipv4.address->field()->text();
+        form.ipv4Netmask = m_ipv4.mask->field()->text();
+        form.ipv4Gateway = m_ipv4.gateway->field()->text();
+        form.ipv6Method = currentValue(m_ipv6.method, m_form.ipv6Methods);
+        form.ipv6Address = m_ipv6.address->field()->text();
+        form.ipv6Prefix = m_ipv6.mask->field()->text();
+        form.ipv6Gateway = m_ipv6.gateway->field()->text();
+        form.automaticDns = m_automaticDns->isChecked();
+        form.dns = m_dns->text();
+        return form;
+    }
+
+    // A manual setup starts from the addresses the connection has now, as they
+    // usually are what is to be kept.
+    void fillFromCurrent(bool v4)
+    {
+        const nm::ip::Form current = m_handler.currentAddresses(m_connectionPath);
+        const FamilyFields& fields = v4 ? m_ipv4 : m_ipv6;
+        const std::string& currentAddress = v4 ? current.ipv4Address : current.ipv6Address;
+        if (!fields.address->field()->text().empty() || currentAddress.empty())
+            return;
+        fields.address->field()->setText(currentAddress);
+        fields.mask->field()->setText(v4 ? current.ipv4Netmask : current.ipv6Prefix);
+        fields.gateway->field()->setText(v4 ? current.ipv4Gateway : current.ipv6Gateway);
+    }
+
+    void save()
+    {
+        if (m_saving || !nm::ip::check(collect()).complete)
+            return;
+        m_saving = true;
+        m_error.clear();
+        update();
+        m_handler.saveIp(m_connectionPath, collect());
+    }
+
+    void update()
+    {
+        const nm::ip::Form form = collect();
+        // Only a family that asks the network for its addresses can be told its name servers too.
+        const bool automaticFamily = form.ipv4Method == "auto" || form.ipv4Method == "dhcp" || form.ipv6Method == "auto"
+                                     || form.ipv6Method == "dhcp";
+        m_ipv4.setManual(form.ipv4Method == "manual");
+        m_ipv6.setManual(form.ipv6Method == "manual");
+        m_automaticDns->setVisible(automaticFamily);
+        m_dns->setPlaceholder(automaticFamily && m_automaticDns->isChecked() ? tr("Optional") : "1.1.1.1, 8.8.8.8");
+
+        const nm::ip::Check result = nm::ip::check(form);
+        const std::string problem = !m_error.empty() ? m_error : result.message;
+        std::string message = problem;
+        const bool hasDns = !cutefish::base::strings::trimmed(m_dns->text()).empty();
+        if (message.empty() && automaticFamily && m_automaticDns->isChecked() && hasDns)
+            message = tr("These servers are asked before the network's own.");
+        m_message->setText(message);
+        m_message->setColor(problem.empty() ? std::optional<ColorRecipe>() : accent::red);
+        m_message->setVisible(!message.empty());
+
+        m_cancelButton->setEnabled(!m_saving);
+        m_saveButton->setText(m_saving ? tr("Saving…") : tr("Save"));
+        m_saveButton->setEnabled(!m_saving && result.complete);
+        requestLayout();
+    }
+
+    nm::Handler& m_handler;
+    std::string m_connectionPath;
+    std::vector<cutefish::base::Subscription> m_subscriptions;
+    nm::ip::Form m_form;
+    bool m_saving = false;
+    std::string m_error;
+
+    FamilyFields m_ipv4;
+    FamilyFields m_ipv6;
+    SwitchRow* m_automaticDns = nullptr;
+    TextField* m_dns = nullptr;
+    Footnote* m_message = nullptr;
+    DialogButton* m_cancelButton = nullptr;
+    DialogButton* m_saveButton = nullptr;
 };
 
 // A list row that acts on the network and says so in the destructive colour.
@@ -62,24 +279,18 @@ protected:
     }
 };
 
+} // namespace
+
 DetailsDialog::DetailsDialog(SettingsWindow& window, NetworkList& list, Kind kind, const nm::NetworkItem& item)
-    : m_window(window)
-    , m_list(list)
+    : m_list(list)
     , m_kind(kind)
     , m_connectionPath(item.connectionPath)
     , m_ssid(item.connectionPath.empty() ? item.ssid : std::string())
     , m_handler(std::make_unique<nm::Handler>())
     , m_dialog(std::make_unique<DialogWindow>(&window.window(), item.uniqueName, kWidth))
 {
-    auto content = std::make_unique<Content>();
+    auto content = std::make_unique<ColumnLayout>();
     m_content = content.get();
-    m_content->onEscape = [this] {
-        if (m_ipSettingsShown)
-            showIpSettings(false);
-        else
-            close();
-        return true;
-    };
 
     m_details = m_content->addChild<ColumnLayout>();
     m_details->setSpacing(metrics::dialogSpacing);
@@ -132,12 +343,13 @@ DetailsDialog::DetailsDialog(SettingsWindow& window, NetworkList& list, Kind kin
     m_dialog->setCloseVisible(false);
     m_dialog->setContentView(std::move(content));
     m_dialog->onBack = [this] { showIpSettings(false); };
-    m_dialog->onClosed = [this] {
-        m_subscription.reset();
-        if (onClosed)
-            onClosed();
-    };
-    m_dialog->window()->addShortcut(NoModifier, key::Escape, [this] { m_content->onEscape(); });
+    m_dialog->onClosed = [this] { m_subscription.reset(); };
+    m_dialog->window()->addShortcut(NoModifier, key::Escape, [this] {
+        if (m_ipSettingsShown)
+            showIpSettings(false);
+        else
+            close();
+    });
 
     // The wired dialog knows its profile from the start; Wi-Fi only once it is saved.
     if (kind == Kind::Wired) {
@@ -224,8 +436,9 @@ void DetailsDialog::showIpSettings(bool shown)
     m_details->setVisible(!shown);
     if (shown) {
         // Made each time it is shown, so it starts from the saved profile.
-        m_ipSettings = m_content->addChild<IpSettingsView>(m_row.connectionPath);
-        m_ipSettings->onFinished = [this] { showIpSettings(false); };
+        IpSettingsView* view = m_content->addChild<IpSettingsView>(*m_handler, m_row.connectionPath);
+        view->onFinished = [this] { showIpSettings(false); };
+        m_ipSettings = view;
     } else if (m_ipSettings) {
         // Not destroyed from inside its own callback.
         std::shared_ptr<View> gone = m_content->takeChild(m_ipSettings);

@@ -10,6 +10,35 @@ using namespace cutefish::ui;
 
 namespace settings {
 
+LinkLabel::LinkLabel(std::string text)
+{
+    m_label = addChild<Label>(std::move(text));
+    m_label->setColor(ColorId::Highlight);
+}
+
+void LinkLabel::layout()
+{
+    m_label->setGeometry(localRect());
+}
+
+void LinkLabel::pointerPress(const PointerEvent& event)
+{
+    if (event.button == MouseButton::Left) {
+        m_pressed = true;
+        m_label->setOpacity(0.6);
+    }
+}
+
+void LinkLabel::pointerRelease(const PointerEvent& event)
+{
+    if (!m_pressed)
+        return;
+    m_pressed = false;
+    m_label->setOpacity(1);
+    if (localRect().contains(event.position) && onClicked)
+        onClicked();
+}
+
 SectionLabel::SectionLabel(std::string text)
 {
     setMargins({metrics::cardHorizontalPadding, 0, metrics::cardHorizontalPadding, 0});

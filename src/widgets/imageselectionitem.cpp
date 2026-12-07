@@ -3,11 +3,10 @@
 
 #include "widgets/imageselectionitem.h"
 
+#include "ui/color_provider.h"
 #include "ui/label.h"
 #include "ui/painter.h"
-#include "ui/cell_layout.h"
 #include "ui/theme.h"
-#include "widgets/card.h"
 #include "widgets/metrics.h"
 #include "widgets/picture.h"
 
@@ -82,8 +81,7 @@ private:
 
 ImageSelectionItem::ImageSelectionItem(std::string path, std::string text, SizeF previewSize)
 {
-    m_layout = addChild<ColumnLayout>();
-    m_preview = m_layout->addChild<SelectionPreview>(previewSize, 4);
+    m_preview = addChild<SelectionPreview>(previewSize, 4);
     m_preview->setPicture(std::move(path));
     build(std::move(text));
 }
@@ -91,16 +89,16 @@ ImageSelectionItem::ImageSelectionItem(std::string path, std::string text, SizeF
 ImageSelectionItem::ImageSelectionItem(std::unique_ptr<View> icon, std::string text, SizeF previewSize,
                                        double previewInset)
 {
-    m_layout = addChild<ColumnLayout>();
-    m_preview = m_layout->addChild<SelectionPreview>(previewSize, previewInset);
+    m_preview = addChild<SelectionPreview>(previewSize, previewInset);
     m_preview->setIcon(std::move(icon));
     build(std::move(text));
 }
 
 void ImageSelectionItem::build(std::string text)
 {
-    m_layout->setSpacing(metrics::s);
-    m_label = m_layout->addChild<Label>(std::move(text));
+    setSpacing(metrics::s);
+    m_label = addChild<Label>(std::move(text));
+    m_label->setColor(ColorId::Text);
     m_label->setVisible(!m_label->text().empty());
     m_label->setLayoutHints({.horizontalAlignment = Alignment::Center});
 }
@@ -111,25 +109,7 @@ void ImageSelectionItem::setChecked(bool checked)
         return;
     m_checked = checked;
     m_preview->setChecked(checked);
-    requestLayout();
-}
-
-// The item is as large as its layout, as the Qt version's was.
-SizeF ImageSelectionItem::sizeHint() const
-{
-    return m_layout->sizeHint();
-}
-
-double ImageSelectionItem::heightForWidth(double width) const
-{
-    return m_layout->heightForWidth(width);
-}
-
-void ImageSelectionItem::layout()
-{
-    const Theme& theme = Theme::current();
-    m_label->setColor(m_checked ? theme.highlight : theme.text);
-    m_layout->setGeometry(localRect());
+    m_label->setColor(checked ? ColorId::Highlight : ColorId::Text);
 }
 
 void ImageSelectionItem::pointerPress(const PointerEvent& event)

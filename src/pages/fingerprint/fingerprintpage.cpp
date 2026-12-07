@@ -5,7 +5,6 @@
 #include <memory>
 #include <vector>
 
-#include "base/event_loop.h"
 #include "base/i18n.h"
 #include "base/signal.h"
 #include "base/timer.h"
@@ -14,10 +13,11 @@
 #include "pages/fingerprint/fingers.h"
 #include "ui/button.h"
 #include "ui/cell_layout.h"
+#include "ui/color_provider.h"
 #include "ui/dialog_window.h"
 #include "ui/label.h"
-#include "ui/theme.h"
 #include "widgets/card.h"
+#include "widgets/formdialog.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "widgets/rowicon.h"
@@ -39,25 +39,6 @@ namespace settings {
 
 namespace {
 
-// A stored fingerprint: its number and a Delete button.
-class FingerprintRow : public ListRow
-{
-public:
-    FingerprintRow(const std::string& name, std::function<void()> remove)
-        : ListRow(name)
-    {
-        setInteractive(false);
-        setLeading<RowIcon>("fingerprint.svg", accent::red);
-        m_delete = addContent<Button>(tr("Delete"));
-        m_delete->onClicked = std::move(remove);
-    }
-
-    Button* deleteButton() const { return m_delete; }
-
-private:
-    Button* m_delete;
-};
-
 class FingerprintPage : public Page
 {
 public:
@@ -68,9 +49,10 @@ public:
         m_empty = content()->addChild<Card>();
         m_empty->setName("fingerprint:empty");
         m_empty->setLayoutHints({.fillWidth = true});
-        m_emptyText = m_empty->addChild<Label>(tr("No fingerprints added"));
-        m_emptyText->setTextAlignment(Label::TextAlignment::Center);
-        m_emptyText->setLayoutHints({.fillWidth = true});
+        Label* emptyText = m_empty->addChild<Label>(tr("No fingerprints added"));
+        emptyText->setColor(ColorId::DisabledText);
+        emptyText->setTextAlignment(Label::TextAlignment::Center);
+        emptyText->setLayoutHints({.fillWidth = true});
 
         m_list = content()->addChild<Card>(Card::Style::List);
         m_list->setName("fingerprint:list");
@@ -89,22 +71,7 @@ public:
         update();
     }
 
-protected:
-    void layout() override
-    {
-        m_emptyText->setColor(Theme::current().disabledText);
-        Page::layout();
-    }
-
 private:
-    // Lets what is handling an event finish before it goes.
-    template<typename T>
-    static void dispose(std::unique_ptr<T>& object)
-    {
-        std::shared_ptr<T> closing(object.release());
-        base::EventLoop::current()->post([closing] {});
-    }
-
     bool isBusy() const { return m_pending || m_enroll || m_confirm || m_removing; }
 
     void update()
@@ -125,18 +92,19 @@ private:
         m_message->setVisible(!message.empty());
 
         // The rows go only once the list changed, after a delete returned.
-        for (FingerprintRow* row : m_rows)
-            m_list->takeChild(row);
-        m_rows.clear();
+        while (!m_list->children().empty())
+            m_list->takeChild(m_list->children().back().get());
         for (size_t i = 0; i < fingers.size(); ++i) {
             const Finger finger = fingers[i];
             const int number = int(i) + 1;
-            FingerprintRow* row = m_list->addChild<FingerprintRow>(
-                    fingerprintName(number), [this, finger, number] { confirmDelete(finger, number); });
+            ListRow* row = m_list->addChild<ListRow>(fingerprintName(number));
+            row->setInteractive(false);
+            row->setLeading<RowIcon>("fingerprint.svg", accent::red);
             row->setName("fingerprint:row:" + std::to_string(number));
-            row->deleteButton()->setName("fingerprint:delete:" + std::to_string(number));
-            row->deleteButton()->setEnabled(!isBusy());
-            m_rows.push_back(row);
+            Button* remove = row->addContent<Button>(tr("Delete"));
+            remove->setName("fingerprint:delete:" + std::to_string(number));
+            remove->setEnabled(!isBusy());
+            remove->onClicked = [this, finger, number] { confirmDelete(finger, number); };
         }
     }
 
@@ -163,13 +131,13 @@ private:
         const bool refused = m_pending->state() == Enrollment::State::Failed
                 && m_pending->failure() == Failure::NotAuthorized;
         if (refused) {
-            dispose(m_pending);
+            disposeDialog(m_pending);
             update();
             return;
         }
         m_enroll = std::make_unique<EnrollDialog>(settingsWindow(), m_reader, std::move(m_pending));
         m_enroll->onClosed = [this] {
-            dispose(m_enroll);
+            disposeDialog(m_enroll);
             update();
         };
         m_enroll->show();
@@ -188,11 +156,11 @@ private:
         m_confirm->setConfirmText(tr("Delete"));
         m_confirm->setDestructive(true);
         m_confirm->onAccepted = [this, finger] {
-            dispose(m_confirm);
+            disposeDialog(m_confirm);
             remove(finger);
         };
         m_confirm->onRejected = [this] {
-            dispose(m_confirm);
+            disposeDialog(m_confirm);
             update();
         };
         m_confirm->show();
@@ -219,11 +187,9 @@ private:
     base::Subscription m_ready;
     base::Subscription m_pendingChanged;
     Card* m_empty;
-    Label* m_emptyText;
     Card* m_list;
     StandardButton* m_add;
     Footnote* m_message;
-    std::vector<FingerprintRow*> m_rows;
     std::string m_problem;
     std::unique_ptr<Enrollment> m_pending;
     std::unique_ptr<EnrollDialog> m_enroll;

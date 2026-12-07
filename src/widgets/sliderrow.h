@@ -51,8 +51,6 @@ public:
     void setRange(double from, double to);
     // Snaps to the step on release, as FishUI's slider does by default.
     void setStepSize(double step);
-    // Ticks under the track, a taller slider, and snapping while dragged.
-    void setStepped(bool stepped);
     // The value the setting has. A drag in progress, and the 300 ms after the
     // last move while the change goes out, keep the handle where the user put it.
     void setValue(double value);

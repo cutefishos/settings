@@ -88,7 +88,6 @@ CursorTheme::List CursorTheme::installed()
             const Settings config(themeFile(directory));
             CursorTheme theme;
             theme.id = id;
-            theme.path = directory.string();
             theme.name = config.stringValue("Icon Theme/Name", id);
             theme.m_sample = config.stringValue("Icon Theme/Example", "left_ptr");
             list.themes.push_back(std::move(theme));

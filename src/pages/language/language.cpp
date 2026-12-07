@@ -4,9 +4,6 @@
 #include "pages/language/language.h"
 
 #include <algorithm>
-#include <map>
-#include <memory>
-#include <mutex>
 
 #include <unicode/locid.h>
 #include <unicode/unistr.h>
@@ -15,30 +12,13 @@
 #include "base/locale.h"
 #include "base/paths.h"
 #include "base/settings.h"
+#include "base/strings.h"
+#include "pages/language/languagecommon.h"
 
 using namespace cutefish::base;
 using cutefish::i18n::tr;
 
 namespace settings {
-
-static constexpr const char* kService = "org.cutefish.Services";
-static constexpr const char* kPath = "/org/cutefish/Services/Language";
-static constexpr const char* kInterface = "org.cutefish.Services.Language";
-
-static icu::UnicodeString folded(const std::string& text)
-{
-    icu::UnicodeString string = icu::UnicodeString::fromUTF8(text);
-    string.foldCase();
-    return string;
-}
-
-static std::string trimmed(const std::string& text)
-{
-    const size_t start = text.find_first_not_of(" \t\n\r\f\v");
-    if (start == std::string::npos)
-        return {};
-    return text.substr(start, text.find_last_not_of(" \t\n\r\f\v") - start + 1);
-}
 
 std::string Language::systemLanguage()
 {
@@ -130,14 +110,11 @@ std::vector<LanguageEntry> Language::catalog(const std::string& displayCode)
     return entries;
 }
 
-// Built once per display language and process, so reopening the page
-// repeats no ICU work, even when the page that asked first closed meanwhile.
-static std::mutex s_catalogMutex;
-static std::map<std::string, std::shared_ptr<const std::vector<LanguageEntry>>> s_catalogs;
+static language::CatalogCache<LanguageEntry> s_catalogs;
 
 Language::Language(std::string configPath)
     : m_configPath(std::move(configPath))
-    , m_service(dbus::Connection::session(), kService, kPath, kInterface)
+    , m_service(dbus::Connection::session(), language::kService, language::kPath, language::kInterface)
 {
     reload();
     m_changedMatch = m_service.onSignal("languageChanged", [this](const dbus::Message&) { reload(); });
@@ -145,12 +122,12 @@ Language::Language(std::string configPath)
 
 std::vector<LanguageEntry> Language::availableLanguages() const
 {
-    const icu::UnicodeString needle = folded(m_search);
+    const icu::UnicodeString needle = language::folded(m_search);
     std::vector<LanguageEntry> entries;
     for (const LanguageEntry& entry : m_catalog) {
         if (std::find(m_preferredCodes.begin(), m_preferredCodes.end(), entry.code) != m_preferredCodes.end())
             continue;
-        if (!needle.isEmpty() && folded(entry.searchText).indexOf(needle) < 0)
+        if (!needle.isEmpty() && language::folded(entry.searchText).indexOf(needle) < 0)
             continue;
         entries.push_back(entry);
     }
@@ -159,38 +136,13 @@ std::vector<LanguageEntry> Language::availableLanguages() const
 
 void Language::loadLanguages()
 {
-    if (m_loading || m_loaded)
-        return;
-    const std::string displayCode = displayLanguage();
-    {
-        std::lock_guard lock(s_catalogMutex);
-        if (const auto cached = s_catalogs.find(displayCode); cached != s_catalogs.end()) {
-            m_catalog = *cached->second;
-            m_loaded = true;
-            availableLanguagesChanged.emit();
-            return;
-        }
-    }
-    m_loading = true;
-    loadingChanged.emit();
-    m_catalogJob = runInThread(
-            [displayCode] {
-                auto entries = std::make_shared<const std::vector<LanguageEntry>>(catalog(displayCode));
-                std::lock_guard lock(s_catalogMutex);
-                return s_catalogs.emplace(displayCode, std::move(entries)).first->second;
-            },
-            [this](std::shared_ptr<const std::vector<LanguageEntry>> entries) {
-                m_catalog = *entries;
-                m_loaded = true;
-                m_loading = false;
-                loadingChanged.emit();
-                availableLanguagesChanged.emit();
-            });
+    language::loadCatalog(s_catalogs, displayLanguage(), &Language::catalog, m_catalogJob, m_catalog, m_loaded,
+                          m_loading, loadingChanged, availableLanguagesChanged);
 }
 
 void Language::search(const std::string& text)
 {
-    const std::string search = trimmed(text);
+    const std::string search(strings::trimmed(text));
     if (search == m_search)
         return;
     m_search = search;

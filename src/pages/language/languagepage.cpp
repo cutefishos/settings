@@ -7,12 +7,10 @@
 #include <unicode/unistr.h>
 #include <unicode/unum.h>
 
-#include "base/event_loop.h"
 #include "base/i18n.h"
 #include "base/locale.h"
-#include "pages/language/addlanguagedialog.h"
-#include "pages/language/chooseregiondialog.h"
 #include "pages/language/language.h"
+#include "pages/language/pickerdialog.h"
 #include "pages/language/preferredlanguagelist.h"
 #include "pages/language/region.h"
 #include "ui/label.h"
@@ -90,11 +88,8 @@ public:
         m_add->setName("language:add");
         m_add->setContentAbove(true);
         m_add->onClicked = [this] {
-            m_dialog = std::make_unique<AddLanguageDialog>(settingsWindow(), m_language);
-            m_dialog->onClosed = [this] {
-                std::shared_ptr<AddLanguageDialog> closing(m_dialog.release());
-                base::EventLoop::current()->post([closing] {});
-            };
+            m_dialog = PickerDialog::forLanguage(settingsWindow(), m_language);
+            m_dialog->onClosed = [this] { disposeDialog(m_dialog); };
             m_dialog->show();
         };
         section->addChild<Footnote>(
@@ -127,11 +122,8 @@ private:
         m_regionRow->onClicked = [this] {
             if (m_regionDialog)
                 return;
-            m_regionDialog = std::make_unique<ChooseRegionDialog>(settingsWindow(), m_region);
-            m_regionDialog->onClosed = [this] {
-                std::shared_ptr<ChooseRegionDialog> closing(m_regionDialog.release());
-                base::EventLoop::current()->post([closing] {});
-            };
+            m_regionDialog = PickerDialog::forRegion(settingsWindow(), m_region);
+            m_regionDialog->onClosed = [this] { disposeDialog(m_regionDialog); };
             m_regionDialog->show();
         };
 
@@ -234,8 +226,8 @@ private:
     InfoRow* m_previewShort;
     InfoRow* m_previewNumber;
     InfoRow* m_previewCurrency;
-    std::unique_ptr<AddLanguageDialog> m_dialog;
-    std::unique_ptr<ChooseRegionDialog> m_regionDialog;
+    std::unique_ptr<PickerDialog> m_dialog;
+    std::unique_ptr<PickerDialog> m_regionDialog;
 };
 
 } // namespace

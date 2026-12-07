@@ -5,8 +5,10 @@
 #include <string>
 #include <vector>
 
+#include "base/dbus.h"
 #include "base/i18n.h"
-#include "pages/menubar/menubarsettings.h"
+#include "base/paths.h"
+#include "base/settings.h"
 #include "ui/check_box.h"
 #include "ui/layout.h"
 #include "ui/switch.h"
@@ -18,12 +20,79 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
+using namespace cutefish::base;
 using namespace cutefish::ui;
 using cutefish::i18n::tr;
 
 namespace settings {
 
 namespace {
+
+// Which controls the menu bar shows and whether it has a background: read
+// from the shell's file, changed through the menu bar, which owns that file.
+class MenuBarSettings
+{
+public:
+    // The names org.cutefish.MenuBar takes.
+    static constexpr const char* kWiFi = "wifi";
+    static constexpr const char* kBattery = "battery";
+    static constexpr const char* kSound = "sound";
+    static constexpr const char* kBluetooth = "bluetooth";
+
+    MenuBarSettings()
+        : m_menuBar(dbus::Connection::session(), "org.cutefish.MenuBar", "/MenuBar", "org.cutefish.MenuBar")
+    {
+        const Settings shell(paths::cutefishConfig("shell"));
+        m_wifi = shell.boolValue("MenuBar/ShowWiFi", true);
+        m_battery = shell.boolValue("MenuBar/ShowBattery", true);
+        m_sound = shell.boolValue("MenuBar/ShowSound", true);
+        m_bluetooth = shell.boolValue("MenuBar/ShowBluetooth", false);
+        m_background = shell.boolValue("MenuBar/ShowBackground", false);
+    }
+
+    bool isControlShown(const std::string& control) const
+    {
+        if (control == kWiFi)
+            return m_wifi;
+        if (control == kBattery)
+            return m_battery;
+        if (control == kSound)
+            return m_sound;
+        if (control == kBluetooth)
+            return m_bluetooth;
+        return false;
+    }
+
+    void setControlShown(const std::string& control, bool shown)
+    {
+        bool* value = control == kWiFi        ? &m_wifi
+                      : control == kBattery   ? &m_battery
+                      : control == kSound     ? &m_sound
+                      : control == kBluetooth ? &m_bluetooth
+                                              : nullptr;
+        if (!value || *value == shown)
+            return;
+        m_menuBar.send("setControlShown", control, shown);
+        *value = shown;
+    }
+
+    bool isBackgroundShown() const { return m_background; }
+    void setBackgroundShown(bool shown)
+    {
+        if (m_background == shown)
+            return;
+        m_menuBar.send("setBackgroundShown", shown);
+        m_background = shown;
+    }
+
+private:
+    dbus::Proxy m_menuBar;
+    bool m_wifi = true;
+    bool m_battery = true;
+    bool m_sound = true;
+    bool m_bluetooth = false;
+    bool m_background = false;
+};
 
 // A check box, the control's tile and its name; a click anywhere on the row
 // turns the control on or off.
@@ -51,7 +120,6 @@ public:
     }
 
     void setChecked(bool checked) { m_checkBox->setChecked(checked); }
-    bool isChecked() const { return m_checkBox->isChecked(); }
 
     std::function<void(bool checked)> onToggled;
 

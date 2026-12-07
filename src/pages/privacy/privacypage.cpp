@@ -1,20 +1,20 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
 // SPDX-License-Identifier: BSD-3-Clause
 
+#include <cstdio>
 #include <memory>
 #include <string>
 #include <vector>
 
 #include "base/application_registry.h"
+#include "base/dbus.h"
 #include "base/desktop_entry.h"
 #include "base/i18n.h"
 #include "base/signal.h"
-#include "pages/privacy/computercontrol.h"
 #include "ui/button.h"
 #include "ui/cell_layout.h"
 #include "ui/icon.h"
 #include "ui/label.h"
-#include "ui/theme.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
@@ -22,26 +22,105 @@
 #include "window/page.h"
 #include "window/pagelist.h"
 
+using namespace cutefish::base;
 using namespace cutefish::ui;
-using cutefish::base::ApplicationRegistry;
 using cutefish::i18n::tr;
 
 namespace settings {
 
 namespace {
 
-// A label in the theme's secondary text colour.
-class SecondaryLabel : public Label
+constexpr const char* kControlService = "org.cutefish.ComputerControl1";
+constexpr const char* kControlPath = "/org/cutefish/ComputerControl1";
+
+// The compositor's org.cutefish.ComputerControl1: the apps whose agents may
+// control the computer without asking.
+class ComputerControl
 {
 public:
-    using Label::Label;
-
-protected:
-    void layout() override
+    struct App
     {
-        setColor(Theme::current().disabledText);
-        Label::layout();
+        std::string path;
+        // The agent's name for itself, and its application's desktop entry.
+        std::string name;
+        std::string appId;
+    };
+
+    ComputerControl()
+        : m_control(dbus::Connection::session(), kControlService, kControlPath, kControlService)
+    {
+        dbus::Connection* bus = m_control.connection();
+        if (!bus)
+            return;
+        // Read at once, so the page has the list for its first frame.
+        if (const dbus::Reply reply = m_control.call("allowedApps"); !reply.isError()) {
+            m_apps = appsOf(reply);
+            m_available = true;
+        }
+        m_changedMatch = m_control.onSignal("changed", [this](const dbus::Message&) { reload(); });
+        m_watch = bus->watchName(kControlService, [this](const std::string& owner) {
+            if (!owner.empty()) {
+                reload();
+            } else if (m_available) {
+                m_available = false;
+                m_apps.clear();
+                changed.emit();
+            }
+        });
     }
+
+    bool isAvailable() const { return m_available; }
+    const std::vector<App>& allowedApps() const { return m_apps; }
+
+    void forget(const std::string& path)
+    {
+        if (!m_available)
+            return;
+        m_forget = m_control.callAsync("forget", [](const dbus::Reply& reply) {
+            if (reply.isError())
+                fprintf(stderr, "Cannot forget the app: %s\n", reply.error().message.c_str());
+        }, path);
+    }
+
+    Signal<> changed;
+
+private:
+    static std::vector<App> appsOf(const dbus::Reply& reply)
+    {
+        std::vector<App> apps;
+        for (const dbus::VariantMap& entry :
+             reply.value<std::vector<dbus::VariantMap>>().value_or(std::vector<dbus::VariantMap>())) {
+            App app;
+            if (const auto it = entry.find("path"); it != entry.end())
+                app.path = it->second.value<std::string>();
+            if (const auto it = entry.find("name"); it != entry.end())
+                app.name = it->second.value<std::string>();
+            if (const auto it = entry.find("app_id"); it != entry.end())
+                app.appId = it->second.value<std::string>();
+            if (!app.path.empty())
+                apps.push_back(std::move(app));
+        }
+        return apps;
+    }
+
+    void reload()
+    {
+        m_reload = m_control.callAsync("allowedApps", [this](const dbus::Reply& reply) {
+            if (reply.isError())
+                return;
+            m_apps = appsOf(reply);
+            m_available = true;
+            changed.emit();
+        });
+    }
+
+    dbus::Proxy m_control;
+    dbus::NameWatch m_watch;
+    dbus::Match m_changedMatch;
+    dbus::PendingCall m_reload;
+    dbus::PendingCall m_forget;
+    std::vector<App> m_apps;
+    bool m_available = false;
 };
 
 // An app allowed to control the computer: its name and icon over the program
@@ -79,17 +158,9 @@ public:
         : Page(window, tr("Privacy"))
     {
         Section* section = content()->addChild<Section>(tr("Computer control"));
-        m_unavailable = section->addChild<Card>();
-        m_unavailableLabel = m_unavailable->addChild<Label>(
+        m_unavailable = section->addChild<NoteCard>(
                 tr("Computer control is managed by the Cutefish compositor, which is not running."));
-        m_unavailableLabel->setWrap(true);
-        m_unavailableLabel->setLayoutHints({.fillWidth = true});
-
-        m_empty = section->addChild<Card>();
-        m_emptyLabel = m_empty->addChild<Label>(tr("No apps are allowed to control this computer without asking."));
-        m_emptyLabel->setWrap(true);
-        m_emptyLabel->setLayoutHints({.fillWidth = true});
-
+        m_empty = section->addChild<NoteCard>(tr("No apps are allowed to control this computer without asking."));
         m_list = section->addChild<Card>(Card::Style::List);
 
         m_note = content()->addChild<Footnote>(
@@ -99,14 +170,6 @@ public:
         // Names and icons come once the registry has read the desktop entries.
         m_registry = ApplicationRegistry::instance().changed.connect([this] { update(); });
         update();
-    }
-
-protected:
-    void layout() override
-    {
-        m_unavailableLabel->setColor(Theme::current().disabledText);
-        m_emptyLabel->setColor(Theme::current().disabledText);
-        Page::layout();
     }
 
 private:
@@ -130,12 +193,10 @@ private:
     }
 
     ComputerControl m_control;
-    cutefish::base::Subscription m_subscription;
-    cutefish::base::Subscription m_registry;
-    Card* m_unavailable;
-    Label* m_unavailableLabel;
-    Card* m_empty;
-    Label* m_emptyLabel;
+    Subscription m_subscription;
+    Subscription m_registry;
+    NoteCard* m_unavailable;
+    NoteCard* m_empty;
     Card* m_list;
     Footnote* m_note;
     std::vector<ListRow*> m_rows;

@@ -11,7 +11,6 @@
 #include "ui/label.h"
 #include "ui/painter.h"
 #include "ui/theme.h"
-#include "widgets/card.h"
 #include "widgets/metrics.h"
 
 using namespace cutefish::ui;
@@ -24,23 +23,6 @@ StandardButton::StandardButton(std::string text)
     m_label->setTextAlignment(Label::TextAlignment::Center);
     m_label->setVerticallyCentered(true);
     setLayoutHints({.fillWidth = true});
-}
-
-void StandardButton::setText(std::string text)
-{
-    m_label->setText(std::move(text));
-    requestLayout();
-}
-
-void StandardButton::setBackgroundColor(std::optional<Color> color)
-{
-    m_background = color;
-    requestPaint();
-}
-
-Color StandardButton::backgroundColor() const
-{
-    return m_background.value_or(color(SettingsColor::StandardButtonBackground));
 }
 
 SizeF StandardButton::sizeHint() const
@@ -58,11 +40,11 @@ void StandardButton::layout()
 void StandardButton::paint(Painter& painter)
 {
     const Theme& theme = Theme::current();
-    const Color background = backgroundColor();
-    Color color = background;
+    const Color background = color(SettingsColor::StandardButtonBackground);
+    Color fill = background;
     if (isEnabled() && m_pressed)
-        color = theme.darkMode ? background.lighter(1.1) : background.darker(1.2);
-    painter.drawRoundedRect(localRect(), {theme.mediumRadius, 0, themeCorners()}, color);
+        fill = theme.darkMode ? background.lighter(1.1) : background.darker(1.2);
+    painter.drawRoundedRect(localRect(), {theme.mediumRadius, 0, themeCorners()}, fill);
 }
 
 void StandardButton::pointerPress(const PointerEvent& event)

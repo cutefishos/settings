@@ -3,27 +3,25 @@
 
 #pragma once
 
-#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
 
 #include "base/signal.h"
 #include "cutefish/networkmanager/handler.h"
+#include "ui/file_chooser.h"
+#include "widgets/formdialog.h"
 
 namespace cutefish::ui {
 class ColumnLayout;
 class DialogButton;
-class DialogWindow;
-class FileChooser;
+class RowComboBox;
 }
 
 namespace settings {
 class Footnote;
-class FormDialog;
 class InfoRow;
 class ListRow;
-class RowComboBox;
 class SettingsWindow;
 }
 
@@ -32,6 +30,9 @@ namespace settings::network {
 class FormScroll;
 class NetworkList;
 class VpnEditor;
+
+// File chooser filters for VPN configurations, given space-separated glob patterns.
+std::vector<cutefish::ui::FileChooser::Filter> vpnFileFilters(const std::string& patterns);
 
 // Sets up a VPN from what the provider or the network's administrator hands
 // out: the server and how to sign in. A password left empty is asked for when
@@ -43,8 +44,6 @@ public:
     ~AddVpnDialog();
 
     void show();
-    FormDialog* dialog() const { return m_dialog.get(); }
-    VpnEditor* editor() const { return m_editor; }
 
 private:
     void loadKind();
@@ -59,7 +58,7 @@ private:
     std::vector<cutefish::networkmanager::vpn::Kind> m_kinds;
     bool m_adding = false;
     std::string m_error;
-    RowComboBox* m_kindBox = nullptr;
+    cutefish::ui::RowComboBox* m_kindBox = nullptr;
     FormScroll* m_scroll = nullptr;
     VpnEditor* m_editor = nullptr;
     Footnote* m_errorLabel = nullptr;
@@ -70,33 +69,25 @@ private:
 // One VPN's settings, state, and the ways to export or remove it. Changes are
 // kept with Save; a password shown empty is one that is asked for when
 // connecting.
-class VpnDetailsDialog
+class VpnDetailsDialog : public FormDialog
 {
 public:
     VpnDetailsDialog(SettingsWindow& window, NetworkList& list, cutefish::networkmanager::Handler& handler,
                      std::string connectionPath);
-    ~VpnDetailsDialog();
-
-    void show();
-    cutefish::ui::DialogWindow* dialog() const { return m_dialog.get(); }
+    ~VpnDetailsDialog() override;
 
 private:
     void update();
     void save();
-    void close();
 
-    SettingsWindow& m_window;
     NetworkList& m_list;
     cutefish::networkmanager::Handler& m_handler;
     std::string m_connectionPath;
-    std::unique_ptr<cutefish::ui::DialogWindow> m_dialog;
     std::unique_ptr<cutefish::ui::FileChooser> m_exportChooser;
     std::vector<cutefish::base::Subscription> m_subscriptions;
     bool m_found = false;
     bool m_saving = false;
     std::string m_error;
-    std::string m_statusMessage;
-    cutefish::ui::ColumnLayout* m_content = nullptr;
     FormScroll* m_scroll = nullptr;
     VpnEditor* m_editor = nullptr;
     cutefish::ui::ColumnLayout* m_statusCard = nullptr;

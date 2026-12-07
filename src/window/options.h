@@ -16,7 +16,20 @@ struct Options
     bool mockExtraBattery = false;
 };
 
-const Options& options();
-void setOptions(const Options& options);
+inline Options& optionsStorage()
+{
+    static Options value;
+    return value;
+}
+
+inline const Options& options()
+{
+    return optionsStorage();
+}
+
+inline void setOptions(const Options& options)
+{
+    optionsStorage() = options;
+}
 
 } // namespace settings

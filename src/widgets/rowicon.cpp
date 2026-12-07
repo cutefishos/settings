@@ -14,34 +14,23 @@ namespace settings {
 static constexpr double kGlyph = 16;
 
 RowIcon::RowIcon(std::string glyph, Color tint)
+    : m_tint(tint)
 {
-    m_picture = addChild<Picture>();
-    m_glyph = addChild<Icon>(std::string(), kGlyph);
-    set(std::move(glyph), tint);
-}
-
-void RowIcon::set(std::string glyph, Color tint)
-{
-    m_tint = tint;
-    const bool picture = glyph.ends_with(".svg");
-    m_picture->setVisible(picture);
-    m_glyph->setVisible(!picture);
     // The sidebar's own glyphs are white already; the toolkit's need tinting.
-    if (picture) {
-        m_picture->setPath(dataPath("images/sidebar/dark/" + glyph));
-        m_picture->setTint(Color::rgb(0xFFFFFF));
+    if (glyph.ends_with(".svg")) {
+        Picture* picture = addChild<Picture>(dataPath("images/sidebar/dark/" + glyph));
+        picture->setTint(Color::rgb(0xFFFFFF));
+        m_glyph = picture;
     } else {
-        m_glyph->setIconName(std::move(glyph));
-        m_glyph->setColor(Color::rgb(0xFFFFFF));
+        Icon* icon = addChild<Icon>(std::move(glyph), kGlyph);
+        icon->setColor(Color::rgb(0xFFFFFF));
+        m_glyph = icon;
     }
-    requestPaint();
 }
 
 void RowIcon::layout()
 {
-    const RectF glyph{(geometry().width - kGlyph) / 2, (geometry().height - kGlyph) / 2, kGlyph, kGlyph};
-    m_picture->setGeometry(glyph);
-    m_glyph->setGeometry(glyph);
+    m_glyph->setGeometry({(geometry().width - kGlyph) / 2, (geometry().height - kGlyph) / 2, kGlyph, kGlyph});
 }
 
 void RowIcon::paint(Painter& painter)

@@ -15,8 +15,6 @@ class Timer;
 }
 
 namespace cutefish::ui {
-class HeaderButton;
-class Label;
 class Window;
 }
 
@@ -25,7 +23,6 @@ namespace settings {
 class AvailabilityWatch;
 class Page;
 struct PageInfo;
-class Sidebar;
 class SettingsRoot;
 
 // The settings window: the sidebar, the page area and the header floating
@@ -98,15 +95,10 @@ private:
     void updateSidebar();
     void updateHeader();
     void updateBackground();
-    bool isReady() const;
     void retranslate();
 
     std::unique_ptr<cutefish::ui::Window> m_window;
     SettingsRoot* m_root;
-    Sidebar* m_sidebar;
-    cutefish::ui::HeaderButton* m_back;
-    cutefish::ui::HeaderButton* m_forward;
-    cutefish::ui::Label* m_title;
     Page* m_page = nullptr;
     std::vector<HistoryEntry> m_history;
     int m_historyIndex = -1;

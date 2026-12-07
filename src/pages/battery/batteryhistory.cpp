@@ -51,13 +51,11 @@ void BatteryHistory::request()
     if (!m_device)
         m_device = std::make_unique<Device>(m_query.device);
 
-    const Device::HistoryType type
-            = m_query.type == Type::Rate ? Device::HistoryType::Rate : Device::HistoryType::Charge;
     // A query that changes meanwhile leaves these answers unused.
     auto answers = std::make_shared<Answers>();
     m_answers = answers;
 
-    m_windowCall = m_device->history(type, m_query.duration, 100,
+    m_windowCall = m_device->history(Device::HistoryType::Charge, m_query.duration, 100,
                                      [this, answers](const std::optional<std::vector<HistorySample>>& samples) {
                                          answers->window = samples;
                                          answered(answers);
@@ -66,7 +64,8 @@ void BatteryHistory::request()
     // UPower returns only the samples inside the timespan and records one only
     // when the value changes, so the value at the window's start is the newest
     // sample before it, found in the whole history.
-    m_allCall = m_device->history(type, std::numeric_limits<uint32_t>::max(), std::numeric_limits<uint32_t>::max(),
+    m_allCall = m_device->history(Device::HistoryType::Charge, std::numeric_limits<uint32_t>::max(),
+                                  std::numeric_limits<uint32_t>::max(),
                                   [this, answers](const std::optional<std::vector<HistorySample>>& samples) {
                                       answers->all = samples;
                                       answered(answers);
@@ -154,16 +153,13 @@ std::vector<HistorySample> BatteryHistory::mockSamples() const
     const uint32_t now = uint32_t(std::time(nullptr));
     // Each day drains on battery, charges, is held at 90% by the charge
     // limit and is unplugged again, ending where the next day starts.
-    static const std::vector<double> chargeValues{72, 66, 59, 52, 45, 38, 32, 44, 57,
-                                                  69, 80, 88, 90, 90, 86, 81, 77, 72};
-    static const std::vector<double> rateValues{7.2, 6.8, 7.5, 6.9, 7.1, 6.4, 6.0, 11.8, 12.4,
-                                                11.1, 9.6, 7.2, 4.1, 3.9, 6.8, 7.4, 6.9, 6.6};
+    static const std::vector<double> values{72, 66, 59, 52, 45, 38, 32, 44, 57,
+                                            69, 80, 88, 90, 90, 86, 81, 77, 72};
     static const std::vector<uint32_t> states{2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 5, 2, 2, 2, 2};
     // Days drain a little deeper or shallower than one another.
     static const std::vector<double> depths{0, -6, 4, -3, 6, -4, 2};
-    const std::vector<double>& values = m_query.type == Type::Rate ? rateValues : chargeValues;
     // The extra sample battery runs lower than the main one.
-    const double offset = m_query.type == Type::Charge && m_query.device == "mock-battery-extra" ? -20 : 0;
+    const double offset = m_query.device == "mock-battery-extra" ? -20 : 0;
     const uint32_t duration = m_query.duration;
     const uint32_t days = std::max(1u, duration / 86400);
     const uint32_t interval = duration / days / uint32_t(values.size());
@@ -175,7 +171,7 @@ std::vector<HistorySample> BatteryHistory::mockSamples() const
             sample.value = values[i] + offset;
             sample.state = states[i];
 
-            if (m_query.type == Type::Charge && i >= 3 && i <= 8)
+            if (i >= 3 && i <= 8)
                 sample.value += depths[(days - 1 - day) % depths.size()];
 
             samples.push_back(sample);

@@ -106,7 +106,6 @@ public:
         m_graph->setName("battery:graph");
         // `height: 240` on an item without an implicit size.
         m_graph->setLayoutHints({.fillWidth = true, .fallbackHeight = 240});
-        m_graph->setValueAxis(100, 25, "%", 0);
         m_graph->setDuration(m_plottedDuration);
 
         // Every battery's, so outside the picked battery's health.
@@ -153,7 +152,7 @@ public:
         // clock, only while the page is in front.
         m_refresh.onTimeout = [this] { m_history.refresh(); };
 
-        m_history.load({m_battery.udi(), kHistoryDurations[0], BatteryHistory::Type::Charge});
+        m_history.load({m_battery.udi(), kHistoryDurations[0]});
 
         m_historySection->setVisible(false);
         updateBatteryTabs();

@@ -4,20 +4,19 @@
 #include "pages/network/vpn/vpndialogs.h"
 
 #include <algorithm>
+#include <functional>
 
 #include "base/i18n.h"
-#include "pages/network/common/formscroll.h"
+#include "base/strings.h"
 #include "pages/network/common/networklist.h"
 #include "pages/network/vpn/vpneditor.h"
-#include "ui/dialog_window.h"
-#include "ui/file_chooser.h"
-#include "ui/keys.h"
-#include "ui/layout.h"
 #include "ui/cell_layout.h"
+#include "ui/dialog_window.h"
+#include "ui/layout.h"
+#include "ui/scroll_view.h"
 #include "ui/theme.h"
 #include "ui/window.h"
 #include "widgets/card.h"
-#include "widgets/formdialog.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "widgets/rowcombobox.h"
@@ -34,6 +33,73 @@ namespace settings::network {
 static constexpr double kWidth = 460;
 // The shared dialog's header without window controls, which the content sits below.
 static constexpr double kHeaderHeight = 44;
+
+// A long form in a dialog: as tall as the form up to a limit, then scrolling.
+// It reaches `bleed` past its own sides, so the scroll bar runs along the
+// container's edge rather than the fields', which keep their inset.
+class FormScroll : public View
+{
+public:
+    FormScroll(std::unique_ptr<View> form, double bleed)
+        : m_bleed(bleed)
+    {
+        setLayoutHints({.fillWidth = true});
+        m_scroll = addChild<ScrollView>();
+        Column* inset = m_scroll->setContent<Column>();
+        inset->setMargins({bleed, 0, bleed, 0});
+        m_form = form.get();
+        inset->addChild(std::move(form));
+        m_form->setLayoutHints({.fillWidth = true});
+    }
+
+    void scrollToTop() { m_scroll->setScrollPosition({0, 0}); }
+
+    // The tallest it may be; unbounded while unset.
+    std::function<double()> maximumHeight;
+
+    SizeF sizeHint() const override
+    {
+        return {m_form->sizeHint().width, heightForWidth(m_form->sizeHint().width)};
+    }
+
+    double heightForWidth(double width) const override
+    {
+        const double height = m_form->heightForWidth(width);
+        return maximumHeight ? std::min(height, std::max(0.0, maximumHeight())) : height;
+    }
+
+protected:
+    void layout() override
+    {
+        m_scroll->setGeometry({-m_bleed, 0, geometry().width + 2 * m_bleed, geometry().height});
+    }
+
+private:
+    double m_bleed;
+    ScrollView* m_scroll;
+    View* m_form;
+};
+
+std::vector<FileChooser::Filter> vpnFileFilters(const std::string& patterns)
+{
+    return {// TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+            FileChooser::Filter::fromNameFilter(format(tr("VPN configurations ({patterns})"), {{"patterns", patterns}})),
+            // TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+            FileChooser::Filter::fromNameFilter(tr("All files (*)"))};
+}
+
+// A long form scrolls instead of outgrowing the main window.
+static std::function<double()> scrollHeightLimit(SettingsWindow& window, View* card, View* buttons, View* note)
+{
+    return [&window, card, buttons, note] {
+        const double width = kWidth - 2 * metrics::dialogPadding;
+        double height = window.window().size().height - 2 * metrics::xxl - kHeaderHeight - metrics::dialogPadding
+                        - card->heightForWidth(width) - buttons->sizeHint().height - 2 * metrics::dialogSpacing;
+        if (note->isVisible())
+            height -= note->heightForWidth(width) + metrics::dialogSpacing;
+        return height;
+    };
+}
 
 // Red while it reports a failure, secondary text otherwise.
 static void setMessage(Footnote* note, const std::string& text, bool problem)
@@ -75,13 +141,12 @@ void AddVpnDialog::show()
     ColumnLayout* content = m_dialog->content();
 
     Card* kindCard = content->addChild<Card>(Card::Style::List);
-    ListRow* kindRow = kindCard->addChild<ListRow>(tr("Type"));
-    kindRow->setInteractive(false);
     m_kinds = m_handler.vpnKinds();
     std::vector<std::string> labels;
     for (const nm::vpn::Kind& kind : m_kinds)
         labels.push_back(kind.installed ? kind.label : format(tr("{type} (Not Installed)"), {{"type", kind.label}}));
-    m_kindBox = kindRow->addContent<RowComboBox>(labels);
+    m_kindBox = kindCard->addChild<ComboRow>(tr("Type"))->control();
+    m_kindBox->setItems(labels);
     m_kindBox->setCurrentIndex(0);
     m_kindBox->onActivated = [this](int) { loadKind(); };
 
@@ -90,16 +155,6 @@ void AddVpnDialog::show()
     m_editor->onAccepted = [this] { add(); };
     m_editor->onChanged = [this] { update(); };
     m_scroll = content->addChild<FormScroll>(std::move(editor), metrics::dialogPadding);
-    // A long form scrolls instead of outgrowing the screen.
-    m_scroll->maximumHeight = [this, kindCard] {
-        const double width = kWidth - 2 * metrics::dialogPadding;
-        double height = m_window.window().size().height - 2 * metrics::xxl - kHeaderHeight - metrics::dialogPadding
-                        - kindCard->heightForWidth(width) - m_addButton->sizeHint().height
-                        - 2 * metrics::dialogSpacing;
-        if (m_errorLabel->isVisible())
-            height -= m_errorLabel->heightForWidth(width) + metrics::dialogSpacing;
-        return height;
-    };
 
     m_errorLabel = content->addChild<Footnote>();
     RowLayout* buttons = m_dialog->addButtonRow();
@@ -107,6 +162,7 @@ void AddVpnDialog::show()
     m_cancelButton->onClicked = [this] { m_dialog->requestClose(); };
     m_addButton = buttons->addChild<DialogButton>(tr("Add"), true);
     m_addButton->onClicked = [this] { add(); };
+    m_scroll->maximumHeight = scrollHeightLimit(m_window, kindCard, buttons, m_errorLabel);
     m_dialog->canClose = [this] { return !m_adding; };
 
     loadKind();
@@ -150,40 +206,27 @@ void AddVpnDialog::update()
 
 VpnDetailsDialog::VpnDetailsDialog(SettingsWindow& window, NetworkList& list, nm::Handler& handler,
                                    std::string connectionPath)
-    : m_window(window)
+    : FormDialog(window, {}, kWidth)
     , m_list(list)
     , m_handler(handler)
     , m_connectionPath(std::move(connectionPath))
-    , m_dialog(std::make_unique<DialogWindow>(&window.window(), std::string(), kWidth))
 {
-    auto content = std::make_unique<ColumnLayout>();
-    m_content = content.get();
-    m_content->setSpacing(metrics::dialogSpacing);
-
     auto editor = std::make_unique<VpnEditor>();
     m_editor = editor.get();
     m_editor->onAccepted = [this] { save(); };
     m_editor->onChanged = [this] { update(); };
-    m_scroll = m_content->addChild<FormScroll>(std::move(editor), metrics::dialogPadding);
+    m_scroll = content()->addChild<FormScroll>(std::move(editor), metrics::dialogPadding);
 
-    m_statusCard = m_content->addChild<Card>(Card::Style::List);
+    m_statusCard = content()->addChild<Card>(Card::Style::List);
     m_type = m_statusCard->addChild<InfoRow>(tr("Type"));
     m_status = m_statusCard->addChild<InfoRow>(tr("Status"));
     m_address = m_statusCard->addChild<InfoRow>(tr("IPv4 address"));
     m_export = m_statusCard->addChild<ListRow>(tr("Export to file…"));
     m_export->onClicked = [this] {
-        m_exportChooser = std::make_unique<FileChooser>(m_dialog->window());
+        m_exportChooser = std::make_unique<FileChooser>(this->window());
         m_exportChooser->setMode(FileChooser::Mode::SaveFile);
         m_exportChooser->setTitle(tr("Export VPN Configuration"));
-        std::string patterns;
-        for (const std::string& pattern : m_editor->form().exportPatterns)
-            patterns += (patterns.empty() ? "" : " ") + pattern;
-        m_exportChooser->setFilters(
-                // TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
-                {FileChooser::Filter::fromNameFilter(format(tr("VPN configurations ({patterns})"),
-                                                            {{"patterns", patterns}})),
-                 // TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
-                 FileChooser::Filter::fromNameFilter(tr("All files (*)"))});
+        m_exportChooser->setFilters(vpnFileFilters(cutefish::base::strings::join(m_editor->form().exportPatterns, " ")));
         m_exportChooser->onAccepted = [this](const std::vector<std::string>& paths, const std::string&) {
             if (paths.empty())
                 return;
@@ -194,9 +237,9 @@ VpnDetailsDialog::VpnDetailsDialog(SettingsWindow& window, NetworkList& list, nm
         m_exportChooser->open();
     };
 
-    m_message = m_content->addChild<Footnote>();
+    m_message = content()->addChild<Footnote>();
 
-    RowLayout* buttons = m_content->addChild<RowLayout>();
+    RowLayout* buttons = content()->addChild<RowLayout>();
     buttons->setSpacing(metrics::dialogButtonSpacing);
     buttons->setLayoutHints({.fillWidth = true});
     DialogButton* remove = buttons->addChild<DialogButton>(tr("Remove VPN"));
@@ -207,31 +250,13 @@ VpnDetailsDialog::VpnDetailsDialog(SettingsWindow& window, NetworkList& list, nm
     };
     buttons->addChild<View>()->setLayoutHints({.fillWidth = true});
     m_cancelButton = buttons->addChild<DialogButton>(tr("Cancel"));
-    m_cancelButton->onClicked = [this] {
-        if (!m_saving)
-            close();
-    };
+    m_cancelButton->onClicked = [this] { requestClose(); };
     m_saveButton = buttons->addChild<DialogButton>(tr("Save"), true);
     m_saveButton->onClicked = [this] { save(); };
 
-    // A long form scrolls instead of outgrowing the main window.
-    m_scroll->maximumHeight = [this, buttons] {
-        const double width = kWidth - 2 * metrics::dialogPadding;
-        double height = m_window.window().size().height - 2 * metrics::xxl - kHeaderHeight - metrics::dialogPadding
-                        - m_statusCard->heightForWidth(width) - buttons->sizeHint().height
-                        - 2 * metrics::dialogSpacing;
-        if (m_message->isVisible())
-            height -= m_message->heightForWidth(width) + metrics::dialogSpacing;
-        return height;
-    };
-
-    m_dialog->setCloseVisible(false);
-    m_dialog->setContentView(std::move(content));
-    m_dialog->onClosed = [this] { m_subscriptions.clear(); };
-    m_dialog->window()->addShortcut(NoModifier, key::Escape, [this] {
-        if (!m_saving)
-            close();
-    });
+    m_scroll->maximumHeight = scrollHeightLimit(window, m_statusCard, buttons, m_message);
+    canClose = [this] { return !m_saving; };
+    onClosed = [this] { m_subscriptions.clear(); };
 
     m_subscriptions.push_back(m_handler.vpnSecretsLoaded.connect(
         [this](const std::string& connection, const nm::VpnSecrets& secrets) {
@@ -264,11 +289,6 @@ VpnDetailsDialog::VpnDetailsDialog(SettingsWindow& window, NetworkList& list, nm
 
 VpnDetailsDialog::~VpnDetailsDialog() = default;
 
-void VpnDetailsDialog::show()
-{
-    m_dialog->show();
-}
-
 void VpnDetailsDialog::save()
 {
     if (m_saving || !m_editor->complete())
@@ -277,13 +297,6 @@ void VpnDetailsDialog::save()
     m_error.clear();
     update();
     m_handler.saveVpn(m_connectionPath, m_editor->collect());
-}
-
-void VpnDetailsDialog::close()
-{
-    if (!m_dialog->window())
-        return;
-    m_dialog->close();
 }
 
 void VpnDetailsDialog::update()
@@ -300,7 +313,7 @@ void VpnDetailsDialog::update()
     }
     m_found = true;
 
-    m_dialog->setTitle(row->name);
+    setTitle(row->name);
     m_type->setValue(row->vpnType);
     m_status->setValue(row->connectionState == nm::ConnectionStatus::Activated    ? tr("Connected")
                        : row->connectionState == nm::ConnectionStatus::Activating ? tr("Connecting…")

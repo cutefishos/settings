@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <ctime>
 
+#include "base/dbus.h"
 #include "base/file.h"
 #include "base/i18n.h"
 #include "base/paths.h"
@@ -44,7 +45,6 @@ Battery::Battery()
     }
 
     m_status = upower::BatteryStatus::shared();
-    m_subscriptions.push_back(m_status->readyChanged.connect([this] { readyChanged.emit(); }));
     m_subscriptions.push_back(m_status->availableChanged.connect([this] { availableChanged.emit(); }));
     m_subscriptions.push_back(m_status->lastChargedChanged.connect([this] { lastChargedChanged.emit(); }));
     m_subscriptions.push_back(m_status->batteriesChanged.connect([this] { watchBatteries(); }));
@@ -104,11 +104,6 @@ void Battery::setCurrentBattery(int index)
 std::string Battery::udi() const
 {
     return m_current < int(m_batteries.size()) ? m_batteries[m_current] : std::string();
-}
-
-bool Battery::isReady() const
-{
-    return m_mock || m_status->isReady();
 }
 
 bool Battery::isAvailable() const

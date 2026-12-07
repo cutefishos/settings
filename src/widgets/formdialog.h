@@ -7,6 +7,8 @@
 #include <memory>
 #include <string>
 
+#include "base/event_loop.h"
+
 namespace cutefish::ui {
 class ColumnLayout;
 class DialogWindow;
@@ -62,5 +64,15 @@ private:
     std::unique_ptr<cutefish::ui::DialogWindow> m_dialog;
     cutefish::ui::ColumnLayout* m_content;
 };
+
+// Drops a dialog once the event that closed it finishes.
+template<typename T>
+void disposeDialog(std::unique_ptr<T>& dialog)
+{
+    if (!dialog)
+        return;
+    std::shared_ptr<T> held = std::move(dialog);
+    cutefish::base::EventLoop::current()->post([held] {});
+}
 
 } // namespace settings

@@ -3,11 +3,9 @@
 
 #pragma once
 
+#include "ui/cell_layout.h"
+#include "ui/label.h"
 #include "ui/view.h"
-
-namespace cutefish::ui {
-class Label;
-}
 
 namespace settings {
 
@@ -15,7 +13,11 @@ namespace settings {
 class StackView : public cutefish::ui::View
 {
 protected:
-    void layout() override;
+    void layout() override
+    {
+        for (const auto& child : children())
+            child->setGeometry(localRect());
+    }
 };
 
 // A label in the disabled text colour, centred over a list without
@@ -23,12 +25,22 @@ protected:
 class EmptyListOverlay : public cutefish::ui::View
 {
 public:
-    EmptyListOverlay();
+    EmptyListOverlay()
+    {
+        m_label = addChild<cutefish::ui::Label>();
+        m_label->setColor(cutefish::ui::ColorId::DisabledText);
+    }
 
     cutefish::ui::Label* label() const { return m_label; }
 
 protected:
-    void layout() override;
+    void layout() override
+    {
+        const cutefish::ui::SizeF size = m_label->sizeHint();
+        m_label->setGeometry({cutefish::ui::rounding::centeredStart(geometry().width, size.width),
+                              cutefish::ui::rounding::centeredStart(geometry().height, size.height), size.width,
+                              size.height});
+    }
 
 private:
     cutefish::ui::Label* m_label;

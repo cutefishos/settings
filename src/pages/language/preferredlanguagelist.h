@@ -78,7 +78,6 @@ private:
     int m_pressedIndex = -1;
     int m_targetIndex = -1;
     bool m_dragging = false;
-    bool m_pointerHeld = false;
     cutefish::ui::PointF m_pointer;
     double m_pressY = 0;
     double m_grabOffset = 0;

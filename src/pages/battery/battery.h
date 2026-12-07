@@ -8,7 +8,6 @@
 #include <string>
 #include <vector>
 
-#include "base/dbus.h"
 #include "base/signal.h"
 #include "base/timer.h"
 
@@ -31,7 +30,6 @@ public:
     Battery(const Battery&) = delete;
     Battery& operator=(const Battery&) = delete;
 
-    bool isReady() const;
     bool isAvailable() const;
 
     // The UPower device object paths of the batteries; the page shows the
@@ -64,7 +62,6 @@ public:
     bool chargeLimitHeld() const;
     void setChargeLimitEnabled(bool enabled);
 
-    cutefish::base::Signal<> readyChanged;
     cutefish::base::Signal<> availableChanged;
     cutefish::base::Signal<> batteriesChanged;
     cutefish::base::Signal<> capacityChanged;
@@ -94,7 +91,6 @@ private:
     // The end threshold the kernel reports for each of m_devices in
     // /sys/class/power_supply; -1 when it cannot be read.
     std::vector<int> m_kernelChargeLimits;
-    int64_t m_mockLastCharged = 0;
 };
 
 } // namespace settings

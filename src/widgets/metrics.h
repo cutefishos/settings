@@ -56,7 +56,6 @@ inline constexpr double textSpacing = xxs;
 inline constexpr double tileSpacing = xl;
 
 // Two-column label/control forms.
-inline constexpr double formColumnSpacing = xl;
 inline constexpr double formRowSpacing = l;
 
 // Sidebar.

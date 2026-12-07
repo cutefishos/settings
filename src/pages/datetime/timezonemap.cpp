@@ -17,6 +17,7 @@
 #include "base/file.h"
 #include "base/i18n.h"
 #include "base/locale.h"
+#include "base/strings.h"
 #include "cutefish/timedate/time_date.h"
 
 using namespace cutefish;
@@ -100,14 +101,6 @@ static bool startsWithFolded(const std::string& text, const icu::UnicodeString& 
 static bool containsFolded(const std::string& text, const icu::UnicodeString& needle)
 {
     return folded(text).indexOf(needle) >= 0;
-}
-
-static std::string trimmed(const std::string& text)
-{
-    const size_t start = text.find_first_not_of(" \t\n\r\f\v");
-    if (start == std::string::npos)
-        return {};
-    return text.substr(start, text.find_last_not_of(" \t\n\r\f\v") - start + 1);
 }
 
 // The zone /etc/localtime names.
@@ -312,7 +305,7 @@ TimeZoneMap::Info TimeZoneMap::info(const std::string& id) const
 
 std::vector<TimeZoneMap::Info> TimeZoneMap::search(const std::string& text, int limit) const
 {
-    const std::string trimmedText = trimmed(text);
+    const std::string trimmedText(base::strings::trimmed(text));
     if (trimmedText.empty())
         return {};
     const icu::UnicodeString needle = folded(trimmedText);

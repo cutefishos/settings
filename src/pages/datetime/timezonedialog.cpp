@@ -18,13 +18,11 @@
 #include "ui/layout.h"
 #include "ui/cell_layout.h"
 #include "ui/painter.h"
-#include "ui/path.h"
 #include "ui/scroll_view.h"
 #include "ui/text_field.h"
 #include "ui/theme.h"
 #include "ui/window.h"
 #include "ui/window_header.h"
-#include "widgets/card.h"
 #include "widgets/colors.h"
 #include "widgets/metrics.h"
 #include "widgets/picture.h"
@@ -51,20 +49,6 @@ static constexpr double kResultHeight = metrics::rowHeight + metrics::xs;
 static constexpr double kMapAspect = 978.0 / 500.0;
 static const double kSmallFont = metrics::points(8);
 
-static Path circle(PointF centre, double radius)
-{
-    // Four cubic quarters, as close to a circle as the eye can tell.
-    const double k = 0.5522847498 * radius;
-    Path path;
-    path.moveTo({centre.x + radius, centre.y});
-    path.cubicTo({centre.x + radius, centre.y + k}, {centre.x + k, centre.y + radius}, {centre.x, centre.y + radius});
-    path.cubicTo({centre.x - k, centre.y + radius}, {centre.x - radius, centre.y + k}, {centre.x - radius, centre.y});
-    path.cubicTo({centre.x - radius, centre.y - k}, {centre.x - k, centre.y - radius}, {centre.x, centre.y - radius});
-    path.cubicTo({centre.x + k, centre.y - radius}, {centre.x + radius, centre.y - k}, {centre.x + radius, centre.y});
-    path.close();
-    return path;
-}
-
 static std::string joined(const std::vector<std::string>& parts, const std::string& separator)
 {
     std::string text;
@@ -85,26 +69,6 @@ static double outCubic(double t)
 }
 
 namespace {
-
-// A label whose colour and size follow the theme, set by a function.
-class StyledLabel : public Label
-{
-public:
-    explicit StyledLabel(std::string text = {})
-        : Label(std::move(text))
-    {
-    }
-
-    std::function<void(StyledLabel&)> style;
-
-protected:
-    void layout() override
-    {
-        if (style)
-            style(*this);
-        Label::layout();
-    }
-};
 
 // The search box: FishUI's field in a pill, its fill see-through so it sits
 // lightly on the window; Up and Down move through the results, Return picks
@@ -186,27 +150,20 @@ public:
         ColumnLayout* left = m_row->addChild<ColumnLayout>();
         left->setSpacing(0);
         left->setLayoutHints({.fillWidth = true});
-        m_name = left->addChild<StyledLabel>(info.name);
+        m_name = left->addChild<Label>(info.name);
         m_name->setLayoutHints({.fillWidth = true});
-        m_region = left->addChild<StyledLabel>(info.region);
+        m_region = left->addChild<Label>(info.region);
         m_region->setFontSize(kSmallFont);
         m_region->setLayoutHints({.fillWidth = true});
         ColumnLayout* right = m_row->addChild<ColumnLayout>();
         right->setSpacing(0);
-        m_time = right->addChild<StyledLabel>(info.time);
+        m_time = right->addChild<Label>(info.time);
         m_time->setFontFeatures({{"tnum", 1}});
         m_time->setLayoutHints({.horizontalAlignment = Alignment::End});
-        m_detail = right->addChild<StyledLabel>(joined({info.day, info.difference}, " · "));
+        m_detail = right->addChild<Label>(joined({info.day, info.difference}, " · "));
         m_detail->setFontSize(kSmallFont);
         m_detail->setLayoutHints({.horizontalAlignment = Alignment::End});
-        for (StyledLabel* label : {m_name, m_region, m_time, m_detail}) {
-            label->style = [this](StyledLabel& label) {
-                const Theme& theme = Theme::current();
-                const bool primary = &label == m_name || &label == m_time;
-                label.setColor(current ? theme.highlightedText : primary ? theme.text : theme.disabledText);
-                label.setOpacity(current && !primary ? 0.8 : 1);
-            };
-        }
+        updateColors();
     }
 
     const int index;
@@ -218,9 +175,7 @@ public:
         if (isCurrent == current)
             return;
         current = isCurrent;
-        // The labels take their colours from it as they lay out.
-        for (StyledLabel* label : {m_name, m_region, m_time, m_detail})
-            label->requestLayout();
+        updateColors();
         requestPaint();
     }
 
@@ -239,7 +194,7 @@ protected:
             return;
         // Concentric with the popup's corners.
         const Theme& theme = Theme::current();
-        painter.fillRoundedRect(localRect(), theme.windowRadius - kResultsPadding, theme.highlight, panelCorners());
+        painter.fillRoundedRect(localRect(), theme.windowRadius - kResultsPadding, theme.highlight, themeCorners());
     }
 
     void pointerRelease(const PointerEvent& event) override
@@ -249,11 +204,21 @@ protected:
     }
 
 private:
+    void updateColors()
+    {
+        m_name->setColor(current ? ColorId::HighlightedText : ColorId::Text);
+        m_time->setColor(current ? ColorId::HighlightedText : ColorId::Text);
+        m_region->setColor(current ? ColorId::HighlightedText : ColorId::DisabledText);
+        m_detail->setColor(current ? ColorId::HighlightedText : ColorId::DisabledText);
+        m_region->setOpacity(current ? 0.8 : 1);
+        m_detail->setOpacity(current ? 0.8 : 1);
+    }
+
     RowLayout* m_row;
-    StyledLabel* m_name;
-    StyledLabel* m_region;
-    StyledLabel* m_time;
-    StyledLabel* m_detail;
+    Label* m_name;
+    Label* m_region;
+    Label* m_time;
+    Label* m_detail;
 };
 
 // The results under the search box, wider than it: each result carries a
@@ -268,8 +233,8 @@ public:
         m_scroll->setCornerRadius(Theme::current().windowRadius);
         m_rows = m_scroll->setContent<Column>();
         m_rows->setMargins(Margins::all(kResultsPadding));
-        m_empty = addChild<StyledLabel>(tr("No matching time zones"));
-        m_empty->style = [](StyledLabel& label) { label.setColor(Theme::current().disabledText); };
+        m_empty = addChild<Label>(tr("No matching time zones"));
+        m_empty->setColor(ColorId::DisabledText);
     }
 
     std::function<void(int index)> onPicked;
@@ -330,15 +295,15 @@ protected:
     void paint(Painter& painter) override
     {
         const Theme& theme = Theme::current();
-        painter.fillRoundedRect(localRect(), theme.windowRadius, theme.secondBackground, panelCorners());
+        painter.fillRoundedRect(localRect(), theme.windowRadius, theme.secondBackground, themeCorners());
         painter.strokeRoundedRect(localRect(), theme.windowRadius, theme.text.withAlpha(0.12), painter.borderWidth(1),
-                                  panelCorners());
+                                  themeCorners());
     }
 
 private:
     ScrollView* m_scroll;
     Column* m_rows;
-    StyledLabel* m_empty;
+    Label* m_empty;
     std::vector<TimeZoneMap::Info> m_results;
     int m_current = -1;
 };
@@ -351,12 +316,9 @@ public:
         : m_dialog(dialog)
         , m_zone(std::move(zone))
     {
-        m_label = addChild<StyledLabel>(TimeZoneMap::localeTimeZoneName(m_zone));
+        m_label = addChild<Label>(TimeZoneMap::localeTimeZoneName(m_zone));
         m_label->setFontSize(kSmallFont);
-        m_label->style = [this](StyledLabel& label) {
-            const Theme& theme = Theme::current();
-            label.setColor(isCurrent() ? theme.highlightedText : theme.text);
-        };
+        m_label->setColor(isCurrent() ? ColorId::HighlightedText : ColorId::Text);
     }
 
     SizeF sizeHint() const override
@@ -380,7 +342,7 @@ protected:
     {
         const Theme& theme = Theme::current();
         const Color color = isCurrent() ? theme.highlight : theme.text.withAlpha(m_pressed ? 0.12 : 0.06);
-        painter.fillRoundedRect(localRect(), geometry().height / 2, color, panelCorners());
+        painter.fillRoundedRect(localRect(), geometry().height / 2, color, themeCorners());
     }
 
     void pointerPress(const PointerEvent& event) override
@@ -403,7 +365,7 @@ protected:
 private:
     TimeZoneDialog& m_dialog;
     std::string m_zone;
-    StyledLabel* m_label;
+    Label* m_label;
     bool m_pressed = false;
 };
 
@@ -417,11 +379,11 @@ public:
     {
         m_column = addChild<ColumnLayout>();
         m_column->setSpacing(0);
-        m_name = m_column->addChild<StyledLabel>();
+        m_name = m_column->addChild<Label>();
         m_name->setWeight(600);
-        m_region = m_column->addChild<StyledLabel>();
+        m_region = m_column->addChild<Label>();
         m_region->setFontSize(kSmallFont);
-        m_region->style = [](StyledLabel& label) { label.setColor(Theme::current().disabledText); };
+        m_region->setColor(ColorId::DisabledText);
         m_chips = m_column->addChild<Row>();
         m_chips->setSpacing(metrics::xs);
         m_chips->setLayoutHints({.margins = {0, metrics::s, 0, 0}});
@@ -465,16 +427,16 @@ protected:
     void paint(Painter& painter) override
     {
         const Theme& theme = Theme::current();
-        painter.fillRoundedRect(localRect(), theme.mediumRadius, theme.secondBackground, panelCorners());
+        painter.fillRoundedRect(localRect(), theme.mediumRadius, theme.secondBackground, themeCorners());
         painter.strokeRoundedRect(localRect(), theme.mediumRadius, theme.text.withAlpha(0.1), painter.borderWidth(1),
-                                  panelCorners());
+                                  themeCorners());
     }
 
 private:
     TimeZoneDialog& m_dialog;
     ColumnLayout* m_column;
-    StyledLabel* m_name;
-    StyledLabel* m_region;
+    Label* m_name;
+    Label* m_region;
     Row* m_chips;
 };
 
@@ -484,7 +446,7 @@ class HoverMarker : public View
 public:
     HoverMarker()
     {
-        m_label = addChild<StyledLabel>();
+        m_label = addChild<Label>();
         m_label->setFontSize(kSmallFont);
     }
 
@@ -518,11 +480,11 @@ protected:
         painter.multiplyOpacity(0.8);
         painter.strokeRoundedRect(ring, 6, theme.highlight, painter.borderWidth(2));
         painter.restore();
-        painter.fillRoundedRect(m_pill, m_pill.height / 2, color(SettingsColor::TimeZoneMapPill), panelCorners());
+        painter.fillRoundedRect(m_pill, m_pill.height / 2, color(SettingsColor::TimeZoneMapPill), themeCorners());
     }
 
 private:
-    StyledLabel* m_label;
+    Label* m_label;
     PointF m_point;
     double m_areaWidth = 0;
     RectF m_pill;
@@ -682,15 +644,19 @@ protected:
                 if (sameClock != (pass == 1))
                     continue;
                 const PointF centre{map.x + point.x * map.width, map.y + point.y * map.height};
-                painter.fillPath(circle(centre, sameClock ? 2.5 : 1.5),
-                                 sameClock ? theme.highlight.withAlpha(0.55) : theme.text.withAlpha(0.18));
+                const double radius = sameClock ? 2.5 : 1.5;
+                painter.fillRoundedRect({centre.x - radius, centre.y - radius, radius * 2, radius * 2}, radius,
+                                        sameClock ? theme.highlight.withAlpha(0.55) : theme.text.withAlpha(0.18));
             }
         }
 
         if (m_pinTarget.x < 0)
             return;
-        if (m_rippleOpacity > 0)
-            painter.fillPath(circle(m_pin, 7 * m_rippleScale), theme.highlight.withAlpha(m_rippleOpacity));
+        if (m_rippleOpacity > 0) {
+            const double radius = 7 * m_rippleScale;
+            painter.fillRoundedRect({m_pin.x - radius, m_pin.y - radius, radius * 2, radius * 2}, radius,
+                                    theme.highlight.withAlpha(m_rippleOpacity));
+        }
         const RectF pin{m_pin.x - 7, m_pin.y - 7, 14, 14};
         painter.fillRoundedRect(pin, 7, theme.highlight);
         painter.strokeRoundedRect(pin, 7, Color::rgb(0xFFFFFF), painter.borderWidth(2));
@@ -735,54 +701,7 @@ private:
     bool m_pressed = false;
 };
 
-// The map's card.
-class MapCard : public View
-{
-public:
-    explicit MapCard(TimeZoneDialog& dialog)
-    {
-        area = addChild<MapArea>(dialog);
-    }
-
-    MapArea* area;
-
-protected:
-    void layout() override
-    {
-        area->setGeometry(localRect().adjusted(metrics::m, metrics::m, -metrics::m, -metrics::m));
-    }
-};
-
 } // namespace
-
-// The title bar's band: the title at the content's edge and the search box in
-// the middle of the window, not in the middle of what the title leaves free.
-class Band : public View
-{
-public:
-    Band()
-    {
-        title = addChild<Label>(tr("Time Zone"));
-        title->setFontSize(14);
-        title->setWeight(600);
-        search = addChild<SearchBox>();
-    }
-
-    Label* title;
-    SearchBox* search;
-
-    SizeF sizeHint() const override { return {0, kHeaderHeight}; }
-
-protected:
-    void layout() override
-    {
-        const double height = geometry().height;
-        const SizeF size = title->sizeHint();
-        title->setGeometry({0, rounding::centeredStart(height, size.height), size.width, size.height});
-        search->setGeometry({rounding::centeredStart(geometry().width, kSearchWidth),
-                             rounding::centeredStart(height, kSearchHeight), kSearchWidth, kSearchHeight});
-    }
-};
 
 class TimeZoneDialog::Root : public View
 {
@@ -790,7 +709,7 @@ public:
     explicit Root(TimeZoneDialog& dialog)
         : m_dialog(dialog)
     {
-        // Under the band's title and search box, which take their own presses.
+        // Under the title and search box, which take their own presses.
         m_header = addChild<WindowHeader>(kHeaderHeight);
         m_header->setMinimizeVisible(false);
         m_header->setMaximizeVisible(false);
@@ -800,15 +719,14 @@ public:
 
         m_column = addChild<ColumnLayout>();
         m_column->setSpacing(metrics::dialogSpacing);
-        m_column->setPadding({0, 0, 0, metrics::dialogPadding});
-        m_band = m_column->addChild<Band>();
-        // Shares the title bar's band.
-        m_band->setLayoutHints({.fillWidth = true,
-                                .margins = {metrics::dialogPadding, 0, metrics::dialogPadding,
-                                            metrics::s - metrics::dialogSpacing}});
-        search = m_band->search;
-        m_map = m_column->addChild<MapCard>(dialog);
-        m_map->setLayoutHints({.fillWidth = true, .fillHeight = true});
+        m_column->setPadding({0, kHeaderHeight + metrics::s, 0, metrics::dialogPadding});
+        m_map = m_column->addChild<MapArea>(dialog);
+        m_map->setLayoutHints({.fillWidth = true, .fillHeight = true, .margins = Margins::all(metrics::m)});
+
+        m_title = addChild<Label>(tr("Time Zone"));
+        m_title->setFontSize(14);
+        m_title->setWeight(600);
+        search = addChild<SearchBox>();
 
         // The selection spelled out: its clock, where it is, and how it
         // differs from the zone in use. Always two lines, so the bar never
@@ -816,19 +734,19 @@ public:
         RowLayout* bar = m_column->addChild<RowLayout>();
         bar->setSpacing(metrics::l);
         bar->setLayoutHints({.fillWidth = true, .margins = {metrics::dialogPadding, 0, metrics::dialogPadding, 0}});
-        m_time = bar->addChild<StyledLabel>();
+        m_time = bar->addChild<Label>();
         m_time->setFontSize(26);
         m_time->setWeight(300);
         m_time->setFontFeatures({{"tnum", 1}});
         ColumnLayout* lines = bar->addChild<ColumnLayout>();
         lines->setSpacing(metrics::xxs);
         lines->setLayoutHints({.fillWidth = true});
-        m_place = lines->addChild<StyledLabel>();
+        m_place = lines->addChild<Label>();
         m_place->setLayoutHints({.fillWidth = true});
-        m_detail = lines->addChild<StyledLabel>();
+        m_detail = lines->addChild<Label>();
         m_detail->setFontSize(kSmallFont);
+        m_detail->setColor(ColorId::DisabledText);
         m_detail->setLayoutHints({.fillWidth = true});
-        m_detail->style = [](StyledLabel& label) { label.setColor(Theme::current().disabledText); };
         RowLayout* buttons = bar->addChild<RowLayout>();
         buttons->setSpacing(metrics::dialogButtonSpacing);
         m_cancel = buttons->addChild<DialogButton>(tr("Cancel"));
@@ -844,7 +762,7 @@ public:
     SearchBox* search;
     ResultsPopup* results;
 
-    MapArea* map() const { return m_map->area; }
+    MapArea* map() const { return m_map; }
 
     void update()
     {
@@ -857,10 +775,7 @@ public:
                                  ? format(tr("{city}, {region}"), {{"city", info.name}, {"region", info.region}})
                                  : info.name);
         m_place->setWeight(named ? 600 : 400);
-        m_place->style = [named](StyledLabel& label) {
-            const Theme& theme = Theme::current();
-            label.setColor(named ? theme.text : theme.disabledText);
-        };
+        m_place->setColor(named ? ColorId::Text : ColorId::DisabledText);
         if (!named)
             m_detail->setText({});
         else if (!m_dialog.isChanged())
@@ -886,16 +801,16 @@ protected:
     void layout() override
     {
         m_header->setGeometry({0, 0, geometry().width, kHeaderHeight});
+        const SizeF titleSize = m_title->sizeHint();
+        m_title->setGeometry({metrics::dialogPadding, rounding::centeredStart(kHeaderHeight, titleSize.height),
+                              titleSize.width, titleSize.height});
+        const RectF searchRect{rounding::centeredStart(geometry().width, kSearchWidth),
+                               rounding::centeredStart(kHeaderHeight, kSearchHeight), kSearchWidth, kSearchHeight};
+        search->setGeometry(searchRect);
         m_column->setGeometry(localRect());
-    }
-
-    void childrenLaidOut() override
-    {
         // Wider than the field: each result carries a time and a day.
-        const RectF field = search->geometry();
-        const PointF band = m_band->geometry().topLeft();
-        results->setGeometry({band.x + field.x + (kSearchWidth - kResultsWidth) / 2,
-                              band.y + field.bottom() + metrics::xs, kResultsWidth, results->popupHeight()});
+        results->setGeometry({searchRect.x + (kSearchWidth - kResultsWidth) / 2, searchRect.bottom() + metrics::xs,
+                              kResultsWidth, results->popupHeight()});
     }
 
     void pointerPress(const PointerEvent& event) override
@@ -911,12 +826,12 @@ protected:
 private:
     TimeZoneDialog& m_dialog;
     WindowHeader* m_header;
+    Label* m_title;
     ColumnLayout* m_column;
-    Band* m_band;
-    MapCard* m_map;
-    StyledLabel* m_time;
-    StyledLabel* m_place;
-    StyledLabel* m_detail;
+    MapArea* m_map;
+    Label* m_time;
+    Label* m_place;
+    Label* m_detail;
     DialogButton* m_cancel;
     DialogButton* m_set;
 };
@@ -972,10 +887,9 @@ TimeZoneDialog::TimeZoneDialog(SettingsWindow& parent, TimeZoneMap& map)
         m_nearbyZones = m_map.availableList();
         m_selectedZone = m_nearbyZones.empty() ? std::string() : m_nearbyZones.front();
         updateInfo();
-        selectionStarted.emit();
+        m_root->map()->ripple();
     }));
     m_subscriptions.push_back(m_map.currentTimeZoneChanged.connect([this] { updateInfo(); }));
-    m_subscriptions.push_back(selectionStarted.connect([this] { m_root->map()->ripple(); }));
     m_tick.setInterval(std::chrono::seconds(15));
     m_tick.onTimeout = [this] { updateInfo(); };
 }
@@ -1017,7 +931,6 @@ void TimeZoneDialog::updateInfo()
     m_selectedInfo = m_selectedZone.empty() ? TimeZoneMap::Info() : m_map.info(m_selectedZone);
     if (m_root)
         m_root->update();
-    changed.emit();
 }
 
 void TimeZoneDialog::pickResult()
@@ -1040,7 +953,7 @@ void TimeZoneDialog::pickNearby(const std::string& id)
         return;
     m_selectedZone = id;
     updateInfo();
-    selectionStarted.emit();
+    m_root->map()->ripple();
 }
 
 void TimeZoneDialog::mapClicked(int x, int y, int width, int height)

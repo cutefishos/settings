@@ -43,15 +43,15 @@ public:
     void setEnd(double end);
     // Seconds; a change draws the curve in again.
     void setDuration(double duration);
-    void setValueAxis(double maximum, double step, std::string units, int decimals);
 
 protected:
     void layout() override;
     void paint(cutefish::ui::Painter& painter) override;
+    void hoverMove(const cutefish::ui::PointerEvent& event) override;
+    void hoverChanged() override;
 
 private:
     class Legend;
-    class PlotArea;
     class Readout;
 
     struct Curve
@@ -89,17 +89,12 @@ private:
     void startReveal();
     void setHoverX(std::optional<double> x);
     cutefish::ui::Color batteryColor() const;
-    cutefish::ui::Color powerColor() const;
     double labelFontSize() const;
     cutefish::ui::Label* addAxisLabel();
 
     std::vector<Point> m_points;
     double m_end = 0;
     double m_duration = 86400;
-    double m_maximum = 100;
-    double m_step = 25;
-    std::string m_units = "%";
-    int m_decimals = 0;
 
     Curve m_curve;
     bool m_curveDirty = true;
@@ -116,7 +111,7 @@ private:
     std::optional<ProbePoint> m_probe;
 
     Legend* m_legend;
-    PlotArea* m_plotArea;
+    cutefish::ui::View* m_plotArea;
     Readout* m_readout;
     std::vector<cutefish::ui::Label*> m_valueLabels;
     std::vector<cutefish::ui::Label*> m_tickLabels;

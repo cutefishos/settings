@@ -10,14 +10,12 @@
 #include "ui/view.h"
 
 namespace cutefish::ui {
-class Icon;
 class Label;
 class RowLayout;
 }
 
 namespace settings {
 
-class WallpaperCloseButton;
 class WallpaperLinkButton;
 class WallpaperSwatch;
 class WallpaperTile;
@@ -78,15 +76,11 @@ private:
     bool m_imageSelected = true;
     bool m_showAddWallpaper = false;
     bool m_removable = false;
-    bool m_closable = false;
     bool m_expanded = false;
 
     cutefish::ui::RowLayout* m_header;
     cutefish::ui::View* m_title;
-    cutefish::ui::Icon* m_icon;
-    cutefish::ui::Label* m_label;
     cutefish::ui::Label* m_count;
-    WallpaperCloseButton* m_close;
     WallpaperLinkButton* m_showAll;
     cutefish::ui::View* m_tiles;
     std::vector<WallpaperTile*> m_tileViews;

@@ -5,16 +5,17 @@
 
 #include <algorithm>
 #include <climits>
+#include <memory>
+#include <string>
+#include <vector>
 
 #include "base/event_loop.h"
 #include "base/i18n.h"
 #include "pages/network/common/textchecks.h"
 #include "ui/button.h"
-#include "ui/file_chooser.h"
-#include "ui/label.h"
 #include "ui/cell_layout.h"
+#include "ui/file_chooser.h"
 #include "ui/text_field.h"
-#include "ui/theme.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
@@ -33,44 +34,6 @@ static constexpr double kFieldWidth = 240;
 // A field sharing its width with another control keeps this much.
 static constexpr double kMinimumFieldWidth = 120;
 
-namespace {
-
-// Text in the accent colour that acts when clicked.
-class LinkLabel : public View
-{
-public:
-    explicit LinkLabel(std::string text)
-    {
-        m_label = addChild<Label>(std::move(text));
-    }
-
-    void setText(std::string text) { m_label->setText(std::move(text)); }
-
-    SizeF sizeHint() const override { return m_label->sizeHint(); }
-    bool acceptsPointer() const override { return true; }
-    CursorShape cursorShape() const override { return CursorShape::Pointer; }
-
-    std::function<void()> onClicked;
-
-protected:
-    void layout() override
-    {
-        m_label->setColor(Theme::current().highlight);
-        m_label->setGeometry(localRect());
-    }
-
-    void pointerRelease(const PointerEvent& event) override
-    {
-        if (event.button == MouseButton::Left && localRect().contains(event.position) && onClicked)
-            onClicked();
-    }
-
-private:
-    Label* m_label;
-};
-
-} // namespace
-
 // Below a card, lined up with the card's text.
 static LinkLabel* addLink(ColumnLayout* parent, const std::string& text)
 {
@@ -79,30 +42,81 @@ static LinkLabel* addLink(ColumnLayout* parent, const std::string& text)
     return link;
 }
 
-// The fields of a plugin VPN: the basic ones as rows of the editor's first
-// card, then the advanced ones, a card per section, behind a toggle.
-class PluginForm : public ColumnLayout
+// Shared plumbing for the per-kind VPN editors (plugin forms and WireGuard).
+class VpnKindEditor : public ColumnLayout
 {
 public:
     std::function<void()> onAccepted;
     std::function<void()> onChanged;
 
-    PluginForm(Card* basic, VpnFormModel& model)
+    explicit VpnKindEditor(VpnFormModel& model)
         : m_model(model)
-        , m_basic(basic)
     {
         setSpacing(metrics::dialogSpacing);
         setLayoutHints({.fillWidth = true});
     }
 
+    virtual void load() = 0;
+    virtual void secretsChanged() = 0;
+    virtual void sharedChanged() {}
+
+protected:
+    LinkLabel* addAdvancedToggle(std::function<void()> onToggled)
+    {
+        m_advancedLink = addLink(this, tr("Show advanced options"));
+        m_advancedLink->onClicked = [this, onToggled = std::move(onToggled)] {
+            m_advancedShown = !m_advancedShown;
+            onToggled();
+        };
+        return m_advancedLink;
+    }
+
+    void updateAdvanced(View* advanced)
+    {
+        m_advancedLink->setText(m_advancedShown ? tr("Hide advanced options") : tr("Show advanced options"));
+        advanced->setVisible(m_advancedShown);
+    }
+
+    void accepted()
+    {
+        if (onAccepted)
+            onAccepted();
+    }
+
+    void changed()
+    {
+        if (onChanged)
+            onChanged();
+    }
+
+    VpnFormModel& m_model;
+    bool m_advancedShown = false;
+
+private:
+    LinkLabel* m_advancedLink = nullptr;
+};
+
+namespace {
+
+// The fields of a plugin VPN: the basic ones as rows of the editor's first
+// card, then the advanced ones, a card per section, behind a toggle.
+class PluginForm : public VpnKindEditor
+{
+public:
+    PluginForm(Card* basic, VpnFormModel& model)
+        : VpnKindEditor(model)
+        , m_basic(basic)
+    {
+    }
+
     // The rows of the model's fields, after it was loaded.
-    void load()
+    void load() override
     {
         m_advancedShown = false;
         build();
     }
 
-    void sharedChanged()
+    void sharedChanged() override
     {
         for (FieldRow& row : m_rows) {
             if (row.storage)
@@ -111,7 +125,7 @@ public:
         update();
     }
 
-    void secretsChanged()
+    void secretsChanged() override
     {
         reload();
     }
@@ -151,12 +165,7 @@ private:
             hasAdvanced |= field.advanced;
         }
 
-        m_link = addLink(this, tr("Show advanced options"));
-        m_link->setVisible(hasAdvanced);
-        m_link->onClicked = [this] {
-            m_advancedShown = !m_advancedShown;
-            update();
-        };
+        addAdvancedToggle([this] { update(); })->setVisible(hasAdvanced);
 
         m_advanced = addChild<ColumnLayout>();
         m_advanced->setSpacing(metrics::dialogSpacing);
@@ -237,9 +246,10 @@ private:
             std::vector<std::string> labels;
             for (const schema::Choice& choice : field.choices)
                 labels.push_back(choice.label);
-            row.row = card->addChild<ListRow>(field.label);
-            row.row->setInteractive(false);
-            row.box = row.row->addContent<RowComboBox>(labels);
+            ComboRow* combo = card->addChild<ComboRow>(field.label);
+            row.row = combo;
+            row.box = combo->control();
+            row.box->setItems(labels);
             row.box->onActivated = [this, key, choices = field.choices](int index) {
                 if (index >= 0 && size_t(index) < choices.size())
                     setValue(key, choices[size_t(index)].value);
@@ -302,18 +312,6 @@ private:
         update();
     }
 
-    void accepted()
-    {
-        if (onAccepted)
-            onAccepted();
-    }
-
-    void changed()
-    {
-        if (onChanged)
-            onChanged();
-    }
-
     void update()
     {
         for (FieldRow& row : m_rows) {
@@ -331,36 +329,26 @@ private:
                 any |= m_rows[i].row->isVisible();
             group.section->setVisible(any);
         }
-        m_link->setText(m_advancedShown ? tr("Hide advanced options") : tr("Show advanced options"));
-        m_advanced->setVisible(m_advancedShown);
+        updateAdvanced(m_advanced);
         requestLayout();
         changed();
     }
 
-    VpnFormModel& m_model;
-    bool m_advancedShown = false;
     Card* m_basic;
     std::vector<FieldRow> m_rows;
     std::vector<Group> m_groups;
-    LinkLabel* m_link = nullptr;
     ColumnLayout* m_advanced = nullptr;
     std::unique_ptr<FileChooser> m_fileChooser;
 };
 
 // A WireGuard tunnel as wg-quick lays it out: the interface, its first rows
 // in the editor's first card, then a card per peer.
-class WireGuardEditor : public ColumnLayout
+class WireGuardEditor : public VpnKindEditor
 {
 public:
-    std::function<void()> onAccepted;
-    std::function<void()> onChanged;
-
     WireGuardEditor(Card* basic, VpnFormModel& model)
-        : m_model(model)
+        : VpnKindEditor(model)
     {
-        setSpacing(metrics::dialogSpacing);
-        setLayoutHints({.fillWidth = true});
-
         m_privateKey = addField(basic, tr("Private key"), tr("Required"),
                                 [this](const std::string& text) { m_model.wireGuard().privateKey = text; });
         m_privateKey->setName("vpn:privateKey");
@@ -371,11 +359,7 @@ public:
         m_dns = addField(basic, tr("DNS"), tr("Optional"),
                          [this](const std::string& text) { m_model.wireGuard().dns = text; });
 
-        m_link = addLink(this, tr("Show advanced options"));
-        m_link->onClicked = [this] {
-            m_advancedShown = !m_advancedShown;
-            update();
-        };
+        addAdvancedToggle([this] { update(); });
 
         m_advanced = addChild<Card>(Card::Style::List);
         m_interface = addField(m_advanced, tr("Interface name"), tr("From the name"),
@@ -396,8 +380,8 @@ public:
         m_peers = addChild<ColumnLayout>();
         m_peers->setSpacing(metrics::dialogSpacing);
         m_peers->setLayoutHints({.fillWidth = true});
-        m_addPeer = addLink(this, tr("Add peer"));
-        m_addPeer->onClicked = [this] {
+        LinkLabel* addPeerLink = addLink(this, tr("Add peer"));
+        addPeerLink->onClicked = [this] {
             m_model.addPeer();
             addPeer(m_model.wireGuard().peers.back());
             update();
@@ -405,7 +389,7 @@ public:
     }
 
     // The fields of the model's interface and peers, after it was loaded.
-    void load()
+    void load() override
     {
         const nm::vpn::WireGuardForm& form = m_model.wireGuard();
         m_interface->setText(form.interfaceName);
@@ -425,7 +409,7 @@ public:
         update();
     }
 
-    void secretsChanged()
+    void secretsChanged() override
     {
         const nm::vpn::WireGuardForm& form = m_model.wireGuard();
         m_privateKey->setText(form.privateKey);
@@ -440,11 +424,7 @@ private:
         Card* card = nullptr;
         ListRow* header = nullptr;
         Button* remove = nullptr;
-        TextField* publicKey = nullptr;
         TextField* presharedKey = nullptr;
-        TextField* endpoint = nullptr;
-        TextField* allowedIps = nullptr;
-        TextField* keepalive = nullptr;
     };
 
     TextField* addField(Card* card, const char* label, const char* placeholder,
@@ -456,10 +436,7 @@ private:
             edited(field->text());
             changed();
         };
-        field->onAccepted = [this] {
-            if (onAccepted)
-                onAccepted();
-        };
+        field->onAccepted = [this] { accepted(); };
         return field;
     }
 
@@ -496,10 +473,10 @@ private:
             update();
             cutefish::base::EventLoop::current()->post([gone] {});
         };
-        card.publicKey = addField(card.card, tr("Public key"), tr("Required"),
-                                  [this, owner](const std::string& text) { peerOf(owner).publicKey = text; });
-        card.publicKey->setName("vpn:publicKey:" + std::to_string(m_peerCards.size()));
-        card.publicKey->setText(peer.publicKey);
+        TextField* publicKey = addField(card.card, tr("Public key"), tr("Required"),
+                                        [this, owner](const std::string& text) { peerOf(owner).publicKey = text; });
+        publicKey->setName("vpn:publicKey:" + std::to_string(m_peerCards.size()));
+        publicKey->setText(peer.publicKey);
         card.presharedKey = addField(card.card, tr("Preshared key"),
                                      // TRANSLATORS: a placeholder: the stored key stays unless a new one is typed.
                                      peer.hasPresharedKey ? tr("Kept") : tr("Optional"),
@@ -508,29 +485,22 @@ private:
                                      });
         card.presharedKey->setEchoMode(TextField::EchoMode::Password);
         card.presharedKey->setText(peer.presharedKey);
-        card.endpoint = addField(card.card, tr("Endpoint"), "vpn.example.com:51820",
-                                 [this, owner](const std::string& text) { peerOf(owner).endpoint = text; });
-        card.endpoint->setText(peer.endpoint);
-        card.allowedIps = addField(card.card, tr("Allowed IPs"), tr("All traffic"),
-                                   [this, owner](const std::string& text) { peerOf(owner).allowedIps = text; });
-        card.allowedIps->setText(peer.allowedIps);
-        card.keepalive = addField(card.card, tr("Keepalive"), tr("Off"),
-                                  [this, owner](const std::string& text) { peerOf(owner).keepalive = text; });
-        card.keepalive->setValidator([](std::string_view text) { return isNumberText(text, 65535); });
-        card.keepalive->setText(peer.keepalive);
+        addField(card.card, tr("Endpoint"), "vpn.example.com:51820",
+                 [this, owner](const std::string& text) { peerOf(owner).endpoint = text; })
+                ->setText(peer.endpoint);
+        addField(card.card, tr("Allowed IPs"), tr("All traffic"),
+                 [this, owner](const std::string& text) { peerOf(owner).allowedIps = text; })
+                ->setText(peer.allowedIps);
+        TextField* keepalive = addField(card.card, tr("Keepalive"), tr("Off"),
+                                        [this, owner](const std::string& text) { peerOf(owner).keepalive = text; });
+        keepalive->setValidator([](std::string_view text) { return isNumberText(text, 65535); });
+        keepalive->setText(peer.keepalive);
         m_peerCards.push_back(card);
-    }
-
-    void changed()
-    {
-        if (onChanged)
-            onChanged();
     }
 
     void update()
     {
-        m_link->setText(m_advancedShown ? tr("Hide advanced options") : tr("Show advanced options"));
-        m_advanced->setVisible(m_advancedShown);
+        updateAdvanced(m_advanced);
         const bool several = m_peerCards.size() > 1;
         for (size_t i = 0; i < m_peerCards.size(); ++i) {
             m_peerCards[i].header->setText(several ? format(tr("Peer {number}"), {{"number", std::to_string(i + 1)}})
@@ -543,11 +513,9 @@ private:
         changed();
     }
 
-    VpnFormModel& m_model;
     TextField* m_privateKey;
     TextField* m_address;
     TextField* m_dns;
-    LinkLabel* m_link;
     Card* m_advanced;
     TextField* m_interface;
     TextField* m_listenPort;
@@ -555,10 +523,10 @@ private:
     TextField* m_mtu;
     SwitchRow* m_peerRoutes;
     ColumnLayout* m_peers;
-    LinkLabel* m_addPeer;
     std::vector<PeerCard> m_peerCards;
-    bool m_advancedShown = false;
 };
+
+} // namespace
 
 VpnEditor::VpnEditor()
 {
@@ -583,8 +551,8 @@ VpnEditor::VpnEditor()
         if (checked == m_model.shared())
             return;
         m_model.setShared(checked);
-        if (m_plugin)
-            m_plugin->sharedChanged();
+        if (m_kindEditor)
+            m_kindEditor->sharedChanged();
     };
     m_ownNetworkOnly = m_switches->addChild<SwitchRow>(tr("Use only for resources on its network"));
     m_ownNetworkOnly->onToggled = [this](bool checked) { m_model.setOwnNetworkOnly(checked); };
@@ -599,35 +567,26 @@ void VpnEditor::load(const nm::VpnForm& form)
     m_shared->setChecked(m_model.shared());
     m_ownNetworkOnly->setChecked(m_model.ownNetworkOnly());
 
-    if (m_plugin)
-        takeChild(m_plugin);
-    if (m_wireGuard)
-        takeChild(m_wireGuard);
-    m_plugin = nullptr;
-    m_wireGuard = nullptr;
+    if (m_kindEditor) {
+        takeChild(m_kindEditor);
+        m_kindEditor = nullptr;
+    }
     // The kind's own rows follow the name's.
     while (m_basic->children().size() > 1)
         m_basic->takeChild(m_basic->children().back().get());
     if (form.installed) {
         // Between the first card and the switches.
         std::unique_ptr<View> switches = takeChild(m_switches);
-        if (m_model.isWireGuard()) {
-            m_wireGuard = addChild<WireGuardEditor>(m_basic, m_model);
-            m_wireGuard->onAccepted = [this] {
-                if (onAccepted)
-                    onAccepted();
-            };
-            m_wireGuard->onChanged = [this] { changed(); };
-            m_wireGuard->load();
-        } else {
-            m_plugin = addChild<PluginForm>(m_basic, m_model);
-            m_plugin->onAccepted = [this] {
-                if (onAccepted)
-                    onAccepted();
-            };
-            m_plugin->onChanged = [this] { changed(); };
-            m_plugin->load();
-        }
+        if (m_model.isWireGuard())
+            m_kindEditor = addChild<WireGuardEditor>(m_basic, m_model);
+        else
+            m_kindEditor = addChild<PluginForm>(m_basic, m_model);
+        m_kindEditor->onAccepted = [this] {
+            if (onAccepted)
+                onAccepted();
+        };
+        m_kindEditor->onChanged = [this] { changed(); };
+        m_kindEditor->load();
         addChild(std::move(switches));
     }
 
@@ -641,10 +600,8 @@ void VpnEditor::load(const nm::VpnForm& form)
 void VpnEditor::setSecrets(const nm::VpnSecrets& secrets)
 {
     m_model.setSecrets(secrets);
-    if (m_plugin)
-        m_plugin->secretsChanged();
-    if (m_wireGuard)
-        m_wireGuard->secretsChanged();
+    if (m_kindEditor)
+        m_kindEditor->secretsChanged();
 }
 
 nm::VpnValues VpnEditor::collect() const

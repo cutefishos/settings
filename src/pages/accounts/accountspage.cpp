@@ -6,7 +6,6 @@
 #include <unistd.h>
 
 #include "cutefish/accounts/accounts_manager.h"
-#include "base/event_loop.h"
 #include "base/i18n.h"
 #include "pages/accounts/accountorder.h"
 #include "pages/accounts/password.h"
@@ -44,7 +43,7 @@ public:
         StandardButton* add = content()->addChild<StandardButton>(tr("Add user"));
         add->onClicked = [this] {
             m_addUser = std::make_unique<AddUserDialog>(settingsWindow(), m_manager);
-            m_addUser->onClosed = [this] { dispose(m_addUser); };
+            m_addUser->onClosed = [this] { disposeDialog(m_addUser); };
             m_addUser->show();
         };
 
@@ -53,14 +52,6 @@ public:
     }
 
 private:
-    // Lets a dialog finish the event that closed it before it goes.
-    template<typename T>
-    static void dispose(std::unique_ptr<T>& dialog)
-    {
-        std::shared_ptr<T> closing(dialog.release());
-        base::EventLoop::current()->post([closing] {});
-    }
-
     void updateUsers()
     {
         // Rows that are still there are kept; the one logged in goes first.
@@ -99,14 +90,14 @@ private:
                         row->showPicture(path);
                 }
             };
-            m_picture->onClosed = [this] { dispose(m_picture); };
+            m_picture->onClosed = [this] { disposeDialog(m_picture); };
             m_picture->show();
         };
         row->onInfo = [this, account] {
             m_details = std::make_unique<UserDetailsDialog>(settingsWindow(), account, int64_t(getuid()));
             m_details->onChangePassword = [this, account] { changePassword(account); };
             m_details->onDelete = [this, account] { deleteUser(account); };
-            m_details->onClosed = [this] { dispose(m_details); };
+            m_details->onClosed = [this] { disposeDialog(m_details); };
             m_details->show();
         };
         return row;
@@ -122,7 +113,7 @@ private:
         m_changePassword->onPasswordSubmitted = [account](const std::string& password) {
             account->setPassword(cryptPassword(password));
         };
-        m_changePassword->onClosed = [this] { dispose(m_changePassword); };
+        m_changePassword->onClosed = [this] { disposeDialog(m_changePassword); };
         m_changePassword->show();
     }
 

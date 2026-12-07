@@ -3,14 +3,50 @@
 
 #pragma once
 
+#include <functional>
 #include <optional>
 #include <string>
 
+#include "ui/cell_layout.h"
 #include "ui/label.h"
 #include "ui/layout.h"
-#include "ui/cell_layout.h"
 
 namespace settings {
+
+// A label in the theme's secondary text colour.
+class SecondaryLabel : public cutefish::ui::Label
+{
+public:
+    explicit SecondaryLabel(std::string text = {})
+        : cutefish::ui::Label(std::move(text))
+    {
+        setColor(cutefish::ui::ColorId::DisabledText);
+    }
+};
+
+// Text in the accent colour that acts when clicked, dimmed while pressed.
+class LinkLabel : public cutefish::ui::View
+{
+public:
+    explicit LinkLabel(std::string text);
+
+    void setText(std::string text) { m_label->setText(std::move(text)); }
+
+    cutefish::ui::SizeF sizeHint() const override { return m_label->sizeHint(); }
+    bool acceptsPointer() const override { return true; }
+    cutefish::ui::CursorShape cursorShape() const override { return cutefish::ui::CursorShape::Pointer; }
+
+    std::function<void()> onClicked;
+
+protected:
+    void layout() override;
+    void pointerPress(const cutefish::ui::PointerEvent& event) override;
+    void pointerRelease(const cutefish::ui::PointerEvent& event) override;
+
+private:
+    cutefish::ui::Label* m_label;
+    bool m_pressed = false;
+};
 
 // Text lined up with a card's text: a section's title above its card, or a
 // footnote below it.

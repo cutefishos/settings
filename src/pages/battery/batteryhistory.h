@@ -15,24 +15,18 @@
 
 namespace settings {
 
-// A battery's charge or power draw over a span of time, from UPower's
-// history, ready to plot: ordered by time, one sample per second at most,
-// starting with the value in force at the span's start and running on to
-// the present. With --mock-battery it holds sample days instead.
+// A battery's charge over a span of time, from UPower's history, ready to
+// plot: ordered by time, one sample per second at most, starting with the
+// value in force at the span's start and running on to the present. With
+// --mock-battery it holds sample days instead.
 class BatteryHistory
 {
 public:
-    enum class Type {
-        Rate,
-        Charge,
-    };
-
     struct Query {
         // The UPower device object path; nothing loads while it is empty.
         std::string device;
         // Seconds back from now.
         uint32_t duration = 120;
-        Type type = Type::Charge;
 
         bool operator==(const Query&) const = default;
     };

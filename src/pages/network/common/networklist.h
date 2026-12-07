@@ -4,7 +4,6 @@
 #pragma once
 
 #include <memory>
-#include <optional>
 #include <vector>
 
 #include "base/signal.h"
@@ -24,9 +23,6 @@ public:
     const std::vector<cutefish::networkmanager::NetworkItem>& items() const;
     // One type of row, sorted for a list.
     std::vector<cutefish::networkmanager::NetworkItem> rows(cutefish::networkmanager::ConnectionType type) const;
-    // The row whose key, connection path or SSID is the value.
-    std::optional<cutefish::networkmanager::NetworkItem> find(const std::string& connectionPath,
-                                                              const std::string& ssid = {}) const;
 
     cutefish::base::Signal<> changed;
 
@@ -35,9 +31,5 @@ private:
     std::vector<cutefish::networkmanager::NetworkItem> m_mock;
     cutefish::base::Subscription m_subscription;
 };
-
-// The sample networks: a connected and a saved Wi-Fi network, two others,
-// and two wired connections.
-std::vector<cutefish::networkmanager::NetworkItem> mockNetworks();
 
 } // namespace settings::network

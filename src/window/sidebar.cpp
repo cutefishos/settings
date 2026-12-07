@@ -10,6 +10,7 @@
 #include <unicode/ucasemap.h>
 
 #include "base/i18n.h"
+#include "base/strings.h"
 #include "ui/color_provider.h"
 #include "ui/keys.h"
 #include "ui/label.h"
@@ -17,7 +18,6 @@
 #include "ui/scroll_view.h"
 #include "ui/theme.h"
 #include "ui/window.h"
-#include "widgets/card.h"
 #include "widgets/colors.h"
 #include "widgets/metrics.h"
 #include "widgets/rowicon.h"
@@ -31,7 +31,6 @@ using cutefish::i18n::tr;
 namespace settings {
 
 static constexpr double kSearchHeight = 28;
-static constexpr double kTitlePointSize = 12;
 static constexpr double kItemPointSize = 8;
 static constexpr double kIconTile = 24;
 
@@ -46,15 +45,12 @@ class SidebarItem : public View
 {
 public:
     explicit SidebarItem(const PageInfo& page)
-        : m_page(page)
     {
         m_icon = addChild<RowIcon>(page.icon, page.iconColor);
         m_title = addChild<Label>(tr(page.title.c_str()));
         m_title->setFontSize(metrics::points(kItemPointSize));
         m_title->setVerticallyCentered(true);
     }
-
-    const PageInfo& page() const { return m_page; }
 
     void setCurrent(bool current)
     {
@@ -122,26 +118,10 @@ protected:
     }
 
 private:
-    const PageInfo& m_page;
     RowIcon* m_icon;
     Label* m_title;
     bool m_current = false;
     bool m_pressed = false;
-};
-
-// The space that sets a group's entries apart from the previous ones.
-class SidebarGap : public View
-{
-public:
-    explicit SidebarGap(double height)
-        : m_height(height)
-    {
-    }
-
-    SizeF sizeHint() const override { return {0, m_height}; }
-
-private:
-    double m_height;
 };
 
 // The entries of the sidebar or of a search, by group, as a list view
@@ -162,15 +142,9 @@ public:
             takeChild(children().front().get());
         m_entries = std::move(entries);
         m_items.clear();
-        int group = 0;
         for (size_t i = 0; i < m_entries.size(); ++i) {
-            const Entry& entry = m_entries[i];
-            if (i == 0 || entry.rootPage->group != group) {
-                group = entry.rootPage->group;
-                addChild<SidebarGap>(i == 0 ? metrics::sidebarMargin : metrics::sidebarGroupSpacing);
-            }
-            SidebarItem* item = addChild<SidebarItem>(*entry.page);
-            item->setName(m_namePrefix + entry.page->id);
+            SidebarItem* item = addChild<SidebarItem>(*m_entries[i].page);
+            item->setName(m_namePrefix + m_entries[i].page->id);
             item->onClicked = [this, i] {
                 if (onClicked)
                     onClicked(int(i));
@@ -193,7 +167,6 @@ public:
     void setNamePrefix(std::string prefix) { m_namePrefix = std::move(prefix); }
 
     const std::vector<Entry>& entries() const { return m_entries; }
-    int count() const { return int(m_entries.size()); }
 
     void setCurrentIndex(int index)
     {
@@ -230,17 +203,22 @@ private:
     {
         const double width = geometry().width - 2 * metrics::sidebarMargin;
         double y = 0;
-        bool first = true;
-        for (const auto& child : children()) {
-            const bool gap = dynamic_cast<SidebarGap*>(child.get()) != nullptr;
-            if (!gap && !first)
+        int group = 0;
+        for (size_t i = 0; i < m_items.size(); ++i) {
+            const int entryGroup = m_entries[i].rootPage->group;
+            if (i == 0) {
+                group = entryGroup;
+                y += metrics::sidebarMargin;
+            } else {
+                if (entryGroup != group) {
+                    group = entryGroup;
+                    y += metrics::sidebarGroupSpacing;
+                }
                 y += metrics::sidebarItemSpacing;
-            const double height = gap ? child->sizeHint().height : metrics::sidebarItemHeight;
+            }
             if (place)
-                child->setGeometry({metrics::sidebarMargin, y, width, height});
-            y += height;
-            if (!gap)
-                first = false;
+                m_items[i]->setGeometry({metrics::sidebarMargin, y, width, metrics::sidebarItemHeight});
+            y += metrics::sidebarItemHeight;
         }
         return y + metrics::sidebarMargin;
     }
@@ -254,19 +232,13 @@ private:
 
 Sidebar::Sidebar()
 {
-    m_title = addChild<Label>(tr("Settings"));
-    m_title->setFontSize(metrics::points(kTitlePointSize));
-    m_title->setVerticallyCentered(true);
-    // Never shown: the window buttons take its line, and the header's title
-    // follows its baseline.
-    m_title->setVisible(false);
     m_search = addChild<SearchField>();
     m_search->setName("sidebar:search");
     m_search->setFill(SettingsColor::SidebarSearch);
     m_search->onTextChanged = [this] { updateResults(); };
     m_search->onAccepted = [this] {
-        if (isSearching() && m_currentResult >= 0)
-            openResult(m_currentResult);
+        if (isSearching() && m_resultsList->currentIndex() >= 0)
+            openResult(m_resultsList->currentIndex());
     };
 
     m_listScroll = addChild<ScrollView>();
@@ -284,6 +256,7 @@ Sidebar::Sidebar()
     m_resultsList->setNamePrefix("result:");
     m_resultsList->onClicked = [this](int index) { openResult(index); };
     m_noResults = addChild<Label>(tr("No results"));
+    m_noResults->setColor(ColorId::DisabledText);
     m_noResults->setElide(Label::Elide::None);
     m_noResults->setVisible(false);
 }
@@ -309,7 +282,6 @@ void Sidebar::setEntries(std::vector<const PageInfo*> entries)
 
 void Sidebar::retranslate()
 {
-    m_title->setText(tr("Settings"));
     m_search->setPlaceholder(tr("Search"));
     m_noResults->setText(tr("No results"));
     setEntries(m_entries);
@@ -345,15 +317,15 @@ void Sidebar::setCurrent(const std::string& page, const std::string& rootPage)
     m_list->setCurrentIndex(index);
     if (isSearching()) {
         // Back, Forward and hardware changes move the page without a click in the results.
-        for (size_t i = 0; i < m_results.size(); ++i) {
-            if (m_results[i].page->id == page) {
-                m_currentResult = int(i);
-                m_resultsList->setCurrentIndex(m_currentResult);
-                return;
+        const auto& results = m_resultsList->entries();
+        int match = -1;
+        for (size_t i = 0; i < results.size(); ++i) {
+            if (results[i].page->id == page) {
+                match = int(i);
+                break;
             }
         }
-        m_currentResult = -1;
-        m_resultsList->setCurrentIndex(-1);
+        m_resultsList->setCurrentIndex(match);
     }
 }
 
@@ -361,14 +333,6 @@ void Sidebar::focusSearch()
 {
     m_search->setFocus(FocusReason::Keyboard);
     m_search->selectAll();
-}
-
-static std::string trimmed(const std::string& text)
-{
-    const size_t first = text.find_first_not_of(" \t\n");
-    if (first == std::string::npos)
-        return {};
-    return text.substr(first, text.find_last_not_of(" \t\n") - first + 1);
 }
 
 void Sidebar::releaseSearch(PointF windowPosition)
@@ -379,7 +343,7 @@ void Sidebar::releaseSearch(PointF windowPosition)
 
 bool Sidebar::isSearching() const
 {
-    return !trimmed(m_search->text()).empty();
+    return !cutefish::base::strings::trimmed(m_search->text()).empty();
 }
 
 static std::string lowered(const std::string& text)
@@ -482,64 +446,56 @@ void Sidebar::updateResults()
     const bool searching = isSearching();
     m_listScroll->setVisible(!searching);
     m_resultsScroll->setVisible(searching);
-    m_results.clear();
+    std::vector<SidebarList::Entry> results;
     if (searching) {
         const std::vector<std::string> words = queryWords(m_search->text());
         for (const PageInfo* entry : m_entries) {
             if (matches(words, {tr(entry->title.c_str()), tr(entry->keywords.c_str())}))
-                m_results.push_back({entry, entry});
+                results.push_back({entry, entry});
             for (const PageInfo& sub : pages()) {
                 if (sub.parentId != entry->id
                     || std::find(m_unavailableSubPages.begin(), m_unavailableSubPages.end(), sub.id)
                             != m_unavailableSubPages.end()
                     || !matches(words, {tr(sub.title.c_str()), tr(entry->title.c_str()), tr(sub.keywords.c_str())}))
                     continue;
-                m_results.push_back({&sub, entry});
+                results.push_back({&sub, entry});
             }
         }
     }
-    std::vector<SidebarList::Entry> list;
-    for (const Result& result : m_results)
-        list.push_back({result.page, result.rootPage});
-    m_resultsList->setEntries(std::move(list));
-    m_currentResult = m_results.empty() ? -1 : 0;
-    for (size_t i = 0; i < m_results.size(); ++i) {
-        if (m_results[i].page->id == m_currentPage)
-            m_currentResult = int(i);
+    int current = results.empty() ? -1 : 0;
+    for (size_t i = 0; i < results.size(); ++i) {
+        if (results[i].page->id == m_currentPage)
+            current = int(i);
     }
-    m_resultsList->setCurrentIndex(m_currentResult);
-    m_noResults->setVisible(searching && m_results.empty());
+    m_resultsList->setEntries(std::move(results));
+    m_resultsList->setCurrentIndex(current);
+    m_noResults->setVisible(searching && m_resultsList->entries().empty());
     requestLayout();
 }
 
 void Sidebar::openResult(int index)
 {
-    if (index < 0 || index >= int(m_results.size()))
+    const auto& results = m_resultsList->entries();
+    if (index < 0 || index >= int(results.size()))
         return;
-    m_currentResult = index;
     m_resultsList->setCurrentIndex(index);
     if (onActivated)
-        onActivated(m_results[size_t(index)].page->id, m_results[size_t(index)].rootPage->id);
+        onActivated(results[size_t(index)].page->id, results[size_t(index)].rootPage->id);
 }
 
 bool Sidebar::keyPress(const KeyEvent& event)
 {
     if (!m_search->hasFocus())
         return false;
-    const int count = int(m_results.size());
+    const int count = int(m_resultsList->entries().size());
     switch (event.key) {
     case key::Down:
-        if (count > 0) {
-            m_currentResult = std::min(m_currentResult + 1, count - 1);
-            m_resultsList->setCurrentIndex(m_currentResult);
-            m_resultsScroll->ensureVisible(m_resultsList->itemRect(m_currentResult));
-        }
-        return true;
     case key::Up:
         if (count > 0) {
-            m_currentResult = std::max(m_currentResult - 1, 0);
-            m_resultsList->setCurrentIndex(m_currentResult);
-            m_resultsScroll->ensureVisible(m_resultsList->itemRect(m_currentResult));
+            const int step = event.key == key::Down ? 1 : -1;
+            const int next = std::clamp(m_resultsList->currentIndex() + step, 0, count - 1);
+            m_resultsList->setCurrentIndex(next);
+            m_resultsScroll->ensureVisible(m_resultsList->itemRect(next));
         }
         return true;
     case key::Escape:
@@ -555,23 +511,13 @@ bool Sidebar::keyPress(const KeyEvent& event)
 
 void Sidebar::layout()
 {
-    const Theme& theme = Theme::current();
     const double width = geometry().width;
     const double height = geometry().height;
-    const bool active = windowActive(this);
-    // The title's line is the file manager's sidebar title's: centred in the
-    // header height, pushed down by smallSpacing.
-    const double titleHeight = 40 + metrics::m;
-    const double titleLeft = metrics::sidebarMargin + metrics::sidebarItemPadding;
-    m_title->setColor(active ? theme.text : theme.disabledText);
-    m_title->setGeometry({titleLeft, theme.smallSpacing, std::max(0.0, width - 2 * titleLeft),
-                          titleHeight - theme.smallSpacing - metrics::m});
     const double searchTop = SettingsWindow::headerHeight + metrics::sidebarTopMargin;
     m_search->setGeometry({metrics::sidebarMargin, searchTop, width - 2 * metrics::sidebarMargin, kSearchHeight});
     const double listTop = searchTop + kSearchHeight;
     m_listScroll->setGeometry({0, listTop, width, height - listTop});
     m_resultsScroll->setGeometry({0, listTop, width, height - listTop});
-    m_noResults->setColor(theme.disabledText);
     const SizeF noResults = m_noResults->sizeHint();
     m_noResults->setGeometry({std::round((width - noResults.width) / 2), listTop + metrics::sidebarGroupSpacing,
                               noResults.width, noResults.height});
