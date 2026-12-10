@@ -3,6 +3,7 @@
 
 #include "pages/printers/printermanager.h"
 
+#include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -158,6 +159,75 @@ CommandResult runPrivileged(const std::vector<std::string>& args)
     return res;
 }
 
+std::string sanitizeFilename(const std::string& s)
+{
+    std::string out;
+    out.reserve(s.size());
+    for (unsigned char c : s) {
+        if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+            (c >= '0' && c <= '9') || c == '-' || c == '_') {
+            out.push_back(static_cast<char>(c));
+        } else {
+            out.push_back('_');
+        }
+    }
+    return out.empty() ? "printer" : out;
+}
+
+std::string printerIconCachePath(const std::string& name)
+{
+    const char* xdgCache = std::getenv("XDG_CACHE_HOME");
+    const char* home = std::getenv("HOME");
+    std::string base = xdgCache && *xdgCache ? std::string(xdgCache)
+        : (home && *home ? std::string(home) + "/.cache" : "/tmp");
+    std::string dir = base + "/cutefish-settings/printers";
+    ::mkdir((base + "/cutefish-settings").c_str(), 0755);
+    ::mkdir(dir.c_str(), 0755);
+    return dir + "/" + sanitizeFilename(name) + ".png";
+}
+
+bool isValidPngFile(const std::string& path)
+{
+    FILE* f = std::fopen(path.c_str(), "rb");
+    if (!f)
+        return false;
+    unsigned char sig[8] = {};
+    const size_t n = std::fread(sig, 1, 8, f);
+    std::fclose(f);
+    return n == 8 && sig[0] == 0x89 && sig[1] == 'P' && sig[2] == 'N' && sig[3] == 'G';
+}
+
+std::string fetchPrinterIcon(const std::string& name, const std::string& uri)
+{
+    const std::string cachePath = printerIconCachePath(name);
+    if (isValidPngFile(cachePath))
+        return cachePath;
+
+    if (uri.empty() || uri.rfind("ipp://localhost", 0) == 0)
+        return {};
+
+    // Query IPP printer-icons via ipptool if available
+    if (commandExists("ipptool") && commandExists("curl") &&
+        (uri.rfind("ipp://", 0) == 0 || uri.rfind("ipps://", 0) == 0)) {
+        const CommandResult ippRes = runCommand({"ipptool", "-t", uri, "/usr/share/cups/ipptool/get-printer-attributes.test"});
+        if (ippRes.exitCode == 0) {
+            const auto pos = ippRes.stdoutText.find("printer-icons");
+            if (pos != std::string::npos) {
+                const auto httpPos = ippRes.stdoutText.find("http", pos);
+                if (httpPos != std::string::npos) {
+                    const auto endPos = ippRes.stdoutText.find_first_of(" \t\r\n,", httpPos);
+                    const std::string iconUrl = ippRes.stdoutText.substr(httpPos, endPos - httpPos);
+                    const CommandResult dl = runCommand({"curl", "-skL", "--max-time", "3", "-o", cachePath, iconUrl});
+                    if (dl.exitCode == 0 && isValidPngFile(cachePath))
+                        return cachePath;
+                    ::unlink(cachePath.c_str());
+                }
+            }
+        }
+    }
+    return {};
+}
+
 } // namespace
 
 PrinterManager::PrinterManager()
@@ -184,6 +254,8 @@ void PrinterManager::refresh()
         const CommandResult vRes = runCommand({"lpstat", "-v"});
         if (pRes.exitCode == 0 || vRes.exitCode == 0) {
             m_printers = parseLpstatPrinters(pRes.stdoutText, vRes.stdoutText, m_defaultPrinter);
+            for (auto& p : m_printers)
+                p.iconPath = fetchPrinterIcon(p.name, p.uri);
         }
 
         const CommandResult optRes = runCommand({"lpoptions"});
@@ -233,6 +305,7 @@ void PrinterManager::discoverDevices()
                 dev.deviceClass = kind;
                 dev.name = name;
                 dev.uri = uri;
+                dev.iconPath = fetchPrinterIcon(name, uri);
                 m_discoveredDevices.push_back(std::move(dev));
             }
         }

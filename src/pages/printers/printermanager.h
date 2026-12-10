@@ -18,6 +18,7 @@ struct PrinterInfo
     std::string model;
     std::string state; // "idle", "printing", "paused", "unknown"
     std::string stateMessage;
+    std::string iconPath;
     bool isDefault = false;
     bool acceptingJobs = true;
 };
@@ -39,6 +40,7 @@ struct DiscoveredDevice
     std::string deviceClass; // "direct", "network", "scanner"
     std::string info;
     std::string makeAndModel;
+    std::string iconPath;
 };
 
 struct ScannerInfo

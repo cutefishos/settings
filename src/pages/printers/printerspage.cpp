@@ -19,6 +19,7 @@
 #include "widgets/formdialog.h"
 #include "widgets/iconbutton.h"
 #include "widgets/listrow.h"
+#include "widgets/picture.h"
 #include "widgets/rowcombobox.h"
 #include "widgets/rowicon.h"
 #include "widgets/searchfield.h"
@@ -93,10 +94,7 @@ public:
         auto* actionRow = content()->addChild<RowLayout>();
         actionRow->setSpacing(12);
 
-        auto* refreshButton = actionRow->addChild<StandardButton>(tr("Refresh"));
-        refreshButton->onClicked = [this] { refreshAsync(); };
-
-        auto* addButton = actionRow->addChild<StandardButton>(tr("Add Printer, Scanner, or Fax..."));
+        auto* addButton = actionRow->addChild<StandardButton>(tr("Add Printer, Scanner, or Fax"));
         addButton->onClicked = [this] { openAddPrinterDialog(); };
 
         m_subscription = m_manager.changed.connect([this] { rebuild(); });
@@ -185,7 +183,13 @@ private:
             title += " — " + stateLabel(printer.state);
 
             auto* row = m_devicesCard->addChild<ListRow>(title);
-            row->setLeading<RowIcon>("printer.svg", Color::rgb(0x418CFF));
+            if (!printer.iconPath.empty()) {
+                auto* pic = row->setLeading<Picture>(printer.iconPath);
+                pic->setLayoutHints({.preferredWidth = 24, .preferredHeight = 24});
+                pic->setCornerRadius(4);
+            } else {
+                row->setLeading<RowIcon>("printer.svg", Color::rgb(0x418CFF));
+            }
 
             const size_t jobCount = m_manager.printJobs(printer.name).size();
             const std::string queueLabel = tr("Queue") + std::string(" (") + std::to_string(jobCount) + ")";
@@ -353,10 +357,16 @@ private:
 
                             const std::string label = display + "  (" + dev.deviceClass + ")";
                             auto* row = devicesCard->addChild<ListRow>(label);
-                            const Color tint = (dev.deviceClass == "scanner")
-                                ? Color::rgb(0x34B4A7)
-                                : Color::rgb(0x418CFF);
-                            row->setLeading<RowIcon>("printer.svg", tint);
+                            if (!dev.iconPath.empty()) {
+                                auto* pic = row->setLeading<Picture>(dev.iconPath);
+                                pic->setLayoutHints({.preferredWidth = 24, .preferredHeight = 24});
+                                pic->setCornerRadius(4);
+                            } else {
+                                const Color tint = (dev.deviceClass == "scanner")
+                                    ? Color::rgb(0x34B4A7)
+                                    : Color::rgb(0x418CFF);
+                                row->setLeading<RowIcon>("printer.svg", tint);
+                            }
                             row->onClicked = [dev, nameField, uriField] {
                                 uriField->setText(dev.uri);
                                 if (nameField->text().empty())
