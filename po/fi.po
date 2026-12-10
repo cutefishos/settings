@@ -1322,11 +1322,11 @@ msgstr "Toistonopeus"
 
 #: src/pages/keyboard/keyboardpage.cpp
 msgid "The key next to the space bar works as Command and the one beside it as Option, on any keyboard: Command+C copies, Command+Tab switches windows, Command+Q quits. The shortcuts can be changed in Keyboard Shortcuts."
-msgstr ""
+msgstr "Välilyöntinäppäimen vieressä oleva näppäin toimii kaikilla näppäimistöillä Komento-näppäimenä ja seuraava Optio-näppäimenä: Komento+C kopioi, Komento+Sarkain vaihtaa ikkunaa ja Komento+Q lopettaa. Pikanäppäimiä voi muuttaa kohdassa Pikanäppäimet."
 
 #: src/pages/keyboard/keyboardpage.cpp
 msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be changed in Keyboard Shortcuts."
-msgstr ""
+msgstr "Ctrl on pikanäppäinmuunnin ja Alt vaihtaa ikkunoita. Pikanäppäimiä voi muuttaa kohdassa Pikanäppäimet."
 
 #: src/pages/keyboard/layoutpage.cpp
 msgid "No layouts found"
@@ -1418,7 +1418,7 @@ msgstr "Lisää kieli…"
 
 #: src/pages/language/languagepage.cpp
 msgid "Drag a language to the top to make it the system language. Right-click a language to remove it."
-msgstr ""
+msgstr "Aseta kieli järjestelmän kieleksi vetämällä se ylimmäksi. Poista kieli napsauttamalla sitä hiiren oikealla painikkeella."
 
 #: src/pages/language/languagepage.cpp
 msgid "Region"
@@ -1622,7 +1622,7 @@ msgstr "Otetaanko Wi-Fi-yhteyspiste käyttöön?"
 #: src/pages/network/hotspot/hotspotpage.cpp
 #, python-brace-format
 msgid "Turning on the hotspot will disconnect from “{network}”, and you will not have access to the internet it provides."
-msgstr ""
+msgstr "Yhteyspisteen käyttöönotto katkaisee yhteyden verkkoon ”{network}”, etkä voi käyttää sen internetyhteyttä."
 
 #: src/pages/network/hotspot/hotspotpage.cpp
 msgid "Turn on"
@@ -1630,7 +1630,7 @@ msgstr "Ota käyttöön"
 
 #: src/pages/network/hotspot/hotspotpage.cpp
 msgid "Share this computer's internet connection by creating a Wi-Fi network other devices can join. The connection to share must come from a source other than Wi-Fi."
-msgstr ""
+msgstr "Jaa tämän tietokoneen internetyhteys luomalla Wi-Fi-verkko, johon muut laitteet voivat liittyä. Jaettavan yhteyden on tultava muusta lähteestä kuin Wi-Fi-verkosta."
 
 #: src/pages/network/hotspot/hotspotpage.cpp
 msgid "Turn on Wi-Fi to use the hotspot."
@@ -1643,7 +1643,7 @@ msgstr "Järjestelmäkäytäntö estää yhteyspisteen käytön."
 #: src/pages/network/hotspot/hotspotpage.cpp
 #, python-brace-format
 msgid "Other devices can join “{network}” with the password below. Turn off the hotspot to use Wi-Fi on this computer."
-msgstr ""
+msgstr "Muut laitteet voivat liittyä verkkoon ”{network}” alla olevalla salasanalla. Poista yhteyspiste käytöstä käyttääksesi tämän tietokoneen Wi-Fi-yhteyttä."
 
 #: src/pages/network/hotspot/hotspotpage.cpp
 msgid "Network name cannot be empty."
@@ -1681,11 +1681,11 @@ msgstr "Ei välityspalvelinta"
 
 #: src/pages/network/proxy/proxypage.cpp
 msgid "Use proxy auto configuration URL"
-msgstr ""
+msgstr "Käytä välityspalvelimen automaattimäärityksen URL-osoitetta"
 
 #: src/pages/network/proxy/proxypage.cpp
 msgid "Use manually specified proxy configuration"
-msgstr ""
+msgstr "Määritä välityspalvelimen asetukset käsin"
 
 #: src/pages/network/proxy/proxypage.cpp
 msgid "Select file"
@@ -1701,7 +1701,7 @@ msgstr "Portti"
 
 #: src/pages/network/proxy/proxypage.cpp
 msgid "Also use this proxy for FTP"
-msgstr ""
+msgstr "Käytä tätä välityspalvelinta myös FTP-yhteyksissä"
 
 #: src/pages/network/proxy/proxypage.cpp
 msgid "FTP proxy"
@@ -1740,7 +1740,7 @@ msgstr "Vie VPN-määritys"
 #: src/pages/network/vpn/vpndialogs.cpp src/pages/network/vpn/vpnpage.cpp
 #, python-brace-format
 msgid "VPN configurations ({patterns})"
-msgstr ""
+msgstr "VPN-määritykset ({patterns})"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Remove VPN"
@@ -1860,7 +1860,7 @@ msgstr "Käytä vain sen verkon resursseihin"
 #: src/pages/network/vpn/vpneditor.cpp
 #, python-brace-format
 msgid "Install {package} to set up this kind of VPN."
-msgstr ""
+msgstr "Asenna {package} tämän VPN-tyypin määrittämistä varten."
 
 #: src/pages/network/vpn/vpnformmodel.cpp
 msgid "Saved for all"
@@ -1880,7 +1880,7 @@ msgstr "Ei tarvita"
 
 #: src/pages/network/vpn/vpnpage.cpp
 msgid "Add your user name to connect."
-msgstr ""
+msgstr "Lisää käyttäjänimesi muodostaaksesi yhteyden."
 
 #: src/pages/network/vpn/vpnpage.cpp
 msgid "Add VPN…"
@@ -1900,7 +1900,7 @@ msgstr "Tuodaan…"
 
 #: src/pages/network/vpn/vpnpage.cpp
 msgid "Import the configuration file your VPN provider gives you, such as an OpenVPN .ovpn or a WireGuard .conf file."
-msgstr ""
+msgstr "Tuo VPN-palveluntarjoajaltasi saamasi määritystiedosto, kuten OpenVPNin .ovpn- tai WireGuardin .conf-tiedosto."
 
 #. TRANSLATORS: a Wi-Fi network's security: none, anyone can join.
 #: src/pages/network/wlan/newnetworkdialog.cpp
@@ -1926,7 +1926,7 @@ msgstr "Lisää muu verkko"
 #: src/pages/network/wlan/newnetworkdialog.cpp
 #, python-brace-format
 msgid "Join “{network}”"
-msgstr ""
+msgstr "Liity verkkoon ”{network}”"
 
 #: src/pages/network/wlan/newnetworkdialog.cpp
 msgid "Username"
@@ -1934,7 +1934,7 @@ msgstr "Käyttäjänimi"
 
 #: src/pages/network/wlan/newnetworkdialog.cpp
 msgid "This network signs in with a certificate, which can't be set up here yet."
-msgstr ""
+msgstr "Tämä verkko käyttää kirjautumiseen varmennetta, jota ei voi vielä määrittää täällä."
 
 #: src/pages/network/wlan/newnetworkdialog.cpp
 msgid "Join"
@@ -1942,7 +1942,7 @@ msgstr "Liity"
 
 #: src/pages/network/wlan/wlanpage.cpp src/window/pagelist.cpp
 msgid "Wi-Fi"
-msgstr ""
+msgstr "Wi-Fi"
 
 #: src/pages/network/wlan/wlanpage.cpp
 msgid "Known networks"
@@ -1974,7 +1974,7 @@ msgstr "Sovellukset näkyvät täällä lähetettyään ilmoituksen."
 
 #: src/pages/notifications/notificationspage.cpp
 msgid "Notifications that skip the banner still go to the Notification Center. Turned off, they are dropped."
-msgstr ""
+msgstr "Bannerin ohittavat ilmoitukset menevät silti ilmoituskeskukseen. Kun ilmoitukset poistetaan käytöstä, ne hylätään."
 
 #: src/pages/notifications/notificationspage.cpp
 msgid "Banners"
@@ -2045,11 +2045,11 @@ msgstr "Sammuta näyttö, kun laite ei ole käytössä"
 
 #: src/pages/power/powerpage.cpp
 msgid "Prevent automatic sleeping on power adapter when the display is off"
-msgstr ""
+msgstr "Estä automaattinen lepotila verkkovirralla näytön ollessa sammutettuna"
 
 #: src/pages/power/powerpage.cpp
 msgid "Prevent automatic sleeping when the display is off"
-msgstr ""
+msgstr "Estä automaattinen lepotila näytön ollessa sammutettuna"
 
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
@@ -2061,15 +2061,15 @@ msgstr "Tietokoneen ohjaus"
 
 #: src/pages/privacy/privacypage.cpp
 msgid "Computer control is managed by the Cutefish compositor, which is not running."
-msgstr ""
+msgstr "Tietokoneen ohjausta hallitsee Cutefish-koostin, joka ei ole käynnissä."
 
 #: src/pages/privacy/privacypage.cpp
 msgid "No apps are allowed to control this computer without asking."
-msgstr ""
+msgstr "Mikään sovellus ei saa ohjata tätä tietokonetta kysymättä lupaa."
 
 #: src/pages/privacy/privacypage.cpp
 msgid "An app you always allow can let its agent see the screen and use the pointer and keyboard without asking first. The Stop button in the menu bar still shows while it is in control."
-msgstr ""
+msgstr "Aina sallittu sovellus voi antaa agenttinsa nähdä näytön ja käyttää osoitinta sekä näppäimistöä kysymättä ensin lupaa. Ohjauksen aikana valikkopalkissa näkyy silti Pysäytä-painike."
 
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Press the new shortcut…"
@@ -2202,35 +2202,35 @@ msgstr "Poista työpöytä"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Switch to desk 1"
-msgstr ""
+msgstr "Vaihda työpöydälle 1"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Switch to desk 2"
-msgstr ""
+msgstr "Vaihda työpöydälle 2"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Switch to desk 3"
-msgstr ""
+msgstr "Vaihda työpöydälle 3"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Switch to desk 4"
-msgstr ""
+msgstr "Vaihda työpöydälle 4"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Switch to desk 5"
-msgstr ""
+msgstr "Vaihda työpöydälle 5"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Switch to desk 6"
-msgstr ""
+msgstr "Vaihda työpöydälle 6"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Switch to desk 7"
-msgstr ""
+msgstr "Vaihda työpöydälle 7"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Switch to desk 8"
-msgstr ""
+msgstr "Vaihda työpöydälle 8"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Show the window on every desk"
@@ -2263,22 +2263,22 @@ msgstr "Lopeta näytön tallennus"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Esc"
-msgstr ""
+msgstr "Esc"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Enter"
-msgstr ""
+msgstr "Enter"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Space"
-msgstr ""
+msgstr "Välilyönti"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Backspace"
-msgstr ""
+msgstr "Askelpalautin"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
@@ -2288,87 +2288,87 @@ msgstr "Poista"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Insert"
-msgstr ""
+msgstr "Insert"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Home"
-msgstr ""
+msgstr "Home"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "End"
-msgstr ""
+msgstr "End"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Page Up"
-msgstr ""
+msgstr "Page Up"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Page Down"
-msgstr ""
+msgstr "Page Down"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Print Screen"
-msgstr ""
+msgstr "Print Screen"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Tab"
-msgstr ""
+msgstr "Sarkain"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Menu"
-msgstr ""
+msgstr "Valikko"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Volume Up"
-msgstr ""
+msgstr "Lisää äänenvoimakkuutta"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Volume Down"
-msgstr ""
+msgstr "Vähennä äänenvoimakkuutta"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Mute"
-msgstr ""
+msgstr "Mykistä"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Brightness Up"
-msgstr ""
+msgstr "Lisää kirkkautta"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Brightness Down"
-msgstr ""
+msgstr "Vähennä kirkkautta"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Play/Pause"
-msgstr ""
+msgstr "Toista/keskeytä"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Pause"
-msgstr ""
+msgstr "Keskeytä"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Next Track"
-msgstr ""
+msgstr "Seuraava raita"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Previous Track"
-msgstr ""
+msgstr "Edellinen raita"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
@@ -2378,12 +2378,12 @@ msgstr "Pysäytä"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Calculator"
-msgstr ""
+msgstr "Laskin"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "File Manager"
-msgstr ""
+msgstr "Tiedostonhallinta"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
@@ -2393,12 +2393,12 @@ msgstr "Hae"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Home Page"
-msgstr ""
+msgstr "Kotisivu"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgctxt "key"
 msgid "Mail"
-msgstr ""
+msgstr "Sähköposti"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut service is not available."
@@ -2500,7 +2500,7 @@ msgstr "Käynnistetäänkö uudelleen nyt?"
 
 #: src/pages/softwareupdate/softwareupdatepage.cpp
 msgid "The applications close and the computer starts again, which finishes installing the updates. Save your work first."
-msgstr ""
+msgstr "Sovellukset suljetaan ja tietokone käynnistyy uudelleen päivitysten asennuksen viimeistelemiseksi. Tallenna työsi ensin."
 
 #. TRANSLATORS: the button that restarts the computer.
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -2631,7 +2631,7 @@ msgstr "Sisääntulon taso"
 #: src/pages/sound/soundpage.cpp
 #, python-brace-format
 msgid "Could not apply the audio change: {error}"
-msgstr ""
+msgstr "Äänimuutosta ei voitu ottaa käyttöön: {error}"
 
 #: src/pages/sound/soundpage.cpp
 msgid "No input devices"
@@ -2693,7 +2693,7 @@ msgstr "Lisää taustakuva"
 #: src/pages/wallpaper/wallpapergrid.cpp
 #, python-brace-format
 msgid "({count})"
-msgstr ""
+msgstr "({count})"
 
 #: src/pages/wallpaper/wallpapergrid.cpp
 msgid "Show less"
@@ -2714,7 +2714,7 @@ msgstr "Omat taustakuvat"
 #: src/pages/wallpaper/wallpaperpage.cpp
 msgctxt "wallpaper section"
 msgid "System"
-msgstr ""
+msgstr "Järjestelmä"
 
 #: src/pages/wallpaper/wallpaperpage.cpp
 msgid "Colors"
@@ -2742,147 +2742,147 @@ msgstr "Tätä sivua ei ole vielä siirretty."
 
 #: src/window/pagelist.cpp
 msgid "wireless, WLAN, network, internet, password, DNS, IP address"
-msgstr ""
+msgstr "langaton;WLAN;verkko;internet;salasana;DNS;IP-osoite;"
 
 #: src/window/pagelist.cpp
 msgid "wired, LAN, network, internet, cable, IP address"
-msgstr ""
+msgstr "kiinteä;LAN;verkko;internet;kaapeli;IP-osoite;"
 
 #: src/window/pagelist.cpp
 msgid "wireless, devices, pairing, headphones"
-msgstr ""
+msgstr "langaton;laitteet;laitepari;kuulokkeet;"
 
 #: src/window/pagelist.cpp
 msgid "VPN, proxy, hotspot, tethering, internet"
-msgstr ""
+msgstr "VPN;välityspalvelin;yhteyspiste;yhteyden jako;internet;"
 
 #: src/window/pagelist.cpp
 msgid "charge, charging limit, battery health, capacity, history, percentage"
-msgstr ""
+msgstr "lataus;latausraja;akun kunto;kapasiteetti;historia;prosenttiosuus;"
 
 #: src/window/pagelist.cpp
 msgid "theme, dark mode, light mode, accent color, dim wallpaper"
-msgstr ""
+msgstr "teema;tumma tila;vaalea tila;korostusväri;himmeä taustakuva;"
 
 #: src/window/pagelist.cpp
 msgid "taskbar, position, size, auto hide, glass effect"
-msgstr ""
+msgstr "tehtäväpalkki;sijainti;koko;automaattinen piilotus;lasitehoste;"
 
 #: src/window/pagelist.cpp
 msgid "monitor, screen, resolution, refresh rate, scaling, brightness, rotation"
-msgstr ""
+msgstr "näyttö;resoluutio;virkistystaajuus;skaalaus;kirkkaus;kierto;"
 
 #: src/window/pagelist.cpp
 msgid "top bar, controls, Wi-Fi, Bluetooth, battery, sound, volume"
-msgstr ""
+msgstr "yläpalkki;säätimet;Wi-Fi;Bluetooth;akku;ääni;äänenvoimakkuus;"
 
 #: src/window/pagelist.cpp
 msgid "background, desktop picture, image"
-msgstr ""
+msgstr "tausta;työpöydän kuva;kuva;"
 
 #: src/window/pagelist.cpp
 msgid "do not disturb, banners, alerts"
-msgstr ""
+msgstr "älä häiritse;bannerit;hälytykset;"
 
 #: src/window/pagelist.cpp
 msgid "audio, volume, speakers, headphones, microphone, input, output"
-msgstr ""
+msgstr "ääni;äänenvoimakkuus;kaiuttimet;kuulokkeet;mikrofoni;sisääntulo;ulostulo;"
 
 #: src/window/pagelist.cpp
 msgid "computer control, agents, allowed apps, permissions"
-msgstr ""
+msgstr "tietokoneen ohjaus;agentit;sallitut sovellukset;oikeudet;"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"
-msgstr ""
+msgstr "energia;suorituskyky;virransäästö;lepotila;sammuta näyttö;"
 
 #: src/window/pagelist.cpp
 msgid "fingerprint reader, sensor, biometrics, unlock, authenticate, scan, finger"
-msgstr ""
+msgstr "sormenjälkilukija;tunnistin;biometria;avaa lukitus;todenna;skannaa;sormi;"
 
 #: src/window/pagelist.cpp
 msgid "accounts, password, login, administrator, avatar"
-msgstr ""
+msgstr "tilit;salasana;kirjautuminen;ylläpitäjä;avatar;"
 
 #: src/window/pagelist.cpp
 msgid "input method, key repeat, keyboard style"
-msgstr ""
+msgstr "syöttötapa;näppäintoisto;näppäimistön tyyli;"
 
 #: src/window/pagelist.cpp
 msgid "pointer speed, acceleration, natural scrolling, left-handed"
-msgstr ""
+msgstr "osoittimen nopeus;kiihtyvyys;luonnollinen vieritys;vasenkätinen;"
 
 #: src/window/pagelist.cpp
 msgid "trackpad, tap to click, natural scrolling, secondary click, pointer speed"
-msgstr ""
+msgstr "kosketuslevy;napautusnapsautus;luonnollinen vieritys;toissijainen napsautus;osoittimen nopeus;"
 
 #: src/window/pagelist.cpp
 msgid "touch, touch screen, touch panel"
-msgstr ""
+msgstr "kosketus;kosketusnäyttö;kosketuspaneeli;"
 
 #: src/window/pagelist.cpp
 msgid "system, version, kernel, processor, memory, storage, hardware"
-msgstr ""
+msgstr "järjestelmä;versio;ydin;suoritin;muisti;tallennustila;laitteisto;"
 
 #: src/window/pagelist.cpp
 msgid "region, locale, system language, country, formats, first day of week, measurement system, temperature"
-msgstr ""
+msgstr "alue;maa-asetus;järjestelmän kieli;maa;muotoilut;viikon ensimmäinen päivä;mittajärjestelmä;lämpötila;"
 
 #: src/window/pagelist.cpp
 msgid "clock, time zone, 24-hour time, NTP, sync"
-msgstr ""
+msgstr "kello;aikavyöhyke;24 tunnin kello;NTP;synkronointi;"
 
 #: src/window/pagelist.cpp
 msgid "web browser, email client, terminal"
-msgstr ""
+msgstr "verkkoselain;sähköpostiohjelma;pääte;"
 
 #: src/window/pagelist.cpp
 msgid "updates, upgrade, packages, security, install, restart"
-msgstr ""
+msgstr "päivitykset;päivitä;paketit;tietoturva;asenna;käynnistä uudelleen;"
 
 #: src/window/pagelist.cpp
 msgid "VPN, WireGuard, OpenVPN, tunnel, network"
-msgstr ""
+msgstr "VPN;WireGuard;OpenVPN;tunneli;verkko;"
 
 #: src/window/pagelist.cpp
 msgid "HTTP, HTTPS, SOCKS, FTP, PAC, network"
-msgstr ""
+msgstr "HTTP;HTTPS;SOCKS;FTP;PAC;verkko;"
 
 #: src/window/pagelist.cpp
 msgid "tethering, share internet, access point, Wi-Fi, wireless"
-msgstr ""
+msgstr "yhteyden jako;jaa internet;yhteyspiste;Wi-Fi;langaton;"
 
 #: src/window/pagelist.cpp
 msgid "general font, fixed font, font size, anti-aliasing, hinting"
-msgstr ""
+msgstr "yleinen fontti;tasavälinen fontti;fonttikoko;reunanpehmennys;vihjeistys;"
 
 #: src/window/pagelist.cpp
 msgid "icons"
-msgstr ""
+msgstr "kuvakkeet;"
 
 #: src/window/pagelist.cpp
 msgid "cursor theme, cursor size, pointer"
-msgstr ""
+msgstr "osoitinteema;osoittimen koko;osoitin;"
 
 #: src/window/pagelist.cpp
 msgid "Keyboard Layout"
-msgstr ""
+msgstr "Näppäimistöasettelu"
 
 #: src/window/pagelist.cpp
 msgid "input source"
-msgstr ""
+msgstr "syöttölähde"
 
 #: src/window/pagelist.cpp
 msgid "screen corners, show desktop, show all windows"
-msgstr ""
+msgstr "näytön kulmat;näytä työpöytä;näytä kaikki ikkunat;"
 
 #: src/window/pagelist.cpp
 msgid "hotkeys, key bindings"
-msgstr ""
+msgstr "pikanäppäimet;näppäinsidonnat;"
 
 #: src/window/pagelist.cpp
 msgid "license, copyright, source code, open source"
-msgstr ""
+msgstr "lisenssi;tekijänoikeus;lähdekoodi;avoin lähdekoodi;"
 
 #: src/window/settingswindow.cpp src/window/sidebar.cpp
 #: cutefish-settings.desktop
