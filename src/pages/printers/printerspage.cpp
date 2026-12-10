@@ -15,6 +15,7 @@
 #include "ui/label.h"
 #include "ui/layout.h"
 #include "ui/text_field.h"
+#include "ui/theme.h"
 #include "widgets/card.h"
 #include "widgets/formdialog.h"
 #include "widgets/iconbutton.h"
@@ -199,7 +200,7 @@ private:
             queueBtn->onClicked = [this, printer] { openPrintQueueDialog(printer); };
 
             auto* infoBtn = row->addContent<IconButton>("info", 20);
-            infoBtn->setColor(Color::rgb(0x0A84FF));
+            infoBtn->setColor(Theme::current().highlight);
             infoBtn->onClicked = [this, printer] { openPrinterDetailsDialog(printer); };
 
             row->onClicked = [this, printer] { openPrinterDetailsDialog(printer); };
