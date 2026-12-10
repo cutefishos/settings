@@ -1988,8 +1988,8 @@ msgstr "Vain ilmoituskeskus"
 #, python-brace-format
 msgid "{n} minute"
 msgid_plural "{n} minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} minuutti"
+msgstr[1] "{n} minuuttia"
 
 #: src/pages/power/powerpage.cpp
 msgid "Power save"
@@ -2407,60 +2407,60 @@ msgstr "Pikanäppäinpalvelu ei ole käytettävissä."
 #: src/pages/shortcuts/shortcutsmodel.cpp
 #, python-brace-format
 msgid "This shortcut is already used by “{action}”."
-msgstr ""
+msgstr "Tämä pikanäppäin on jo toiminnon ”{action}” käytössä."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 #, python-brace-format
 msgid "This shortcut is used by “{action}”. Press it again to reassign it."
-msgstr ""
+msgstr "Pikanäppäin on toiminnon ”{action}” käytössä. Paina sitä uudelleen määrittääksesi sen uudelleen."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Include Control, Option or Command, or use a function key."
-msgstr ""
+msgstr "Käytä Control-, Option- tai Command-näppäintä tai funktionäppäintä."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Include Ctrl, Alt or Meta, or use a function key."
-msgstr ""
+msgstr "Käytä Ctrl-, Alt- tai Meta-näppäintä tai funktionäppäintä."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Shift cannot be the only modifier. Add Control, Option or Command."
-msgstr ""
+msgstr "Vaihto ei voi olla ainoa muunnin. Lisää Control, Option tai Command."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Shift cannot be the only modifier. Add Ctrl, Alt or Meta."
-msgstr ""
+msgstr "Vaihto ei voi olla ainoa muunnin. Lisää Ctrl, Alt tai Meta."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "This key cannot be used in a shortcut."
-msgstr ""
+msgstr "Tätä näppäintä ei voi käyttää pikanäppäimessä."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "This action already has the maximum of five shortcuts."
-msgstr ""
+msgstr "Tällä toiminnolla on jo viisi pikanäppäintä, mikä on enimmäismäärä."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Shortcuts without both Control and Command may be intercepted before applications see them. Press it again to keep it."
-msgstr ""
+msgstr "Järjestelmä voi siepata pikanäppäimet, joissa ei ole sekä Control- että Command-näppäintä, ennen kuin sovellukset saavat ne. Paina näppäimiä uudelleen säilyttääksesi yhdistelmän."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Shortcuts without Meta may be intercepted before applications see them. Press it again to keep it."
-msgstr ""
+msgstr "Järjestelmä voi siepata pikanäppäimet, joissa ei ole Meta-näppäintä, ennen kuin sovellukset saavat ne. Paina näppäimiä uudelleen säilyttääksesi yhdistelmän."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Some default shortcuts are in use by other actions and were not restored."
-msgstr ""
+msgstr "Jotkin oletuspikanäppäimet ovat muiden toimintojen käytössä, joten niitä ei palautettu."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "This shortcut no longer exists."
-msgstr ""
+msgstr "Tätä pikanäppäintä ei ole enää olemassa."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut could not be changed."
-msgstr ""
+msgstr "Pikanäppäintä ei voitu muuttaa."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
-msgstr ""
+msgstr "Pikanäppäimiä hallitsee Cutefish-koostin, joka ei ole käynnissä."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"
@@ -2468,15 +2468,15 @@ msgstr "Palauta kaikki oletukset"
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Click a system shortcut to change it. Shortcuts with both Control and Command are the safest choice: applications never get them."
-msgstr ""
+msgstr "Muuta järjestelmän pikanäppäintä napsauttamalla sitä. Control- ja Command-näppäimet sisältävät yhdistelmät ovat turvallisimpia, koska sovellukset eivät koskaan saa niitä."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Click a system shortcut to change it. Shortcuts with Meta are the safest choice: applications never use them."
-msgstr ""
+msgstr "Muuta järjestelmän pikanäppäintä napsauttamalla sitä. Meta-näppäimen sisältävät yhdistelmät ovat turvallisimpia, koska sovellukset eivät koskaan käytä niitä."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Every shortcut goes back to its default. Your changes will be lost."
-msgstr ""
+msgstr "Kaikki pikanäppäimet palautetaan oletusarvoihinsa. Tekemäsi muutokset menetetään."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore"
@@ -2523,8 +2523,8 @@ msgstr "Tarkista nyt"
 #, python-brace-format
 msgid "{n} update available"
 msgid_plural "{n} updates available"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} päivitys saatavilla"
+msgstr[1] "{n} päivitystä saatavilla"
 
 #: src/pages/softwareupdate/softwareupdatepage.cpp
 msgid "You can keep working while they install."
