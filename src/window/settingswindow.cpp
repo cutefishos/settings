@@ -89,7 +89,8 @@ protected:
         LayoutHints buttons{.preferredWidth = plate.width, .preferredHeight = plate.height,
                             .verticalAlignment = Alignment::Start};
         // The plate is centred on the window buttons' line.
-        buttons.margins.top = static_cast<const WindowHeader*>(parent())->buttonsTop()
+        const auto* header = static_cast<const WindowHeader*>(parent());
+        buttons.margins.top = header->buttonsTop()
                 - (plate.height - window_controls::kButton) / 2;
         if (!(navigation->layoutHints().margins == buttons.margins))
             navigation->setLayoutHints(buttons);
@@ -104,8 +105,10 @@ protected:
         const bool active = !window || window->isActive();
         title->setColor(active ? withAlpha(ColorId::Text, 0.85) : ColorRecipe(theme.disabledText));
         // The plate keeps its top margin from the sidebar's edge too.
-        const double left = snap(m_sidebar->geometry().width + buttons.margins.top);
-        m_row->setGeometry({left, 0, std::max(0.0, geometry().width - left - theme.smallSpacing),
+        const double left = std::max(snap(m_sidebar->geometry().width + buttons.margins.top),
+                                     header->leadingInset());
+        const double right = geometry().width - header->trailingInset() - theme.smallSpacing;
+        m_row->setGeometry({left, 0, std::max(0.0, right - left),
                             geometry().height});
     }
 

@@ -5,9 +5,13 @@
 
 #include <string>
 
+#include "base/file.h"
+#include "base/paths.h"
 #include "scenario.h"
 #include "ui/application.h"
 #include "ui/keys.h"
+#include "ui/switch.h"
+#include "ui/window_controls.h"
 
 using namespace cutefish::ui;
 
@@ -114,4 +118,29 @@ TEST(Foundation, SearchFoldsCaseBeyondAscii)
     // The Kelvin sign folds to "k", as "Ü" folds to "ü" in a translated title.
     driver.typeText("Keyb");
     EXPECT_TRUE(driver.shows("result:keyboard"));
+}
+
+TEST(Foundation, AppearanceSwitchMovesWindowButtonsAndPersistsTheChoice)
+{
+    struct RestoreWindowControlsSide {
+        bool right;
+        ~RestoreWindowControlsSide() { window_controls::setOnRight(right); }
+    } restore{window_controls::onRight()};
+    ASSERT_TRUE(window_controls::setOnRight(false));
+
+    Scenario scenario("appearance");
+    TestDriver& driver = scenario.driver;
+    const std::string name = "appearance:windowControlsOnRight";
+    Switch* toggle = driver.find<Switch>(name);
+    ASSERT_NE(toggle, nullptr);
+    ASSERT_FALSE(toggle->isChecked());
+
+    const std::string path = cutefish::base::paths::cutefishConfig("window-controls");
+    driver.click(name);
+    EXPECT_TRUE(window_controls::onRight());
+    EXPECT_EQ(cutefish::base::file::read(path), "right\n");
+
+    driver.click(name);
+    EXPECT_FALSE(window_controls::onRight());
+    EXPECT_EQ(cutefish::base::file::read(path), "left\n");
 }
