@@ -3,7 +3,9 @@
 
 #pragma once
 
+#include "base/i18n.h"
 #include "ui/search_field.h"
+#include "widgets/metrics.h"
 
 namespace settings {
 
@@ -12,9 +14,17 @@ namespace settings {
 class SearchField : public cutefish::ui::SearchField
 {
 public:
-    SearchField();
+    SearchField()
+        : cutefish::ui::SearchField(cutefish::i18n::tr("Search"))
+    {
+        setIconMetrics(metrics::s, metrics::xs, metrics::xs);
+        setLayoutHints({.fillWidth = true});
+    }
 
-    cutefish::ui::SizeF sizeHint() const override;
+    cutefish::ui::SizeF sizeHint() const override
+    {
+        return {cutefish::ui::SearchField::sizeHint().width, 28};
+    }
 };
 
 } // namespace settings

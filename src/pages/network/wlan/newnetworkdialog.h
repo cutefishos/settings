@@ -7,21 +7,18 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <vector>
 
 #include "cutefish/networkmanager/handler.h"
 
 namespace cutefish::ui {
 class DialogButton;
-class TextField;
 }
 
 namespace settings {
 class Card;
+class ComboRow;
 class Footnote;
 class FormDialog;
-class ListRow;
-class RowComboBox;
 class SettingsWindow;
 class TextFieldRow;
 }
@@ -41,21 +38,6 @@ public:
     void openNetwork(const std::string& accessPoint,
                      const std::optional<cutefish::networkmanager::WirelessNetwork>& network);
     void show();
-    void close();
-    bool isOpen() const;
-
-    std::string title() const;
-    // "none", "wep", "wpa", "wpa2-wpa3", "wpa3", "wpa-eap", "wpa2-eap" or "wpa3-eap".
-    std::string security() const;
-    bool needsCertificate() const { return m_needsCertificate; }
-    bool canJoin() const;
-    void join();
-
-    cutefish::ui::TextField* nameField() const { return m_name; }
-    RowComboBox* securityBox() const { return m_security; }
-    cutefish::ui::TextField* userNameField() const { return m_userName; }
-    cutefish::ui::TextField* passwordField() const { return m_password; }
-    FormDialog* dialog() const { return m_dialog.get(); }
 
     // Joining a hidden network: its name, the user name of an enterprise
     // one, the password (empty for an open one) and the security.
@@ -68,8 +50,13 @@ public:
         onJoinNetwork;
 
 private:
-    void build();
+    std::string title() const;
+    // "none", "wep", "wpa", "wpa2-wpa3", "wpa3", "wpa-eap", "wpa2-eap" or "wpa3-eap".
+    std::string security() const;
     bool passwordValid(const std::string& password) const;
+    bool canJoin() const;
+    void join();
+    void build();
     void update();
 
     SettingsWindow& m_window;
@@ -82,13 +69,9 @@ private:
 
     Card* m_form = nullptr;
     TextFieldRow* m_nameRow = nullptr;
-    cutefish::ui::TextField* m_name = nullptr;
-    ListRow* m_securityRow = nullptr;
-    RowComboBox* m_security = nullptr;
+    ComboRow* m_securityRow = nullptr;
     TextFieldRow* m_userNameRow = nullptr;
-    cutefish::ui::TextField* m_userName = nullptr;
     TextFieldRow* m_passwordRow = nullptr;
-    cutefish::ui::TextField* m_password = nullptr;
     Footnote* m_certificateNote = nullptr;
     cutefish::ui::DialogButton* m_joinButton = nullptr;
 };

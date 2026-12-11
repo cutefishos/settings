@@ -5,8 +5,6 @@
 
 #include <memory>
 
-#include <xkbcommon/xkbcommon-keysyms.h>
-
 #include "base/event_loop.h"
 #include "base/i18n.h"
 #include "pages/shortcuts/shortcutkeys.h"
@@ -45,61 +43,6 @@ static uint32_t compositorModifiers(uint32_t modifiers)
         result |= ShortcutsModel::MetaDown;
     return result;
 }
-
-static bool isMetaKey(uint32_t keysym)
-{
-    return keysym == XKB_KEY_Meta_L || keysym == XKB_KEY_Meta_R || keysym == XKB_KEY_Super_L
-            || keysym == XKB_KEY_Super_R;
-}
-
-namespace {
-
-// Text in the accent colour that acts when clicked, dimmed while pressed.
-class LinkLabel : public View
-{
-public:
-    explicit LinkLabel(std::string text) { m_label = addChild<Label>(std::move(text)); }
-
-    SizeF sizeHint() const override { return m_label->sizeHint(); }
-    bool acceptsPointer() const override { return true; }
-    CursorShape cursorShape() const override { return CursorShape::Pointer; }
-
-    std::function<void()> onClicked;
-
-protected:
-    void layout() override
-    {
-        m_label->setColor(Theme::current().highlight);
-        m_label->setGeometry(localRect());
-    }
-
-    void pointerPress(const PointerEvent& event) override
-    {
-        if (event.button == MouseButton::Left)
-            setPressed(true);
-    }
-
-    void pointerRelease(const PointerEvent& event) override
-    {
-        if (!m_pressed)
-            return;
-        setPressed(false);
-        if (localRect().contains(event.position) && onClicked)
-            onClicked();
-    }
-
-private:
-    void setPressed(bool pressed)
-    {
-        m_pressed = pressed;
-        m_label->setOpacity(pressed ? 0.6 : 1);
-    }
-
-    Label* m_label;
-    bool m_pressed = false;
-};
-
-} // namespace
 
 // Takes every key while recording, so the shortcut being pressed lands here.
 class ShortcutRecorder : public View
@@ -313,7 +256,8 @@ void ShortcutEditDialog::keyPressed(const KeyEvent& event)
         // The key's own modifier is not in the state yet when it goes down.
         modifiers |= ShortcutsModel::modifierForKey(event.key);
         m_pendingParts = m_model.modifierParts(modifiers);
-        m_metaTapCandidate = isMetaKey(event.key) && modifiers == ShortcutsModel::MetaDown;
+        m_metaTapCandidate =
+                ShortcutsModel::modifierForKey(event.key) == ShortcutsModel::MetaDown && modifiers == ShortcutsModel::MetaDown;
         update();
         return;
     }
@@ -328,7 +272,7 @@ void ShortcutEditDialog::keyPressed(const KeyEvent& event)
 
 void ShortcutEditDialog::keyReleased(const KeyEvent& event)
 {
-    if (!m_metaTapCandidate || !isMetaKey(event.key))
+    if (!m_metaTapCandidate || ShortcutsModel::modifierForKey(event.key) != ShortcutsModel::MetaDown)
         return;
     m_metaTapCandidate = false;
     submit(event.keycode, ShortcutsModel::serviceKeysym(event.key), 0,

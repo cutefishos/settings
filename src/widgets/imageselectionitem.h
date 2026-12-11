@@ -7,21 +7,19 @@
 #include <memory>
 #include <string>
 
-#include "ui/view.h"
+#include "ui/cell_layout.h"
 
 namespace cutefish::ui {
-class ColumnLayout;
 class Label;
 }
 
 namespace settings {
 
-class Picture;
 class SelectionPreview;
 
 // A choice shown as a picture with its name below, ringed in the accent
 // colour while checked.
-class ImageSelectionItem : public cutefish::ui::View
+class ImageSelectionItem : public cutefish::ui::ColumnLayout
 {
 public:
     // A picture filling the preview inside the ring's inset.
@@ -31,23 +29,18 @@ public:
                        double previewInset = 4);
 
     void setChecked(bool checked);
-    bool isChecked() const { return m_checked; }
 
-    cutefish::ui::SizeF sizeHint() const override;
-    double heightForWidth(double width) const override;
     bool acceptsPointer() const override { return true; }
 
     std::function<void()> onClicked;
 
 protected:
-    void layout() override;
     void pointerPress(const cutefish::ui::PointerEvent& event) override;
     void pointerRelease(const cutefish::ui::PointerEvent& event) override;
 
 private:
     void build(std::string text);
 
-    cutefish::ui::ColumnLayout* m_layout;
     SelectionPreview* m_preview;
     cutefish::ui::Label* m_label;
     bool m_checked = false;

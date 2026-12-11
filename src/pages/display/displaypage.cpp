@@ -4,18 +4,19 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <cstdint>
 #include <map>
 #include <memory>
 #include <string>
 #include <vector>
 
+#include "base/dbus.h"
 #include "base/i18n.h"
 #include "base/locale.h"
 #include "base/signal.h"
 #include "base/timer.h"
 #include "cutefish/display/night_light.h"
 #include "cutefish/display/screen.h"
-#include "pages/display/brightness.h"
 #include "ui/dialog_window.h"
 #include "ui/label.h"
 #include "ui/cell_layout.h"
@@ -23,7 +24,6 @@
 #include "ui/slider.h"
 #include "ui/switch.h"
 #include "ui/text_field.h"
-#include "ui/theme.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
@@ -66,18 +66,75 @@ static std::string recommended(const std::string& item)
 
 namespace {
 
-// A label in the theme's secondary text colour.
-class SecondaryLabel : public Label
+// Brightness of one display, addressed by its DRM connector name ("card0-eDP-1").
+class Brightness
 {
 public:
-    using Label::Label;
-
-protected:
-    void layout() override
+    Brightness()
+        : m_service(base::dbus::Connection::session(), "org.cutefish.Services", "/org/cutefish/Services/Brightness",
+                    "org.cutefish.Services.Brightness")
     {
-        setColor(Theme::current().disabledText);
-        Label::layout();
+        m_matches.push_back(m_service.onSignal("displaysChanged", [this](const base::dbus::Message&) { refresh(); }));
+        m_matches.push_back(
+                m_service.onSignal("displayBrightnessChanged", [this](const base::dbus::Message& message) {
+                    std::string display;
+                    int32_t value = 0;
+                    if (message.read(display, value))
+                        handleValueChanged(display, value);
+                }));
     }
+
+    void setDisplay(const std::string& display)
+    {
+        if (m_display == display)
+            return;
+        m_display = display;
+        refresh();
+    }
+
+    bool available() const { return m_available; }
+    // 1 to 100.
+    int value() const { return m_value; }
+
+    void setValue(int value)
+    {
+        if (m_available)
+            m_service.send("setDisplayBrightness", m_display, int32_t(value));
+    }
+
+    // available() or value() changed.
+    base::Signal<> changed;
+
+private:
+    // Read at once, as the row is shown or not from the page's first frame.
+    void refresh()
+    {
+        const auto displays = m_service.call("displays").value<std::vector<std::string>>();
+        const bool available = !m_display.empty() && displays
+                               && std::find(displays->begin(), displays->end(), m_display) != displays->end();
+        if (available) {
+            if (const auto value = m_service.call("displayBrightness", m_display).value<int32_t>())
+                handleValueChanged(m_display, *value);
+        }
+        if (m_available != available) {
+            m_available = available;
+            changed.emit();
+        }
+    }
+
+    void handleValueChanged(const std::string& display, int value)
+    {
+        if (display != m_display || value < 0 || m_value == value)
+            return;
+        m_value = value;
+        changed.emit();
+    }
+
+    base::dbus::Proxy m_service;
+    std::vector<base::dbus::Match> m_matches;
+    std::string m_display;
+    bool m_available = false;
+    int m_value = 0;
 };
 
 // A row whose control spans half of it, as the Qt version's RowSlider and
@@ -236,21 +293,15 @@ private:
         slider->onMoved = [this](double) { m_brightnessTimer.start(); };
         slider->setValueToolTip([](double value) { return std::to_string(std::lround(value)); });
 
-        m_resolutionRow = card->addChild<ListRow>(tr("Resolution"));
-        m_resolutionRow->setInteractive(false);
-        m_resolution = m_resolutionRow->addContent<RowComboBox>();
+        m_resolution = card->addChild<ComboRow>(tr("Resolution"))->control();
         m_resolution->setName("display:resolution");
         m_resolution->onActivated = [this](int index) { outputs().setResolutionIndex(currentRow(), index); };
 
-        ListRow* refreshRow = card->addChild<ListRow>(tr("Refresh rate"));
-        refreshRow->setInteractive(false);
-        m_refreshRate = refreshRow->addContent<RowComboBox>();
+        m_refreshRate = card->addChild<ComboRow>(tr("Refresh rate"))->control();
         m_refreshRate->setName("display:refresh");
         m_refreshRate->onActivated = [this](int index) { outputs().setRefreshRateIndex(currentRow(), index); };
 
-        ListRow* scaleRow = card->addChild<ListRow>(tr("Scale"));
-        scaleRow->setInteractive(false);
-        m_scale = scaleRow->addContent<RowComboBox>();
+        m_scale = card->addChild<ComboRow>(tr("Scale"))->control();
         m_scale->setName("display:scale");
         m_scale->onActivated = [this](int index) {
             const std::vector<double> scales = outputs().supportedScales();
@@ -258,11 +309,9 @@ private:
                 outputs().setScale(currentRow(), scales[index]);
         };
 
-        ListRow* rotationRow = card->addChild<ListRow>(tr("Rotation"));
-        rotationRow->setInteractive(false);
         // Paired with the labels as the old rotation pictures were.
-        m_rotation = rotationRow->addContent<RowComboBox>(
-            std::vector<std::string>{trc("rotation", "Normal"), "90°", "180°", "270°"});
+        m_rotation = card->addChild<ComboRow>(tr("Rotation"))->control();
+        m_rotation->setItems(std::vector<std::string>{trc("rotation", "Normal"), "90°", "180°", "270°"});
         m_rotation->setName("display:rotation");
         m_rotation->onActivated = [this](int index) {
             static const int rotations[] = {OutputModel::None, OutputModel::Left, OutputModel::Inverted,
@@ -289,9 +338,8 @@ private:
             if (!outputs().setPrimary(currentRow()))
                 updateScreens();
         };
-        m_modeRow = m_arrangement->addChild<ListRow>(tr("Mode"));
-        m_modeRow->setInteractive(false);
-        m_mode = m_modeRow->addContent<RowComboBox>();
+        m_modeRow = m_arrangement->addChild<ComboRow>(tr("Mode"));
+        m_mode = m_modeRow->control();
         m_mode->onActivated = [this](int index) { outputs().setReplicationSourceIndex(currentRow(), index); };
 
         HalfRow* positionRow = m_arrangement->addChild<HalfRow>(tr("Position"));
@@ -337,10 +385,8 @@ private:
             m_nightLight.setPreview(pressed);
         };
 
-        ListRow* scheduleRow = m_nightCard->addChild<ListRow>(tr("Schedule"));
-        scheduleRow->setInteractive(false);
-        m_schedule = scheduleRow->addContent<RowComboBox>(
-            std::vector<std::string>{tr("Never"), tr("Sunset to sunrise"), tr("Custom")});
+        m_schedule = m_nightCard->addChild<ComboRow>(tr("Schedule"))->control();
+        m_schedule->setItems(std::vector<std::string>{tr("Never"), tr("Sunset to sunrise"), tr("Custom")});
         m_schedule->setName("display:schedule");
         m_schedule->onActivated = [this](int index) { m_nightLight.setSchedule(index); };
 
@@ -516,7 +562,6 @@ private:
     ColumnLayout* m_screenPage;
     HalfRow* m_brightnessRow;
     RowSlider* m_brightnessSlider;
-    ListRow* m_resolutionRow;
     RowComboBox* m_resolution;
     RowComboBox* m_refreshRate;
     RowComboBox* m_scale;
@@ -524,7 +569,7 @@ private:
     Card* m_arrangement;
     SwitchRow* m_enabled;
     SwitchRow* m_primary;
-    ListRow* m_modeRow;
+    ComboRow* m_modeRow;
     RowComboBox* m_mode;
     NumberField* m_positionX;
     NumberField* m_positionY;

@@ -46,32 +46,21 @@ set(SETTINGS_CORE_PAGE_SOURCES
     datetime/time.cpp
     datetime/timezonemap.cpp
     defaultapps/defaultapplications.cpp
-    display/brightness.cpp
-    dock/docksettings.cpp
     fingerprint/fingers.cpp
-    fonts/fontlist.cpp
-    hotcorners/hotcorners.cpp
     icontheme/iconthemes.cpp
     input/compositorservice.cpp
-    keyboard/inputmethod.cpp
     keyboard/keyboard.cpp
     language/language.cpp
     language/region.cpp
-    menubar/menubarsettings.cpp
-    mouse/mouse.cpp
     network/common/networklist.cpp
     network/common/textchecks.cpp
     network/proxy/proxysettings.cpp
     network/vpn/vpnformmodel.cpp
-    notifications/notifications.cpp
-    power/powersettings.cpp
-    privacy/computercontrol.cpp
     shortcuts/shortcutsmodel.cpp
     softwareupdate/softwareupdate.cpp
-    touchpad/touchpad.cpp
     wallpaper/wallpapers.cpp
 )
-set(SETTINGS_CORE_SOURCES src/window/options.cpp)
+set(SETTINGS_CORE_SOURCES)
 foreach(source ${SETTINGS_CORE_PAGE_SOURCES})
     string(REGEX REPLACE "/.*" "" page ${source})
     if(page IN_LIST SETTINGS_BUILT_PAGES)
@@ -88,7 +77,6 @@ target_link_libraries(settings-core PUBLIC Cutefish::ToolkitBase)
 add_library(settings-ui OBJECT
     src/widgets/card.cpp
     src/widgets/colors.cpp
-    src/widgets/emptylistoverlay.cpp
     src/widgets/formdialog.cpp
     src/widgets/iconbutton.cpp
     src/widgets/imageselectionitem.cpp
@@ -96,7 +84,6 @@ add_library(settings-ui OBJECT
     src/widgets/metrics.cpp
     src/widgets/picture.cpp
     src/widgets/rowicon.cpp
-    src/widgets/searchfield.cpp
     src/widgets/sections.cpp
     src/widgets/sliderrow.cpp
     src/widgets/standardbutton.cpp

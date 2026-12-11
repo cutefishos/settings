@@ -5,7 +5,6 @@
 
 #include "ui/icon.h"
 #include "widgets/metrics.h"
-#include "widgets/picture.h"
 
 using namespace cutefish::ui;
 
@@ -17,27 +16,16 @@ IconButton::IconButton(std::string glyph, double size)
     : m_glyph(std::move(glyph))
     , m_size(size)
 {
-    if (m_glyph.ends_with(".svg")) {
-        m_picture = addChild<Picture>(m_glyph);
-        m_pictureOverlay = addChild<Picture>(m_glyph);
-        m_pictureOverlay->setTint(kWhite);
-        m_pictureOverlay->setOpacity(0.5);
-        m_pictureOverlay->setVisible(false);
-    } else {
-        m_icon = addChild<Icon>(m_glyph, size);
-        m_overlay = addChild<Icon>(m_glyph, size);
-        m_overlay->setColor(kWhite);
-        m_overlay->setOpacity(0.5);
-        m_overlay->setVisible(false);
-    }
+    m_icon = addChild<Icon>(m_glyph, size);
+    m_overlay = addChild<Icon>(m_glyph, size);
+    m_overlay->setColor(kWhite);
+    m_overlay->setOpacity(0.5);
+    m_overlay->setVisible(false);
 }
 
 void IconButton::setColor(std::optional<ColorRecipe> color)
 {
-    if (m_icon)
-        m_icon->setColor(std::move(color));
-    else
-        m_picture->setTint(std::move(color));
+    m_icon->setColor(std::move(color));
 }
 
 double IconButton::trailingOverhang() const
@@ -51,26 +39,18 @@ void IconButton::layout()
         child->setGeometry(localRect());
 }
 
-void IconButton::setPressedInside(bool inside)
-{
-    if (m_overlay)
-        m_overlay->setVisible(inside);
-    if (m_pictureOverlay)
-        m_pictureOverlay->setVisible(inside);
-}
-
 void IconButton::pointerPress(const PointerEvent& event)
 {
     if (event.button != MouseButton::Left)
         return;
     m_pressed = true;
-    setPressedInside(true);
+    m_overlay->setVisible(true);
 }
 
 void IconButton::pointerMove(const PointerEvent& event)
 {
     if (m_pressed)
-        setPressedInside(localRect().contains(event.position));
+        m_overlay->setVisible(localRect().contains(event.position));
 }
 
 void IconButton::pointerRelease(const PointerEvent& event)
@@ -78,7 +58,7 @@ void IconButton::pointerRelease(const PointerEvent& event)
     if (!m_pressed)
         return;
     m_pressed = false;
-    setPressedInside(false);
+    m_overlay->setVisible(false);
     if (localRect().contains(event.position) && onClicked)
         onClicked();
 }

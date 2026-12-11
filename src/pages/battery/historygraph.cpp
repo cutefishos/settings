@@ -32,11 +32,9 @@ namespace settings {
 // The curve and its marker reach this far past the plot, so a clip that
 // draws the curve in leaves them whole.
 static constexpr double kOverhang = 8;
-
-static Color tint(Color color, double alpha)
-{
-    return color.withAlpha(alpha);
-}
+static constexpr double kMaximum = 100;
+static constexpr double kStep = 25;
+static constexpr const char* kUnits = "%";
 
 // Charging, fully charged, or held by the charge limit.
 static bool pluggedIn(uint32_t state)
@@ -131,7 +129,7 @@ protected:
     {
         // Level with the middle of the lowercase letters.
         const double y = m_graph.m_textBaseline - m_labels.front()->xHeight() / 2 - kDashHeight / 2;
-        const Color colors[] = {m_graph.batteryColor(), m_graph.powerColor()};
+        const Color colors[] = {m_graph.batteryColor(), accent::green};
         for (size_t i = 0; i < m_labels.size(); ++i) {
             const double x = m_labels[i]->geometry().x - kDashSpacing - kDashWidth;
             painter.drawRoundedRect({x, y, kDashWidth, kDashHeight}, {.radius = kDashHeight / 2}, colors[i]);
@@ -148,28 +146,6 @@ private:
     std::unique_ptr<Animation> m_fade;
     double m_from = 1;
     double m_target = 1;
-};
-
-// Follows the pointer over the plot, to read the curve off where it is.
-class HistoryGraph::PlotArea : public View
-{
-public:
-    explicit PlotArea(HistoryGraph& graph)
-        : m_graph(graph)
-    {
-        setTracksHover(true);
-    }
-
-protected:
-    void hoverMove(const PointerEvent& event) override { m_graph.setHoverX(event.position.x); }
-    void hoverChanged() override
-    {
-        if (!isHovered())
-            m_graph.setHoverX(std::nullopt);
-    }
-
-private:
-    HistoryGraph& m_graph;
 };
 
 // The value and time under the pointer, in a pill over the legend.
@@ -235,9 +211,10 @@ HistoryGraph::HistoryGraph()
     for (Label* label : {m_digits, m_maximumLabel, m_timeLabel, m_dayLabel})
         label->setVisible(false);
 
+    setTracksHover(true);
     m_legend = addChild<Legend>(*this);
     m_legend->setName("graph:legend");
-    m_plotArea = addChild<PlotArea>(*this);
+    m_plotArea = addChild<View>();
     m_plotArea->setName("graph:plot");
     m_readout = addChild<Readout>(*this);
     m_readout->setName("graph:readout");
@@ -275,15 +252,6 @@ void HistoryGraph::setDuration(double duration)
         startReveal();
 }
 
-void HistoryGraph::setValueAxis(double maximum, double step, std::string units, int decimals)
-{
-    m_maximum = maximum;
-    m_step = step;
-    m_units = std::move(units);
-    m_decimals = decimals;
-    dataChanged();
-}
-
 void HistoryGraph::dataChanged()
 {
     m_curveDirty = true;
@@ -296,23 +264,16 @@ double HistoryGraph::labelFontSize() const
     return metrics::points(std::max(Theme::current().fontPointSize - 1, 7.0));
 }
 
-Color HistoryGraph::powerColor() const
-{
-    return accent::green;
-}
-
 Color HistoryGraph::batteryColor() const
 {
     // A green accent would hide the plugged-in runs, so blue stands in for it.
     const Color highlight = Theme::current().highlight;
-    return highlight == powerColor() ? accent::blue : highlight;
+    return highlight == accent::green ? accent::blue : highlight;
 }
 
 Label* HistoryGraph::addAxisLabel()
 {
     Label* label = addChild<Label>();
-    // Under the plot area, which takes the pointer.
-    raiseChild(m_plotArea);
     raiseChild(m_readout);
     return label;
 }
@@ -324,7 +285,7 @@ double HistoryGraph::xFor(double time) const
 
 double HistoryGraph::yFor(double value) const
 {
-    return m_plot.height - std::min(value, m_maximum) / m_maximum * m_plot.height;
+    return m_plot.height - std::min(value, kMaximum) / kMaximum * m_plot.height;
 }
 
 HistoryGraph::Ticks HistoryGraph::computeTicks() const
@@ -374,7 +335,7 @@ void HistoryGraph::buildCurve()
         if (p.time < start)
             continue;
         c.xs.push_back((p.time - start) / m_duration * width);
-        c.ys.push_back(height - std::min(p.value, m_maximum) / m_maximum * height);
+        c.ys.push_back(height - std::min(p.value, kMaximum) / kMaximum * height);
         c.states.push_back(p.state);
     }
 
@@ -456,6 +417,20 @@ std::optional<HistoryGraph::ProbePoint> HistoryGraph::pointAt(double x) const
     return ProbePoint{x, y, c.states[i + 1]};
 }
 
+void HistoryGraph::hoverMove(const PointerEvent& event)
+{
+    if (m_plot.contains(event.position))
+        setHoverX(event.position.x - m_plot.x);
+    else
+        setHoverX(std::nullopt);
+}
+
+void HistoryGraph::hoverChanged()
+{
+    if (!isHovered())
+        setHoverX(std::nullopt);
+}
+
 void HistoryGraph::setHoverX(std::optional<double> x)
 {
     if (x == m_hoverX)
@@ -492,7 +467,7 @@ void HistoryGraph::layout()
     const double width = geometry().width;
     const double height = geometry().height;
 
-    m_maximumLabel->setText(fixed(m_maximum, 0) + m_units);
+    m_maximumLabel->setText(fixed(kMaximum, 0) + kUnits);
     // The widest time label, e.g. "12:00 pm", and a weekday.
     const base::Locale& locale = base::Locale::system();
     m_timeLabel->setText(locale.toString(base::ClockTime{12, 0}, base::Locale::FormatType::Short));
@@ -521,7 +496,7 @@ void HistoryGraph::layout()
     m_plotArea->setGeometry(m_plot);
 
     // The value axis: the digits, not the line box, centred on each line.
-    const int lines = int(std::floor(m_maximum / m_step)) + 1;
+    const int lines = int(std::floor(kMaximum / kStep)) + 1;
     while (int(m_valueLabels.size()) < lines)
         m_valueLabels.push_back(addAxisLabel());
     for (size_t i = 0; i < m_valueLabels.size(); ++i) {
@@ -529,9 +504,9 @@ void HistoryGraph::layout()
         label->setVisible(int(i) < lines);
         if (int(i) >= lines)
             continue;
-        const double value = double(i) * m_step;
+        const double value = double(i) * kStep;
         const double lineY = jsRound((yFor(value) - 0.5 / scale) * scale) / scale;
-        label->setText(fixed(value, 0) + m_units);
+        label->setText(fixed(value, 0) + kUnits);
         label->setFontSize(fontSize);
         label->setColor(theme.disabledText);
         const SizeF size = label->sizeHint();
@@ -577,7 +552,7 @@ void HistoryGraph::layout()
     m_legend->setOpacityTarget(reading ? 0 : 1);
     m_readout->setVisible(reading);
     if (reading) {
-        const double value = (m_plot.height - m_probe->y) / m_plot.height * m_maximum;
+        const double value = (m_plot.height - m_probe->y) / m_plot.height * kMaximum;
         const double start = m_end - m_duration;
         const int64_t secs = int64_t(std::floor(start + m_probe->x / m_plot.width * m_duration));
         std::string time = timeformat::shortTime(secs);
@@ -589,7 +564,7 @@ void HistoryGraph::layout()
         if (!state.empty())
             // TRANSLATORS: the battery state and the time in the graph's readout, such as "Charging · 9:41 AM".
             detail = format(tr("{state} · {time}"), {{"state", state}, {"time", time}});
-        m_readout->setTexts(fixed(value, m_decimals) + m_units, detail);
+        m_readout->setTexts(fixed(value, 0) + kUnits, detail);
         const double readoutWidth = m_readout->contentWidth() + metrics::s * 2;
         const double x = std::max(0.0, std::min(width - readoutWidth, m_plot.x + m_probe->x - readoutWidth / 2));
         m_readout->setGeometry({x, 0, readoutWidth, m_headerHeight});
@@ -608,9 +583,9 @@ void HistoryGraph::paint(Painter& painter)
     painter.translate({m_plot.x, m_plot.y});
 
     // On the device pixel grid, so the labels centre on the lines as drawn.
-    const int lines = int(std::floor(m_maximum / m_step)) + 1;
+    const int lines = int(std::floor(kMaximum / kStep)) + 1;
     for (int i = 0; i < lines; ++i) {
-        const double y = jsRound((yFor(double(i) * m_step) - hairline / 2) * scale) / scale;
+        const double y = jsRound((yFor(double(i) * kStep) - hairline / 2) * scale) / scale;
         painter.drawRoundedRect({0, y, m_plot.width, hairline}, {}, i == 0 ? baselineColor : gridColor);
     }
 
@@ -624,7 +599,6 @@ void HistoryGraph::paint(Painter& painter)
     if (m_curve.xs.size() > 1) {
         const double areaOpacity = theme.darkMode ? 0.3 : 0.2;
         const Color battery = batteryColor();
-        const Color power = powerColor();
 
         painter.save();
         // Clips the curve only sideways, and only while it is drawn in.
@@ -633,10 +607,11 @@ void HistoryGraph::paint(Painter& painter)
                           m_plot.height + kOverhang * 2});
         const RectF area{0, 0, m_plot.width, m_plot.height};
         painter.fillPath(m_curve.batteryArea,
-                         LinearGradient::vertical(area, tint(battery, areaOpacity), tint(battery, 0)));
-        painter.fillPath(m_curve.powerArea, LinearGradient::vertical(area, tint(power, areaOpacity), tint(power, 0)));
+                         LinearGradient::vertical(area, battery.withAlpha(areaOpacity), battery.withAlpha(0)));
+        painter.fillPath(m_curve.powerArea,
+                         LinearGradient::vertical(area, accent::green.withAlpha(areaOpacity), accent::green.withAlpha(0)));
         painter.strokePath(m_curve.batteryLine, battery, 2);
-        painter.strokePath(m_curve.powerLine, power, 2);
+        painter.strokePath(m_curve.powerLine, accent::green, 2);
         painter.restore();
 
         if (m_probe && m_reveal >= 1) {
@@ -646,11 +621,11 @@ void HistoryGraph::paint(Painter& painter)
 
             // A soft halo, then a ring in the card's colour, so the dot stays
             // clear of the curve and the grid lines it sits on.
-            const Color color = pluggedIn(m_probe->state) ? power : battery;
+            const Color color = pluggedIn(m_probe->state) ? accent::green : battery;
             const auto circle = [this](double diameter) {
                 return RectF{m_probe->x - diameter / 2, m_probe->y - diameter / 2, diameter, diameter};
             };
-            painter.drawSmoothRectangle(circle(18), 9, tint(color, 0.18));
+            painter.drawSmoothRectangle(circle(18), 9, color.withAlpha(0.18));
             painter.drawSmoothRectangle(circle(12), 6, theme.secondBackground);
             painter.drawSmoothRectangle(circle(8), 4, color);
         }

@@ -8,14 +8,14 @@
 #include <string>
 #include <utility>
 
-#include "ui/layout.h"
 #include "ui/cell_layout.h"
+#include "ui/layout.h"
 
 namespace cutefish::ui {
-class Animation;
 class Icon;
 class Label;
 class ListView;
+class RowComboBox;
 class Switch;
 class TextField;
 }
@@ -34,13 +34,11 @@ public:
 // One row of a list card. The press background fills the whole row and only
 // rounds the corners it shares with the card, which the row finds out from
 // its visible sibling rows; a separator runs between rows. Content goes into
-// the row after the label, a leading view before it, and details unfold
-// below the row while it is expanded.
+// the row after the label and a leading view before it.
 class ListRow : public cutefish::ui::View
 {
 public:
     explicit ListRow(std::string text = {});
-    ~ListRow() override;
 
     void setText(std::string text);
     const std::string& text() const { return m_text; }
@@ -50,7 +48,6 @@ public:
     {
         return m_row->addChild<T>(std::forward<Args>(args)...);
     }
-    cutefish::ui::RowLayout* contentRow() const { return m_row; }
     void setContentSpacing(double spacing);
 
     // Goes before the label: an icon, a colour swatch.
@@ -64,15 +61,9 @@ public:
     }
     void setLeadingView(std::unique_ptr<cutefish::ui::View> view);
 
-    // A panel that unfolds below the row while the row is expanded.
-    cutefish::ui::ColumnLayout* details();
-    void setExpanded(bool expanded);
-    bool isExpanded() const { return m_expanded; }
-
     // A row that only holds a control, such as a switch, neither highlights
     // nor reacts to clicks.
     void setInteractive(bool interactive);
-    bool isInteractive() const { return m_interactive; }
     // Off for a row whose actions are buttons inside it.
     void setHighlightOnPress(bool highlight) { m_highlightOnPress = highlight; }
     void setSeparatorVisible(bool visible);
@@ -89,7 +80,6 @@ public:
     void setViewIndex(cutefish::ui::ListView* view, int index);
 
     bool isHighlighted() const;
-    // The row itself, without its details.
     double rowHeight() const;
 
     cutefish::ui::SizeF sizeHint() const override;
@@ -124,7 +114,6 @@ private:
     };
     Neighbours neighbours() const;
     double rowHeightForWidth(double width) const;
-    double detailsHeight(double width) const;
     void setPressed(bool pressed);
 
     void updateLabelHints();
@@ -135,13 +124,6 @@ private:
     cutefish::ui::Row* m_leadingBox;
     cutefish::ui::View* m_leading = nullptr;
     cutefish::ui::Label* m_label;
-    cutefish::ui::View* m_detailsClip = nullptr;
-    cutefish::ui::ColumnLayout* m_details = nullptr;
-    std::unique_ptr<cutefish::ui::Animation> m_detailsAnimation;
-    // 0 folded, 1 unfolded; animated between.
-    double m_unfolded = 0;
-    double m_unfoldedFrom = 0;
-    bool m_expanded = false;
     bool m_interactive = true;
     bool m_highlightOnPress = true;
     bool m_separatorVisible = true;
@@ -173,6 +155,19 @@ public:
 
 private:
     cutefish::ui::Switch* m_switch;
+};
+
+// A row holding only a combo box at its end; the row itself does not react
+// to clicks.
+class ComboRow : public ListRow
+{
+public:
+    explicit ComboRow(std::string text = {});
+
+    cutefish::ui::RowComboBox* control() const { return m_box; }
+
+private:
+    cutefish::ui::RowComboBox* m_box;
 };
 
 // A row whose value is typed into it: the label, then a text field of the

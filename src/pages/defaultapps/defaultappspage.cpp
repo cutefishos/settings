@@ -30,13 +30,11 @@ public:
             tr("Video player"), tr("Image viewer"), tr("Terminal"),
         };
         for (int kind = 0; kind < DefaultApplications::KindCount; ++kind) {
-            ListRow* row = card->addChild<ListRow>(titles[size_t(kind)]);
-            row->setInteractive(false);
-            RowComboBox* box = row->addContent<RowComboBox>();
-            box->onActivated = [this, kind](int index) {
+            ComboRow* row = card->addChild<ComboRow>(titles[size_t(kind)]);
+            row->control()->onActivated = [this, kind](int index) {
                 m_applications.setDefault(DefaultApplications::Kind(kind), index);
             };
-            m_rows[size_t(kind)] = {row, box};
+            m_rows[size_t(kind)] = row;
         }
         m_subscription = m_applications.changed.connect([this] { update(); });
         update();
@@ -47,7 +45,8 @@ private:
     {
         for (int kind = 0; kind < DefaultApplications::KindCount; ++kind) {
             const auto& list = m_applications.applications(DefaultApplications::Kind(kind));
-            auto [row, box] = m_rows[size_t(kind)];
+            ComboRow* row = m_rows[size_t(kind)];
+            RowComboBox* box = row->control();
             std::vector<RowComboBox::Item> items;
             for (const auto& application : list)
                 items.push_back({application.name, application.icon});
@@ -61,7 +60,7 @@ private:
 
     DefaultApplications m_applications;
     cutefish::base::Subscription m_subscription;
-    std::array<std::pair<ListRow*, RowComboBox*>, DefaultApplications::KindCount> m_rows;
+    std::array<ComboRow*, DefaultApplications::KindCount> m_rows;
 };
 
 } // namespace

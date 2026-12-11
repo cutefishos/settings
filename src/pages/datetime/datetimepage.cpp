@@ -1,7 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
 // SPDX-License-Identifier: BSD-3-Clause
 
-#include "base/event_loop.h"
 #include "base/i18n.h"
 #include "cutefish/timedate/time_date.h"
 #include "pages/datetime/time.h"
@@ -9,6 +8,7 @@
 #include "pages/datetime/timezonemap.h"
 #include "ui/cell_layout.h"
 #include "widgets/card.h"
+#include "widgets/formdialog.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "widgets/sections.h"
@@ -47,10 +47,7 @@ public:
             if (m_dialog)
                 return;
             m_dialog = std::make_unique<TimeZoneDialog>(settingsWindow(), m_map);
-            m_dialog->onClosed = [this] {
-                std::shared_ptr<TimeZoneDialog> closing(m_dialog.release());
-                base::EventLoop::current()->post([closing] {});
-            };
+            m_dialog->onClosed = [this] { disposeDialog(m_dialog); };
             m_dialog->show();
         };
 

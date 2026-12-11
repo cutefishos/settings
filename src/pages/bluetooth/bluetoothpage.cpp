@@ -38,20 +38,6 @@ namespace settings {
 
 namespace {
 
-// A label in the theme's secondary text colour.
-class SecondaryLabel : public Label
-{
-public:
-    using Label::Label;
-
-protected:
-    void layout() override
-    {
-        setColor(Theme::current().disabledText);
-        Label::layout();
-    }
-};
-
 // One Bluetooth device. Clicking pairs or connects; on a connected device, or
 // one still pairing, the disconnect or cancel action shows on the right while
 // the row is hovered, or after a tap where there is no hover.
@@ -101,8 +87,6 @@ public:
         };
         update();
     }
-
-    const std::shared_ptr<BluetoothObject>& device() const { return m_device; }
 
     void update()
     {
@@ -252,7 +236,6 @@ public:
         update();
     }
 
-    const std::shared_ptr<BluetoothObject>& adapter() const { return m_adapter; }
     IconButton* info() const { return m_info; }
 
     void update()

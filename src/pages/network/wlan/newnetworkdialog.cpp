@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <vector>
 
 #include "base/i18n.h"
 #include "ui/dialog_window.h"
@@ -74,17 +75,18 @@ void NewNetworkDialog::openNetwork(const std::string& accessPoint, const std::op
     m_networkName = network->name;
     m_needsCertificate = network->security == nm::SecurityType::Wpa3SuiteB192;
     build();
-    m_security->setCurrentIndex(indexOfSecurity(network->security == nm::SecurityType::WpaEap    ? "wpa-eap"
-                                                : network->security == nm::SecurityType::Wpa2Eap ? "wpa2-eap"
-                                                                                                 : "wpa3-eap"));
+    m_securityRow->control()->setCurrentIndex(
+            indexOfSecurity(network->security == nm::SecurityType::WpaEap    ? "wpa-eap"
+                            : network->security == nm::SecurityType::Wpa2Eap ? "wpa2-eap"
+                                                                             : "wpa3-eap"));
     update();
     m_dialog->show();
-    m_userName->setFocus();
+    m_userNameRow->field()->setFocus();
 }
 
 void NewNetworkDialog::show()
 {
-    if (isOpen())
+    if (m_dialog && m_dialog->isOpen())
         return;
     m_accessPoint.clear();
     m_device.clear();
@@ -93,18 +95,7 @@ void NewNetworkDialog::show()
     build();
     update();
     m_dialog->show();
-    m_name->setFocus();
-}
-
-void NewNetworkDialog::close()
-{
-    if (m_dialog)
-        m_dialog->close();
-}
-
-bool NewNetworkDialog::isOpen() const
-{
-    return m_dialog && m_dialog->isOpen();
+    m_nameRow->field()->setFocus();
 }
 
 std::string NewNetworkDialog::title() const
@@ -115,7 +106,7 @@ std::string NewNetworkDialog::title() const
 
 std::string NewNetworkDialog::security() const
 {
-    const int index = m_security ? m_security->currentIndex() : -1;
+    const int index = m_securityRow ? m_securityRow->control()->currentIndex() : -1;
     return index >= 0 && size_t(index) < std::size(kSecurities) ? kSecurities[index].value : "";
 }
 
@@ -144,8 +135,8 @@ bool NewNetworkDialog::canJoin() const
     if (!m_dialog)
         return false;
     const bool enterprise = security().ends_with("-eap");
-    return !m_needsCertificate && (!m_accessPoint.empty() || !m_name->text().empty())
-           && (!enterprise || !m_userName->text().empty()) && passwordValid(m_password->text());
+    return !m_needsCertificate && (!m_accessPoint.empty() || !m_nameRow->field()->text().empty())
+           && (!enterprise || !m_userNameRow->field()->text().empty()) && passwordValid(m_passwordRow->field()->text());
 }
 
 void NewNetworkDialog::join()
@@ -153,15 +144,18 @@ void NewNetworkDialog::join()
     if (!canJoin())
         return;
 
+    const std::string userName = m_userNameRow->field()->text();
+    const std::string password = m_passwordRow->field()->text();
     if (!m_accessPoint.empty()) {
         if (onJoinNetwork)
-            onJoinNetwork(m_device, m_accessPoint, m_userName->text(), m_password->text());
+            onJoinNetwork(m_device, m_accessPoint, userName, password);
     } else if (onConnect) {
         const std::string type = security();
-        onConnect(m_name->text(), type.ends_with("-eap") ? m_userName->text() : std::string(),
-                  type == "none" ? std::string() : m_password->text(), type);
+        onConnect(m_nameRow->field()->text(), type.ends_with("-eap") ? userName : std::string(),
+                  type == "none" ? std::string() : password, type);
     }
-    close();
+    if (m_dialog)
+        m_dialog->close();
 }
 
 void NewNetworkDialog::build()
@@ -186,24 +180,21 @@ void NewNetworkDialog::build()
     };
 
     m_nameRow = addField(tr("Network name"));
-    m_name = m_nameRow->field();
-    m_name->setName("join:name");
-    m_securityRow = m_form->addChild<ListRow>(tr("Security"));
-    m_securityRow->setInteractive(false);
+    m_nameRow->field()->setName("join:name");
+    m_securityRow = m_form->addChild<ComboRow>(tr("Security"));
     std::vector<std::string> securities;
     for (const SecurityChoice& choice : kSecurities)
         securities.push_back(tr(choice.text));
-    m_security = m_securityRow->addContent<RowComboBox>(securities);
-    m_security->setName("join:security");
-    m_security->setCurrentIndex(kDefaultSecurity);
-    m_security->onActivated = [this](int) { update(); };
+    RowComboBox* securityBox = m_securityRow->control();
+    securityBox->setItems(securities);
+    securityBox->setName("join:security");
+    securityBox->setCurrentIndex(kDefaultSecurity);
+    securityBox->onActivated = [this](int) { update(); };
     m_userNameRow = addField(tr("Username"));
-    m_userName = m_userNameRow->field();
-    m_userName->setName("join:userName");
+    m_userNameRow->field()->setName("join:userName");
     m_passwordRow = addField(tr("Password"));
-    m_password = m_passwordRow->field();
-    m_password->setName("join:password");
-    m_password->setEchoMode(TextField::EchoMode::Password);
+    m_passwordRow->field()->setName("join:password");
+    m_passwordRow->field()->setEchoMode(TextField::EchoMode::Password);
 
     m_certificateNote = content->addChild<Footnote>(
             tr("This network signs in with a certificate, which can't be set up here yet."));

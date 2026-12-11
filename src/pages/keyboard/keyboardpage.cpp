@@ -2,15 +2,20 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
+#include <optional>
+#include <string>
 #include <vector>
 
+#include "base/desktop_entry.h"
+#include "base/file.h"
 #include "base/i18n.h"
+#include "base/paths.h"
+#include "base/signal.h"
 #include "pages/input/checkrow.h"
-#include "pages/keyboard/inputmethod.h"
+#include "pages/input/compositorservice.h"
 #include "pages/keyboard/keyboard.h"
-#include "ui/label.h"
-#include "ui/theme.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/sections.h"
@@ -42,26 +47,90 @@ static int nearestStop(const std::vector<int>& stops, int value)
 
 namespace {
 
-// A wrapped secondary text in a padded card.
-class NoteCard : public Card
+// Client of the compositor's org.cutefish.InputMethod1 service.
+class InputMethod
 {
 public:
-    explicit NoteCard(std::string text)
+    struct Method
     {
-        m_label = addChild<Label>(std::move(text));
-        m_label->setWrap(true);
-        m_label->setLayoutHints({.fillWidth = true});
+        // The desktop entry's id; empty for none.
+        std::string id;
+        std::string name;
+        // A theme icon name; empty when the entry gives none.
+        std::string icon;
+    };
+
+    InputMethod()
+        : m_service("org.cutefish.InputMethod1")
+    {
+        refreshMethods();
+        m_wasAvailable = m_service.isAvailable();
+        // The list is read again whenever the service comes back.
+        m_serviceChanged = m_service.changed.connect([this] {
+            if (m_service.isAvailable() != m_wasAvailable) {
+                m_wasAvailable = m_service.isAvailable();
+                refreshMethods();
+            }
+        });
     }
 
-protected:
-    void layout() override
+    bool isAvailable() const { return m_service.isAvailable(); }
+    const std::vector<Method>& methods() const { return m_methods; }
+    std::string current() const { return m_service.stringValue("inputMethod"); }
+    bool isRunning() const { return m_service.boolValue("running", false); }
+
+    // An empty id turns the input method off.
+    void select(const std::string& id)
     {
-        m_label->setColor(Theme::current().disabledText);
-        Card::layout();
+        m_service.callWithReply("setInputMethod", [this, id](const base::dbus::Reply& reply) {
+            if (reply.isError() || !reply.value<bool>().value_or(false)) {
+                fprintf(stderr, "Cannot select input method %s: %s\n", id.c_str(), reply.error().message.c_str());
+                refreshMethods();
+            }
+            m_service.changed.emit();
+        }, id);
     }
+
+    base::Signal<>& changed() { return m_service.changed; }
 
 private:
-    Label* m_label;
+    // The method as its desktop entry names it, found where the user's entries
+    // override the system's.
+    static Method describe(const std::string& id)
+    {
+        Method method{id, id, {}};
+        std::vector<std::string> directories{base::paths::dataHome() + "/applications"};
+        for (const std::string& directory : base::paths::dataDirectories())
+            directories.push_back(directory + "/applications");
+        for (const std::string& directory : directories) {
+            const std::string path = directory + "/" + id;
+            const std::optional<std::string> contents = base::file::read(path);
+            if (!contents)
+                continue;
+            if (const std::optional<base::DesktopEntry> entry = base::DesktopEntry::parse(id, path, *contents)) {
+                if (!entry->name.empty())
+                    method.name = entry->name;
+                method.icon = entry->icon;
+            }
+            break;
+        }
+        return method;
+    }
+
+    void refreshMethods()
+    {
+        m_methods.clear();
+        if (!m_service.isAvailable())
+            return;
+        const base::dbus::Reply reply = m_service.proxy().call("availableInputMethods");
+        for (const std::string& id : reply.value<std::vector<std::string>>().value_or(std::vector<std::string>()))
+            m_methods.push_back(describe(id));
+    }
+
+    CompositorService m_service;
+    base::Subscription m_serviceChanged;
+    bool m_wasAvailable = false;
+    std::vector<Method> m_methods;
 };
 
 class KeyboardPage : public Page

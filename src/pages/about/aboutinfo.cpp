@@ -60,6 +60,11 @@ std::string prettyProductName()
     return {};
 }
 
+bool isCutefishSystem()
+{
+    return osRelease("ID") == "cutefish";
+}
+
 static std::string firmwareString(const char* path)
 {
     std::ifstream file(path);

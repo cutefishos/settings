@@ -18,6 +18,7 @@
 
 #include "base/event_loop.h"
 #include "base/paths.h"
+#include "base/strings.h"
 
 using namespace cutefish;
 
@@ -42,15 +43,6 @@ static void wipe(std::string& secret)
     secret.clear();
 }
 
-static std::string trimmed(const std::string& text)
-{
-    const size_t first = text.find_first_not_of(" \t\r\n");
-    if (first == std::string::npos)
-        return {};
-    const size_t last = text.find_last_not_of(" \t\r\n");
-    return text.substr(first, last - first + 1);
-}
-
 // What passwd said, without its prompts and its closing "password unchanged".
 static std::string passwdMessage(const std::string& output)
 {
@@ -60,7 +52,7 @@ static std::string passwdMessage(const std::string& output)
         size_t end = output.find('\n', start);
         if (end == std::string::npos)
             end = output.size();
-        std::string line = trimmed(output.substr(start, end - start));
+        std::string line(base::strings::trimmed(output.substr(start, end - start)));
         start = end + 1;
         if (line.starts_with("passwd: "))
             line.erase(0, 8);
@@ -204,7 +196,7 @@ void PasswordChanger::drain()
 void PasswordChanger::readOutput()
 {
     drain();
-    const std::string text = trimmed(m_output);
+    const std::string_view text = base::strings::trimmed(m_output);
     if (text.ends_with("Retype new password:"))
         handlePrompt(Prompt::Retype);
     else if (text.ends_with("New password:"))

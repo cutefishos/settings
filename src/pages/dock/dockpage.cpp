@@ -3,11 +3,14 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <vector>
 
+#include "base/dbus.h"
 #include "base/i18n.h"
+#include "base/paths.h"
+#include "base/settings.h"
 #include "cutefish/appearance/appearance.h"
-#include "pages/dock/docksettings.h"
 #include "ui/layout.h"
 #include "ui/cell_layout.h"
 #include "ui/segmented_control.h"
@@ -22,6 +25,7 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
+using namespace cutefish::base;
 using namespace cutefish::ui;
 using cutefish::appearance::Appearance;
 using cutefish::i18n::tr;
@@ -29,6 +33,105 @@ using cutefish::i18n::tr;
 namespace settings {
 
 namespace {
+
+// The dock's settings: read from the shell's file, changed through the dock,
+// which owns that file.
+class DockSettings
+{
+public:
+    DockSettings()
+        : m_dock(dbus::Connection::session(), "org.cutefish.Dock", "/Dock", "org.cutefish.Dock")
+    {
+        const Settings shell(paths::cutefishConfig("shell"));
+        m_iconSize = int(shell.intValue("Dock/IconSize"));
+        m_direction = int(shell.intValue("Dock/Direction"));
+        m_visibility = int(shell.intValue("Dock/Visibility"));
+        m_style = shell.intValue("Dock/Style", 0) == 1 ? 1 : 0;
+        m_glassTint = std::clamp(shell.doubleValue("Dock/GlassTint", 0.5), 0.0, 1.0);
+        m_minimizedArea = shell.boolValue("Dock/MinimizedArea", true);
+        m_magnifiedIconSize = int(shell.intValue("Dock/MagnifiedIconSize", 0));
+    }
+
+    int iconSize() const { return m_iconSize; }
+    // Called on every slider move; none of these waits for the dock.
+    void setIconSize(int size)
+    {
+        if (size == m_iconSize)
+            return;
+        m_dock.send("setIconSize", int32_t(size));
+        m_iconSize = size;
+    }
+
+    // 0 left, 1 bottom, 2 right.
+    int direction() const { return m_direction; }
+    void setDirection(int direction)
+    {
+        if (direction == m_direction)
+            return;
+        m_dock.send("setDirection", int32_t(direction));
+        m_direction = direction;
+    }
+
+    // 0 always shown, 1 always hidden, 2 smart hide.
+    int visibility() const { return m_visibility; }
+    void setVisibility(int visibility)
+    {
+        if (visibility == m_visibility)
+            return;
+        m_dock.send("setVisibility", int32_t(visibility));
+        m_visibility = visibility;
+    }
+
+    // 0 floating, 1 docked.
+    int style() const { return m_style; }
+    void setStyle(int style)
+    {
+        style = style == 1 ? 1 : 0;
+        if (style == m_style)
+            return;
+        m_dock.send("setStyle", int32_t(style));
+        m_style = style;
+    }
+
+    double glassTint() const { return m_glassTint; }
+    void setGlassTint(double tint)
+    {
+        tint = std::clamp(tint, 0.0, 1.0);
+        if (tint == m_glassTint)
+            return;
+        m_dock.send("setGlassTint", tint);
+        m_glassTint = tint;
+    }
+
+    bool minimizedArea() const { return m_minimizedArea; }
+    void setMinimizedArea(bool enabled)
+    {
+        if (enabled == m_minimizedArea)
+            return;
+        m_dock.send("setMinimizedArea", enabled);
+        m_minimizedArea = enabled;
+    }
+
+    // 0 is off.
+    int magnifiedIconSize() const { return m_magnifiedIconSize; }
+    void setMagnifiedIconSize(int size)
+    {
+        if (size == m_magnifiedIconSize)
+            return;
+        m_dock.send("setMagnifiedIconSize", int32_t(size));
+        m_magnifiedIconSize = size;
+    }
+
+private:
+    dbus::Proxy m_dock;
+    int m_iconSize = 0;
+    int m_direction = 0;
+    int m_visibility = 0;
+    int m_style = 0;
+    double m_glassTint = 0.5;
+    bool m_minimizedArea = true;
+    int m_magnifiedIconSize = 0;
+};
 
 // Rows below the sliders, near their height so the card keeps one rhythm.
 constexpr double kTallRowHeight = 64;

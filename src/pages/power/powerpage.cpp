@@ -2,13 +2,16 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 #include <algorithm>
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
 
+#include "base/dbus.h"
 #include "base/i18n.h"
+#include "base/paths.h"
+#include "base/settings.h"
 #include "base/signal.h"
-#include "pages/power/powersettings.h"
 #include "cutefish/powerprofiles/power_profiles.h"
 #include "ui/layout.h"
 #include "ui/cell_layout.h"
@@ -36,6 +39,72 @@ namespace settings {
 namespace {
 
 const std::vector<int> kTimeouts{60, 120, 300, 600, 900, 1200, 1800, -1};
+
+int normalizedTimeout(int timeout)
+{
+    return timeout < 0 ? -1 : std::max(1, timeout);
+}
+
+int readTimeout(const base::Settings& settings, const std::string& key, int fallback)
+{
+    return settings.contains(key) ? normalizedTimeout(int(settings.intValue(key, 0))) : fallback;
+}
+
+// When cutefish-services turns the display off and whether the computer
+// may sleep then. The values are read from the service's settings file;
+// changes go to the service, which owns them.
+class PowerSettings
+{
+public:
+    // Seconds; -1 is never.
+    static constexpr int kDefaultBatteryScreenOff = 300;
+    static constexpr int kDefaultACScreenOff = 1200;
+
+    PowerSettings()
+        : m_service(base::dbus::Connection::session(), "org.cutefish.Services", "/org/cutefish/Services/Power",
+                    "org.cutefish.Services.Power")
+    {
+        const base::Settings settings(base::paths::cutefishConfig("services"));
+        m_batteryScreenOff = readTimeout(settings, "Power/BatteryScreenOff", kDefaultBatteryScreenOff);
+        m_acScreenOff = readTimeout(settings, "Power/ACScreenOff", kDefaultACScreenOff);
+        m_acPreventSleep = settings.boolValue("Power/ACPreventSleep", false);
+    }
+
+    int batteryScreenOff() const { return m_batteryScreenOff; }
+    void setBatteryScreenOff(int timeout)
+    {
+        timeout = normalizedTimeout(timeout);
+        if (timeout == m_batteryScreenOff)
+            return;
+        m_batteryScreenOff = timeout;
+        m_service.send("setBatteryScreenOff", int32_t(timeout));
+    }
+
+    int acScreenOff() const { return m_acScreenOff; }
+    void setACScreenOff(int timeout)
+    {
+        timeout = normalizedTimeout(timeout);
+        if (timeout == m_acScreenOff)
+            return;
+        m_acScreenOff = timeout;
+        m_service.send("setACScreenOff", int32_t(timeout));
+    }
+
+    bool acPreventSleep() const { return m_acPreventSleep; }
+    void setACPreventSleep(bool prevent)
+    {
+        if (prevent == m_acPreventSleep)
+            return;
+        m_acPreventSleep = prevent;
+        m_service.send("setACPreventSleep", prevent);
+    }
+
+private:
+    base::dbus::Proxy m_service;
+    int m_batteryScreenOff;
+    int m_acScreenOff;
+    bool m_acPreventSleep;
+};
 
 std::vector<std::string> timeoutNames()
 {
@@ -92,19 +161,18 @@ public:
 
         // Display and sleep.
         Card* idle = content()->addChild<Card>(Card::Style::List);
-        m_batteryRow = idle->addChild<ListRow>(tr("Turn off display when inactive on battery"));
+        const std::vector<std::string> timeouts = timeoutNames();
+        m_batteryRow = idle->addChild<ComboRow>(tr("Turn off display when inactive on battery"));
         m_batteryRow->setName("power:batteryscreenoff");
-        m_batteryRow->setInteractive(false);
-        RowComboBox* batteryScreenOff = m_batteryRow->addContent<RowComboBox>(timeoutNames());
-        batteryScreenOff->setCurrentIndex(timeoutToIndex(m_settings.batteryScreenOff()));
-        batteryScreenOff->onActivated = [this](int index) { m_settings.setBatteryScreenOff(kTimeouts[index]); };
+        m_batteryRow->control()->setItems(timeouts);
+        m_batteryRow->control()->setCurrentIndex(timeoutToIndex(m_settings.batteryScreenOff()));
+        m_batteryRow->control()->onActivated = [this](int index) { m_settings.setBatteryScreenOff(kTimeouts[index]); };
 
-        m_acRow = idle->addChild<ListRow>();
+        m_acRow = idle->addChild<ComboRow>();
         m_acRow->setName("power:acscreenoff");
-        m_acRow->setInteractive(false);
-        RowComboBox* acScreenOff = m_acRow->addContent<RowComboBox>(timeoutNames());
-        acScreenOff->setCurrentIndex(timeoutToIndex(m_settings.acScreenOff()));
-        acScreenOff->onActivated = [this](int index) { m_settings.setACScreenOff(kTimeouts[index]); };
+        m_acRow->control()->setItems(timeouts);
+        m_acRow->control()->setCurrentIndex(timeoutToIndex(m_settings.acScreenOff()));
+        m_acRow->control()->onActivated = [this](int index) { m_settings.setACScreenOff(kTimeouts[index]); };
 
         m_preventSleep = idle->addChild<SwitchRow>();
         m_preventSleep->setName("power:preventsleep");
@@ -176,8 +244,8 @@ private:
     std::vector<ImageSelectionItem*> m_tiles;
     Footnote* m_description;
     Footnote* m_degraded;
-    ListRow* m_batteryRow;
-    ListRow* m_acRow;
+    ComboRow* m_batteryRow;
+    ComboRow* m_acRow;
     SwitchRow* m_preventSleep;
 };
 

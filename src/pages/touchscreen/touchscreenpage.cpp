@@ -21,46 +21,22 @@ namespace settings {
 
 namespace {
 
-// The compositor's org.cutefish.Touchscreen1 service: the touch screens by
-// name, and those turned off.
-class Touchscreen
-{
-public:
-    Touchscreen()
-        : m_service("org.cutefish.Touchscreen1")
-    {
-    }
-
-    bool isAvailable() const { return !devices().empty(); }
-    std::vector<std::string> devices() const { return m_service.stringListValue("devices"); }
-    bool isDeviceEnabled(const std::string& name) const
-    {
-        const std::vector<std::string> disabled = m_service.stringListValue("disabledDevices");
-        return std::find(disabled.begin(), disabled.end(), name) == disabled.end();
-    }
-    void setDeviceEnabled(const std::string& name, bool enabled) { m_service.call("setDeviceEnabled", name, enabled); }
-
-    base::Signal<>& changed() { return m_service.changed; }
-
-private:
-    CompositorService m_service;
-};
-
 class TouchscreenPage : public Page
 {
 public:
     explicit TouchscreenPage(SettingsWindow& window)
         : Page(window, tr("Touchscreen"))
+        , m_service("org.cutefish.Touchscreen1")
     {
         m_card = content()->addChild<Card>(Card::Style::List);
-        m_changed = m_touchscreen.changed().connect([this] { update(); });
+        m_changed = m_service.changed.connect([this] { update(); });
         update();
     }
 
 private:
     void update()
     {
-        const std::vector<std::string> devices = m_touchscreen.devices();
+        const std::vector<std::string> devices = m_service.stringListValue("devices");
         m_card->setVisible(!devices.empty());
         if (devices != m_devices) {
             while (!m_card->children().empty())
@@ -68,16 +44,17 @@ private:
             m_rows.clear();
             for (const std::string& name : devices) {
                 SwitchRow* row = m_card->addChild<SwitchRow>(name);
-                row->onToggled = [this, name](bool checked) { m_touchscreen.setDeviceEnabled(name, checked); };
+                row->onToggled = [this, name](bool checked) { m_service.call("setDeviceEnabled", name, checked); };
                 m_rows.push_back(row);
             }
             m_devices = devices;
         }
+        const std::vector<std::string> disabled = m_service.stringListValue("disabledDevices");
         for (size_t i = 0; i < m_rows.size(); ++i)
-            m_rows[i]->setChecked(m_touchscreen.isDeviceEnabled(m_devices[i]));
+            m_rows[i]->setChecked(std::find(disabled.begin(), disabled.end(), m_devices[i]) == disabled.end());
     }
 
-    Touchscreen m_touchscreen;
+    CompositorService m_service;
     base::Subscription m_changed;
     Card* m_card;
     std::vector<std::string> m_devices;
@@ -90,7 +67,8 @@ static const PageRegistration registration(
         "touchscreen",
         [](SettingsWindow& window) -> std::unique_ptr<Page> { return std::make_unique<TouchscreenPage>(window); },
         [](SettingsWindow&, AvailabilityCallback callback) {
-            return answerOnce(Touchscreen().isAvailable(), std::move(callback));
+            return answerOnce(!CompositorService("org.cutefish.Touchscreen1").stringListValue("devices").empty(),
+                              std::move(callback));
         });
 
 } // namespace settings

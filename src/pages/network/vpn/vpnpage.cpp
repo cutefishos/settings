@@ -18,12 +18,12 @@
 #include "widgets/iconbutton.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
+#include "widgets/sections.h"
 #include "window/page.h"
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
 using namespace cutefish::ui;
-using cutefish::i18n::format;
 using cutefish::i18n::tr;
 namespace nm = cutefish::networkmanager;
 
@@ -154,11 +154,7 @@ public:
             m_importChooser.open();
         };
         m_importChooser.setTitle(tr("Import VPN Configuration"));
-        // TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
-        m_importChooser.setFilters({FileChooser::Filter::fromNameFilter(format(tr("VPN configurations ({patterns})"),
-                                                                               {{"patterns", "*.ovpn *.conf *.pcf"}})),
-                                    // TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
-                                    FileChooser::Filter::fromNameFilter(tr("All files (*)"))});
+        m_importChooser.setFilters(vpnFileFilters("*.ovpn *.conf *.pcf"));
         m_importChooser.onAccepted = [this](const std::vector<std::string>& paths, const std::string&) {
             if (paths.empty())
                 return;
@@ -168,11 +164,8 @@ public:
             m_handler.importVpn(paths.front());
         };
 
-        m_note = content()->addChild<Label>();
+        m_note = content()->addChild<Footnote>();
         m_note->setName("vpn:note");
-        m_note->setWrap(true);
-        m_note->setLayoutHints(
-            {.fillWidth = true, .margins = {metrics::cardHorizontalPadding, 0, metrics::cardHorizontalPadding, 0}});
 
         m_subscriptions.push_back(m_handler.vpnAdded.connect([this](const std::string&) {
             m_importing = false;
@@ -191,13 +184,6 @@ public:
         update();
     }
 
-protected:
-    void layout() override
-    {
-        m_note->setColor(m_importError.empty() ? Theme::current().disabledText : accent::red);
-        Page::layout();
-    }
-
 private:
     void openDetails(const nm::NetworkItem& item)
     {
@@ -207,19 +193,10 @@ private:
 
     void update()
     {
-        const std::vector<nm::NetworkItem> items = m_list.rows(nm::ConnectionType::Vpn);
-        std::vector<std::string> keys;
-        for (const nm::NetworkItem& item : items)
-            keys.push_back(item.key);
-        const std::vector<VpnRow*> rows = m_rows->update(m_card, keys);
-        std::vector<View*> order;
-        for (size_t i = 0; i < rows.size(); ++i) {
-            rows[i]->setItem(items[i]);
-            order.push_back(rows[i]);
-        }
-        order.push_back(m_add);
-        order.push_back(m_import);
-        arrange(m_card, order);
+        m_rows->sync(
+                m_card, m_list.rows(nm::ConnectionType::Vpn),
+                [](const nm::NetworkItem& item) -> const std::string& { return item.key; },
+                [](VpnRow* row, const nm::NetworkItem& item) { row->setItem(item); }, {}, {m_add, m_import});
 
         m_add->setEnabled(!m_importing);
         m_import->setEnabled(!m_importing);
@@ -227,6 +204,7 @@ private:
         m_note->setText(!m_importError.empty() ? m_importError
                                                : tr("Import the configuration file your VPN provider gives you, such "
                                                     "as an OpenVPN .ovpn or a WireGuard .conf file."));
+        m_note->setColor(m_importError.empty() ? std::nullopt : std::optional<ColorRecipe>(accent::red));
         requestLayout();
     }
 
@@ -242,7 +220,7 @@ private:
     std::unique_ptr<KeyedRows<VpnRow>> m_rows;
     ListRow* m_add;
     ListRow* m_import;
-    Label* m_note;
+    Footnote* m_note;
 };
 
 } // namespace

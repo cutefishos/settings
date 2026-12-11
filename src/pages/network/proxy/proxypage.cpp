@@ -1,7 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
 // SPDX-License-Identifier: BSD-3-Clause
 
+#include <chrono>
+#include <filesystem>
+#include <string_view>
+
+#include "base/file_watcher.h"
 #include "base/i18n.h"
+#include "base/strings.h"
+#include "base/timer.h"
+#include "base/url.h"
 #include "pages/network/common/textchecks.h"
 #include "pages/network/proxy/proxysettings.h"
 #include "ui/button.h"
@@ -22,11 +30,40 @@
 #include "window/settingswindow.h"
 
 using namespace cutefish::ui;
+using namespace std::chrono_literals;
 using cutefish::i18n::tr;
 
 namespace settings::network {
 
 static constexpr double kPortWidth = 80;
+
+static std::string scriptPath(const ProxySettings& settings)
+{
+    const std::string& url = settings.autoconfigUrl;
+    return url.starts_with("file://") ? cutefish::base::url::percentDecoded(std::string_view(url).substr(7)) : url;
+}
+
+static std::string scriptUrl(const std::string& path)
+{
+    // The schema holds a URL; the file dialog hands over a local path.
+    return !path.empty() && path[0] == '/' ? "file://" + path : path;
+}
+
+static std::string portText(const ProxySettings::Server& server)
+{
+    return server.host.empty() || server.port <= 0 ? std::string() : std::to_string(server.port);
+}
+
+static int portValue(std::string_view text)
+{
+    const auto port = cutefish::base::strings::toNumber<int>(text);
+    return port && *port > 0 && *port < 65536 ? *port : 0;
+}
+
+static bool sameServer(const ProxySettings& settings)
+{
+    return !settings.http.host.empty() && settings.ftp == settings.http;
+}
 
 namespace {
 
@@ -53,14 +90,15 @@ class ProxyPage : public Page
 public:
     explicit ProxyPage(SettingsWindow& window)
         : Page(window, tr("Proxy"))
+        , m_settings(ProxySettings::load())
         , m_fileChooser(&window.window())
     {
         Card* modes = content()->addChild<Card>();
-        m_noProxy = addRadio(modes, tr("No proxy"), 0);
+        m_noProxy = addRadio(modes, tr("No proxy"), ProxySettings::None);
         m_noProxy->setName("proxy:none");
-        m_auto = addRadio(modes, tr("Use proxy auto configuration URL"), 1);
+        m_auto = addRadio(modes, tr("Use proxy auto configuration URL"), ProxySettings::Auto);
         m_auto->setVisible(false);
-        m_manual = addRadio(modes, tr("Use manually specified proxy configuration"), 2);
+        m_manual = addRadio(modes, tr("Use manually specified proxy configuration"), ProxySettings::Manual);
         m_manual->setName("proxy:manual");
 
         m_proxyItem = content()->addChild<Card>();
@@ -68,7 +106,7 @@ public:
 
         m_scriptRow = m_proxyItem->addChild<RowLayout>();
         m_scriptRow->setSpacing(metrics::controlSpacing);
-        m_script = m_scriptRow->addChild<TextField>(m_proxy.scriptProxy());
+        m_script = m_scriptRow->addChild<TextField>(scriptPath(m_settings));
         m_script->setName("proxy:script");
         m_script->setLayoutHints({.fillWidth = true});
         m_script->onTextEdited = [this] { markChanged(); };
@@ -78,22 +116,23 @@ public:
             if (paths.empty())
                 return;
             setField(m_script, paths.front());
-            m_proxy.setScriptProxy(paths.front());
+            m_settings.autoconfigUrl = scriptUrl(paths.front());
+            m_settings.save();
         };
 
         m_grid = m_proxyItem->addChild<GridLayout>(4);
         m_grid->setColumnSpacing(metrics::rowSpacing);
         m_grid->setRowSpacing(metrics::formRowSpacing);
         addLabel(tr("HTTP proxy"));
-        m_http = addHostField(m_proxy.httpProxy());
+        m_http = addHostField(m_settings.http.host);
         addLabel(tr("Port"));
         m_http->setName("proxy:http");
-        m_httpPort = addPortField(m_proxy.httpProxyPort());
+        m_httpPort = addPortField(portText(m_settings.http));
         m_httpPort->setName("proxy:httpPort");
         addSpacer();
         m_forFtp = m_grid->addChild<CheckBox>(tr("Also use this proxy for FTP"));
         m_forFtp->setLayoutHints({.fillWidth = true});
-        m_forFtp->setChecked(m_proxy.useSameProxy());
+        m_forFtp->setChecked(sameServer(m_settings));
         m_forFtp->onToggled = [this](bool) {
             mirrorFtp(true);
             markChanged();
@@ -101,16 +140,16 @@ public:
         addSpacer();
         addSpacer();
         addLabel(tr("FTP proxy"));
-        m_ftp = addHostField(m_proxy.ftpProxy());
+        m_ftp = addHostField(m_settings.ftp.host);
         addLabel(tr("Port"));
         m_ftp->setName("proxy:ftp");
-        m_ftpPort = addPortField(m_proxy.ftpProxyPort());
+        m_ftpPort = addPortField(portText(m_settings.ftp));
         m_ftpPort->setName("proxy:ftpPort");
         addLabel(tr("SOCKS proxy"));
-        m_socks = addHostField(m_proxy.socksProxy());
+        m_socks = addHostField(m_settings.socks.host);
         addLabel(tr("Port"));
         m_socks->setName("proxy:socks");
-        m_socksPort = addPortField(m_proxy.socksProxyPort());
+        m_socksPort = addPortField(portText(m_settings.socks));
         m_socksPort->setName("proxy:socksPort");
 
         m_divider = m_proxyItem->addChild<Divider>();
@@ -121,7 +160,14 @@ public:
         save->setName("proxy:save");
         save->onClicked = [this] { saveFields(); };
 
-        m_subscription = m_proxy.changed.connect([this](unsigned fields) { reload(fields); });
+        // gsettings replaces the file by rename; the directory is what is watched.
+        m_reloadTimer.setSingleShot(true);
+        m_reloadTimer.onTimeout = [this] { reload(); };
+        const std::string path = gsettings::path();
+        std::error_code error;
+        std::filesystem::create_directories(std::filesystem::path(path).parent_path(), error);
+        m_watch = cutefish::base::FileWatch::file(path, [this] { m_reloadTimer.start(100ms); });
+
         mirrorFtp(false);
         // Filling the fields is no change to save.
         m_needSave = false;
@@ -129,17 +175,18 @@ public:
     }
 
 private:
-    RadioButton* addRadio(Card* card, const char* text, int flag)
+    RadioButton* addRadio(Card* card, const char* text, ProxySettings::Mode mode)
     {
         RadioButton* radio = card->addChild<RadioButton>(text);
         // The circle, not the button's padding, starts on the text column.
         radio->setPadding({0, 4, 0, 4});
         radio->setGroup(&m_modes);
-        radio->setChecked(m_proxy.flag() == flag);
-        radio->onToggled = [this, flag](bool checked) {
-            if (!checked)
+        radio->setChecked(m_settings.mode == mode);
+        radio->onToggled = [this, mode](bool checked) {
+            if (!checked || m_settings.mode == mode)
                 return;
-            m_proxy.setFlag(flag);
+            m_settings.mode = mode;
+            m_settings.save();
             update();
         };
         return radio;
@@ -190,7 +237,7 @@ private:
             setField(m_ftp, m_http->text());
             setField(m_ftpPort, m_httpPort->text());
         } else if (toggled) {
-            setField(m_ftp, m_proxy.ftpProxy());
+            setField(m_ftp, m_settings.ftp.host);
         }
     }
 
@@ -209,35 +256,35 @@ private:
         update();
     }
 
-    void reload(unsigned fields)
+    void reload()
     {
-        // The page's own values coming back while it saves them.
-        if (m_saving)
+        const ProxySettings previous = m_settings;
+        m_settings = ProxySettings::load();
+        if (m_settings == previous)
             return;
-        if (fields & NetworkProxy::FlagField) {
-            const int flag = m_proxy.flag();
-            m_noProxy->setChecked(flag == 0);
-            m_auto->setChecked(flag == 1);
-            m_manual->setChecked(flag == 2);
+
+        if (m_settings.mode != previous.mode) {
+            m_noProxy->setChecked(m_settings.mode == ProxySettings::None);
+            m_auto->setChecked(m_settings.mode == ProxySettings::Auto);
+            m_manual->setChecked(m_settings.mode == ProxySettings::Manual);
         }
-        if (fields & NetworkProxy::ScriptField)
-            setField(m_script, m_proxy.scriptProxy());
-        if (fields & NetworkProxy::HttpField)
-            setField(m_http, m_proxy.httpProxy());
-        if (fields & NetworkProxy::HttpPortField)
-            setField(m_httpPort, m_proxy.httpProxyPort());
-        if (fields & NetworkProxy::UseSameProxyField)
-            m_forFtp->setChecked(m_proxy.useSameProxy());
+        if (m_settings.autoconfigUrl != previous.autoconfigUrl)
+            setField(m_script, scriptPath(m_settings));
+        if (m_settings.http.host != previous.http.host)
+            setField(m_http, m_settings.http.host);
+        if (m_settings.http != previous.http)
+            setField(m_httpPort, portText(m_settings.http));
+        m_forFtp->setChecked(sameServer(m_settings));
         if (!m_forFtp->isChecked()) {
-            if (fields & NetworkProxy::FtpField)
-                setField(m_ftp, m_proxy.ftpProxy());
-            if (fields & NetworkProxy::FtpPortField)
-                setField(m_ftpPort, m_proxy.ftpProxyPort());
+            if (m_settings.ftp.host != previous.ftp.host)
+                setField(m_ftp, m_settings.ftp.host);
+            if (m_settings.ftp != previous.ftp)
+                setField(m_ftpPort, portText(m_settings.ftp));
         }
-        if (fields & NetworkProxy::SocksField)
-            setField(m_socks, m_proxy.socksProxy());
-        if (fields & NetworkProxy::SocksPortField)
-            setField(m_socksPort, m_proxy.socksProxyPort());
+        if (m_settings.socks.host != previous.socks.host)
+            setField(m_socks, m_settings.socks.host);
+        if (m_settings.socks != previous.socks)
+            setField(m_socksPort, portText(m_settings.socks));
         mirrorFtp(false);
         update();
     }
@@ -245,16 +292,13 @@ private:
     void saveFields()
     {
         m_needSave = false;
-        m_saving = true;
-        m_proxy.setScriptProxy(m_script->text());
-        m_proxy.setHttpProxy(m_http->text());
-        m_proxy.setHttpProxyPort(m_httpPort->text());
-        m_proxy.setUseSameProxy(m_forFtp->isChecked());
-        m_proxy.setFtpProxy(m_ftp->text());
-        m_proxy.setFtpProxyPort(m_ftpPort->text());
-        m_proxy.setSocksProxy(m_socks->text());
-        m_proxy.setSocksProxyPort(m_socksPort->text());
-        m_saving = false;
+        m_settings.autoconfigUrl = scriptUrl(m_script->text());
+        m_settings.http = {m_http->text(), portValue(m_httpPort->text())};
+        // The page has no HTTPS field; HTTPS goes through the HTTP proxy.
+        m_settings.https = m_settings.http;
+        m_settings.ftp = {m_ftp->text(), portValue(m_ftpPort->text())};
+        m_settings.socks = {m_socks->text(), portValue(m_socksPort->text())};
+        m_settings.save();
         update();
     }
 
@@ -268,12 +312,12 @@ private:
         requestLayout();
     }
 
-    NetworkProxy m_proxy;
+    ProxySettings m_settings;
+    cutefish::base::FileWatch m_watch;
+    cutefish::base::Timer m_reloadTimer;
     FileChooser m_fileChooser;
-    cutefish::base::Subscription m_subscription;
     ButtonGroup m_modes;
     bool m_needSave = false;
-    bool m_saving = false;
     RadioButton* m_noProxy;
     RadioButton* m_auto;
     RadioButton* m_manual;

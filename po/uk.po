@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-11-23 18:28+0800\n"
+"POT-Creation-Date: 2026-12-05 09:13+0800\n"
 "PO-Revision-Date: 2026-11-29 12:00+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -161,9 +161,16 @@ msgstr "Видалити цього користувача"
 msgid "Delete user “{name}”? Their home directory and its contents will be permanently deleted. This cannot be undone."
 msgstr "Видалити користувача «{name}»? Його домашню теку та її вміст буде остаточно видалено. Цю дію неможливо скасувати."
 
-#: src/pages/accounts/accountspage.cpp src/pages/datetime/timezonedialog.cpp
+#: src/pages/accounts/accountspage.cpp src/pages/accounts/picturedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
+#: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/language/addlanguagedialog.cpp
+#: src/pages/language/chooseregiondialog.cpp
+#: src/pages/network/common/ipsettingsview.cpp
 #: src/pages/network/hotspot/hotspotpage.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/network/wlan/newnetworkdialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 #: src/pages/shortcuts/shortcutspage.cpp
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -208,6 +215,14 @@ msgstr "Тип облікового запису"
 #: src/pages/accounts/userdetailsdialog.cpp
 msgid "Change password…"
 msgstr "Змінити пароль…"
+
+#: src/pages/accounts/userdetailsdialog.cpp
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+#: src/pages/fingerprint/enrolldialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Done"
+msgstr "Готово"
 
 #: src/pages/accounts/userdetailsdialog.cpp src/pages/accounts/userdialogs.cpp
 msgid "Standard"
@@ -1085,10 +1100,6 @@ msgid "Add Fingerprint"
 msgstr "Додати відбиток пальця"
 
 #: src/pages/fingerprint/enrolldialog.cpp
-msgid "Done"
-msgstr "Готово"
-
-#: src/pages/fingerprint/enrolldialog.cpp
 msgid "Fingerprint added"
 msgstr "Відбиток пальця додано"
 
@@ -1467,6 +1478,10 @@ msgid "Menu Bar"
 msgstr "Рядок меню"
 
 #: src/pages/menubar/menubarpage.cpp
+msgid "Show menu bar background"
+msgstr "Показувати тло рядка меню"
+
+#: src/pages/menubar/menubarpage.cpp
 msgid "Menu Bar Controls"
 msgstr "Елементи керування в рядку меню"
 
@@ -1499,6 +1514,10 @@ msgid "IP Settings"
 msgstr "Налаштування IP"
 
 #: src/pages/network/common/detailsdialog.cpp
+msgid "Wi-Fi type"
+msgstr "Тип Wi-Fi"
+
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
 msgid "Security"
 msgstr "Безпека"
@@ -1506,10 +1525,6 @@ msgstr "Безпека"
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Signal"
 msgstr "Сигнал"
-
-#: src/pages/network/common/detailsdialog.cpp
-msgid "Wi-Fi type"
-msgstr "Тип Wi-Fi"
 
 #: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/vpn/vpndialogs.cpp

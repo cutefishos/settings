@@ -4,10 +4,6 @@
 #pragma once
 
 #include <functional>
-#include <map>
-#include <memory>
-#include <string>
-#include <vector>
 
 #include "cutefish/networkmanager/handler.h"
 #include "pages/network/vpn/vpnformmodel.h"
@@ -25,8 +21,7 @@ class SwitchRow;
 
 namespace settings::network {
 
-class PluginForm;
-class WireGuardEditor;
+class VpnKindEditor;
 
 // What a VPN profile is made of, for the Add VPN and details dialogs: its
 // name, the fields of its kind, and who may use it, filled from and typed
@@ -42,7 +37,6 @@ public:
     cutefish::networkmanager::VpnValues collect() const;
     void focusFirst();
 
-    const VpnFormModel& model() const { return m_model; }
     const cutefish::networkmanager::VpnForm& form() const { return m_model.form(); }
     bool installed() const { return m_model.installed(); }
     bool complete() const;
@@ -60,8 +54,7 @@ private:
     // The name, then the first rows of the profile's kind.
     Card* m_basic;
     cutefish::ui::TextField* m_name;
-    PluginForm* m_plugin = nullptr;
-    WireGuardEditor* m_wireGuard = nullptr;
+    VpnKindEditor* m_kindEditor = nullptr;
     Card* m_switches;
     SwitchRow* m_shared;
     SwitchRow* m_ownNetworkOnly;

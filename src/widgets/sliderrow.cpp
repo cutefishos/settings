@@ -48,6 +48,8 @@ public:
             // Sized to their text, which rounding must not cut.
             label->setElide(Label::Elide::None);
         }
+        m_left->setColor(ColorId::DisabledText);
+        m_right->setColor(ColorId::DisabledText);
         m_leftReference->setVisible(false);
         m_rightReference->setVisible(false);
     }
@@ -68,9 +70,6 @@ public:
 protected:
     void layout() override
     {
-        const Color color = Theme::current().disabledText;
-        m_left->setColor(color);
-        m_right->setColor(color);
         const SizeF left = m_left->sizeHint();
         const SizeF right = m_right->sizeHint();
         const double top = kTickHeight + metrics::xxs;
@@ -270,12 +269,6 @@ void SliderRow::setRange(double from, double to)
 void SliderRow::setStepSize(double step)
 {
     m_controls->slider()->setStepSize(step);
-    requestLayout();
-}
-
-void SliderRow::setStepped(bool stepped)
-{
-    m_controls->slider()->setStepped(stepped);
     requestLayout();
 }
 

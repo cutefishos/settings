@@ -7,10 +7,6 @@
 #include <string>
 #include <vector>
 
-#include "base/file_watcher.h"
-#include "base/signal.h"
-#include "base/timer.h"
-
 namespace settings::network {
 
 // Line-preserving access to INI-style files that several programs share, such
@@ -80,63 +76,6 @@ struct ProxySettings
     void save() const;
 
     bool operator==(const ProxySettings&) const = default;
-};
-
-// The proxy page's view of the settings: edits are written at once, as one
-// write per batch, and changes other programs make are followed while the
-// page is open.
-class NetworkProxy
-{
-public:
-    enum Field : unsigned {
-        FlagField = 1 << 0,
-        ScriptField = 1 << 1,
-        HttpField = 1 << 2,
-        HttpPortField = 1 << 3,
-        FtpField = 1 << 4,
-        FtpPortField = 1 << 5,
-        SocksField = 1 << 6,
-        SocksPortField = 1 << 7,
-        UseSameProxyField = 1 << 8,
-    };
-
-    NetworkProxy();
-    ~NetworkProxy();
-
-    // 0 none, 1 automatic, 2 manual.
-    int flag() const;
-    void setFlag(int flag);
-    bool useSameProxy() const { return m_useSameProxy; }
-    void setUseSameProxy(bool enabled);
-    std::string scriptProxy() const;
-    void setScriptProxy(const std::string& path);
-    std::string httpProxy() const { return m_settings.http.host; }
-    void setHttpProxy(const std::string& host);
-    std::string httpProxyPort() const;
-    void setHttpProxyPort(const std::string& port);
-    std::string ftpProxy() const { return m_settings.ftp.host; }
-    void setFtpProxy(const std::string& host);
-    std::string ftpProxyPort() const;
-    void setFtpProxyPort(const std::string& port);
-    std::string socksProxy() const { return m_settings.socks.host; }
-    void setSocksProxy(const std::string& host);
-    std::string socksProxyPort() const;
-    void setSocksProxyPort(const std::string& port);
-
-    // The fields whose values changed, as Field bits.
-    cutefish::base::Signal<unsigned> changed;
-
-private:
-    void watch();
-    void reload();
-    void scheduleSave();
-
-    ProxySettings m_settings;
-    bool m_useSameProxy = false;
-    cutefish::base::FileWatch m_watch;
-    cutefish::base::Timer m_reloadTimer;
-    // The page sets every field in a row on Save; one write covers them all.
-    cutefish::base::Timer m_saveTimer;
 };
 
 } // namespace settings::network

@@ -170,46 +170,54 @@ std::string ShortcutsModel::keyDisplay(const std::string& keyName, const std::st
 {
     if (keyName == "Super_L" || keyName == "Super_R")
         return m_commandKeys ? trc("key", "Command") : trc("key", "Meta");
-    const std::map<std::string, std::string> names = {
-            {"Up", "↑"},
-            {"Down", "↓"},
-            {"Left", "←"},
-            {"Right", "→"},
-            {"Escape", trc("key", "Esc")},
-            {"Return", trc("key", "Enter")},
-            {"KP_Enter", trc("key", "Enter")},
-            {"space", trc("key", "Space")},
-            {"BackSpace", trc("key", "Backspace")},
-            {"Delete", trc("key", "Delete")},
-            {"Insert", trc("key", "Insert")},
-            {"Home", trc("key", "Home")},
-            {"End", trc("key", "End")},
-            {"Prior", trc("key", "Page Up")},
-            {"Next", trc("key", "Page Down")},
-            {"Print", trc("key", "Print Screen")},
-            {"Tab", trc("key", "Tab")},
-            {"Menu", trc("key", "Menu")},
-            {"XF86AudioRaiseVolume", trc("key", "Volume Up")},
-            {"XF86AudioLowerVolume", trc("key", "Volume Down")},
-            {"XF86AudioMute", trc("key", "Mute")},
-            {"XF86MonBrightnessUp", trc("key", "Brightness Up")},
-            {"XF86MonBrightnessDown", trc("key", "Brightness Down")},
-            {"XF86AudioPlay", trc("key", "Play/Pause")},
-            {"XF86AudioPause", trc("key", "Pause")},
-            {"XF86AudioNext", trc("key", "Next Track")},
-            {"XF86AudioPrev", trc("key", "Previous Track")},
-            {"XF86AudioStop", trc("key", "Stop")},
-            {"XF86Calculator", trc("key", "Calculator")},
-            {"XF86Explorer", trc("key", "File Manager")},
-            {"XF86Search", trc("key", "Search")},
-            {"XF86HomePage", trc("key", "Home Page")},
-            {"XF86Mail", trc("key", "Mail")},
-    };
     if (!keyText.empty())
         return keyText;
-    const auto it = names.find(keyName);
-    if (it != names.end())
-        return it->second;
+
+    struct KeyDisplay
+    {
+        const char* name;
+        const char* label;
+        bool translate;
+    };
+    static constexpr KeyDisplay kKeyNames[] = {
+            {"Up", "↑", false},
+            {"Down", "↓", false},
+            {"Left", "←", false},
+            {"Right", "→", false},
+            {"Escape", "Esc", true},
+            {"Return", "Enter", true},
+            {"KP_Enter", "Enter", true},
+            {"space", "Space", true},
+            {"BackSpace", "Backspace", true},
+            {"Delete", "Delete", true},
+            {"Insert", "Insert", true},
+            {"Home", "Home", true},
+            {"End", "End", true},
+            {"Prior", "Page Up", true},
+            {"Next", "Page Down", true},
+            {"Print", "Print Screen", true},
+            {"Tab", "Tab", true},
+            {"Menu", "Menu", true},
+            {"XF86AudioRaiseVolume", "Volume Up", true},
+            {"XF86AudioLowerVolume", "Volume Down", true},
+            {"XF86AudioMute", "Mute", true},
+            {"XF86MonBrightnessUp", "Brightness Up", true},
+            {"XF86MonBrightnessDown", "Brightness Down", true},
+            {"XF86AudioPlay", "Play/Pause", true},
+            {"XF86AudioPause", "Pause", true},
+            {"XF86AudioNext", "Next Track", true},
+            {"XF86AudioPrev", "Previous Track", true},
+            {"XF86AudioStop", "Stop", true},
+            {"XF86Calculator", "Calculator", true},
+            {"XF86Explorer", "File Manager", true},
+            {"XF86Search", "Search", true},
+            {"XF86HomePage", "Home Page", true},
+            {"XF86Mail", "Mail", true},
+    };
+    for (const KeyDisplay& entry : kKeyNames) {
+        if (keyName == entry.name)
+            return entry.translate ? trc("key", entry.label) : entry.label;
+    }
     return keyName;
 }
 

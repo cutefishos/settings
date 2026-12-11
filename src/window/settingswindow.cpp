@@ -67,10 +67,8 @@ public:
     {
         m_row = addChild<RowLayout>();
         navigation = m_row->addChild<NavigationButtons>();
-        back = navigation->back();
-        back->setName("window:back");
-        forward = navigation->forward();
-        forward->setName("window:forward");
+        navigation->back()->setName("window:back");
+        navigation->forward()->setName("window:forward");
         title = m_row->addChild<Label>();
         title->setName("window:title");
         title->setFontSize(metrics::points(metrics::headerTitlePointSize));
@@ -78,8 +76,6 @@ public:
     }
 
     NavigationButtons* navigation;
-    HeaderButton* back;
-    HeaderButton* forward;
     Label* title;
 
 protected:
@@ -237,16 +233,12 @@ SettingsWindow::SettingsWindow()
     m_window->setRestoresSize("main");
     auto root = std::make_unique<SettingsRoot>(*this);
     m_root = root.get();
-    m_sidebar = m_root->sidebar;
-    m_back = m_root->bar->back;
-    m_forward = m_root->bar->forward;
-    m_title = m_root->bar->title;
     m_window->setContentView(std::move(root));
     m_root->onLayout = [this] { updateBackground(); };
 
-    m_back->onClicked = [this] { goBack(); };
-    m_forward->onClicked = [this] { goForward(); };
-    m_sidebar->onActivated = [this](const std::string& page, const std::string& rootPage) {
+    m_root->bar->navigation->back()->onClicked = [this] { goBack(); };
+    m_root->bar->navigation->forward()->onClicked = [this] { goForward(); };
+    m_root->sidebar->onActivated = [this](const std::string& page, const std::string& rootPage) {
         m_pendingPage.clear();
         navigate(page, rootPage);
     };
@@ -254,7 +246,7 @@ SettingsWindow::SettingsWindow()
     m_window->addShortcut(AltModifier, key::Right, [this] { goForward(); });
     m_window->addShortcut(NoModifier, kBackKey, [this] { goBack(); });
     m_window->addShortcut(NoModifier, kForwardKey, [this] { goForward(); });
-    m_window->addShortcut(ControlModifier, key::letter('f'), [this] { m_sidebar->focusSearch(); });
+    m_window->addShortcut(ControlModifier, key::letter('f'), [this] { m_root->sidebar->focusSearch(); });
     m_window->onStatesChanged = [this] {
         updateBackground();
         m_root->requestLayout();
@@ -268,7 +260,7 @@ SettingsWindow::SettingsWindow()
         activeChanged.emit();
     };
     // A press anywhere outside the search field takes the focus off it.
-    m_window->onPointerPressed = [this](PointF position, MouseButton) { m_sidebar->releaseSearch(position); };
+    m_window->onPointerPressed = [this](PointF position, MouseButton) { m_root->sidebar->releaseSearch(position); };
     m_languageChanged = Application::instance()->languageChanged.connect([this] { retranslate(); });
 
     for (const PageInfo& page : pages()) {
@@ -283,7 +275,7 @@ SettingsWindow::SettingsWindow()
             const PageInfo* info = findPage(id);
             std::erase(m_unanswered, id);
             setAvailable(*info, available);
-            if (!m_revealed && isReady())
+            if (!m_revealed && m_unanswered.empty())
                 reveal();
         }));
     }
@@ -308,11 +300,6 @@ bool SettingsWindow::isActive() const
     return m_window->isActive();
 }
 
-bool SettingsWindow::isReady() const
-{
-    return m_unanswered.empty();
-}
-
 void SettingsWindow::reveal()
 {
     if (m_revealed)
@@ -326,7 +313,7 @@ void SettingsWindow::reveal()
 void SettingsWindow::setAvailable(const PageInfo& page, bool available)
 {
     if (page.group == 0) {
-        m_sidebar->setSubPageAvailable(page.id, available);
+        m_root->sidebar->setSubPageAvailable(page.id, available);
         subPageAvailabilityChanged.emit();
         return;
     }
@@ -354,12 +341,12 @@ void SettingsWindow::updateSidebar()
         if (page.group != 0 && std::find(m_available.begin(), m_available.end(), page.id) != m_available.end())
             entries.push_back(&page);
     }
-    m_sidebar->setEntries(std::move(entries));
+    m_root->sidebar->setEntries(std::move(entries));
 }
 
 bool SettingsWindow::isInSidebar(const std::string& id) const
 {
-    const auto& entries = m_sidebar->entries();
+    const auto& entries = m_root->sidebar->entries();
     return std::any_of(entries.begin(), entries.end(), [&id](const PageInfo* page) { return page->id == id; });
 }
 
@@ -401,14 +388,14 @@ void SettingsWindow::showHistoryEntry(int index)
     page->setName("page:" + entry.page);
     m_page = page.get();
     m_root->setPage(std::move(page));
-    m_sidebar->setCurrent(entry.page, entry.rootPage);
+    m_root->sidebar->setCurrent(entry.page, entry.rootPage);
     updateHeader();
 }
 
 void SettingsWindow::retranslate()
 {
     m_window->setTitle(tr("Settings"));
-    m_sidebar->retranslate();
+    m_root->sidebar->retranslate();
     if (m_historyIndex >= 0)
         showHistoryEntry(m_historyIndex);
     else
@@ -417,9 +404,9 @@ void SettingsWindow::retranslate()
 
 void SettingsWindow::updateHeader()
 {
-    m_back->setEnabled(canGoBack());
-    m_forward->setEnabled(canGoForward());
-    m_title->setText(m_page ? m_page->title() : std::string());
+    m_root->bar->navigation->back()->setEnabled(canGoBack());
+    m_root->bar->navigation->forward()->setEnabled(canGoForward());
+    m_root->bar->title->setText(m_page ? m_page->title() : std::string());
 }
 
 void SettingsWindow::updateBackground()
@@ -432,7 +419,7 @@ void SettingsWindow::updateBackground()
     if (m_root->backdrop)
         m_root->backdrop->setBaseColor(theme.background);
     const SizeF size = m_window->size();
-    const double left = m_sidebar->geometry().width > 0 ? m_sidebar->geometry().width : m_root->sidebarWidth;
+    const double left = m_root->sidebar->geometry().width > 0 ? m_root->sidebar->geometry().width : m_root->sidebarWidth;
     const double radius = theme.windowRadius;
     // Extend past the sidebar divider by the corner radius so the opaque
     // content pane hides the right rounded corners cleanly.
@@ -441,7 +428,7 @@ void SettingsWindow::updateBackground()
 
 void SettingsWindow::switchToIndex(int index)
 {
-    const auto& entries = m_sidebar->entries();
+    const auto& entries = m_root->sidebar->entries();
     if (index < 0 || index >= int(entries.size()))
         return;
     m_pendingPage.clear();
@@ -488,7 +475,7 @@ std::string SettingsWindow::takePendingWifiJoin()
 
 bool SettingsWindow::isSubPageAvailable(const std::string& id) const
 {
-    return m_sidebar->isSubPageAvailable(id);
+    return m_root->sidebar->isSubPageAvailable(id);
 }
 
 void SettingsWindow::pushPage(const std::string& id)

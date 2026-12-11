@@ -7,13 +7,7 @@
 
 #include "ui/view.h"
 
-namespace cutefish::ui {
-class Icon;
-}
-
 namespace settings {
-
-class Picture;
 
 // The sidebar's tile: a coloured rounded square with a white glyph, for the
 // sidebar and a list row's leading slot. The glyph is one of settings'
@@ -23,8 +17,6 @@ class RowIcon : public cutefish::ui::View
 public:
     RowIcon(std::string glyph, cutefish::ui::Color tint);
 
-    void set(std::string glyph, cutefish::ui::Color tint);
-
     cutefish::ui::SizeF sizeHint() const override { return {24, 24}; }
 
 protected:
@@ -33,8 +25,7 @@ protected:
 
 private:
     cutefish::ui::Color m_tint;
-    Picture* m_picture;
-    cutefish::ui::Icon* m_glyph;
+    cutefish::ui::View* m_glyph;
 };
 
 } // namespace settings

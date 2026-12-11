@@ -3,8 +3,14 @@
 
 #pragma once
 
-#include "ui/painter.h"
+#include <string>
+
 #include "ui/cell_layout.h"
+#include "ui/painter.h"
+
+namespace cutefish::ui {
+class Label;
+}
 
 namespace settings {
 
@@ -26,12 +32,17 @@ protected:
     void paint(cutefish::ui::Painter& painter) override;
 };
 
-
-// Kept for pages written before the toolkit had it; new code calls
-// cutefish::ui::themeCorners().
-inline cutefish::ui::Corners panelCorners()
+// A padded card holding wrapped secondary text.
+class NoteCard : public Card
 {
-    return cutefish::ui::themeCorners();
-}
+public:
+    explicit NoteCard(std::string text = {});
+
+    cutefish::ui::Label* label() const { return m_label; }
+    void setText(std::string text);
+
+private:
+    cutefish::ui::Label* m_label;
+};
 
 } // namespace settings

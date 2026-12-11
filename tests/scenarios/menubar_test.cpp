@@ -69,3 +69,32 @@ TEST(MenuBarPage, AClickOnAnAvailableRowTellsTheMenuBar)
     ASSERT_EQ(fake.calls.size(), 1u);
     EXPECT_EQ(fake.calls[0].first, "sound");
 }
+
+TEST(MenuBarPage, TheBackgroundSwitchTellsTheMenuBar)
+{
+    if (!settings::testing::hasSessionBus())
+        GTEST_SKIP() << "no session bus";
+    std::mutex mutex;
+    std::vector<bool> calls;
+    ServiceThread service("org.cutefish.MenuBar", [&](dbus::Connection& bus) {
+        auto object = std::make_shared<dbus::Object>(&bus, "/MenuBar", "org.cutefish.MenuBar");
+        object->addMethod("setBackgroundShown", [&](bool shown) {
+            std::lock_guard guard(mutex);
+            calls.push_back(shown);
+        });
+        object->publish();
+        return object;
+    });
+    ASSERT_TRUE(service.start());
+
+    Scenario scenario("menubar");
+    TestDriver& driver = scenario.driver;
+    ASSERT_TRUE(driver.shows("menubar:background"));
+    driver.click("menubar:backgroundSwitch");
+    ASSERT_TRUE(TestDriver::waitFor([&] {
+        std::lock_guard guard(mutex);
+        return !calls.empty();
+    }));
+    std::lock_guard guard(mutex);
+    EXPECT_EQ(calls.size(), 1u);
+}

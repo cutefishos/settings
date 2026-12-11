@@ -4,6 +4,7 @@
 #include "base/i18n.h"
 #include "cutefish/networkmanager/connections.h"
 #include "cutefish/networkmanager/handler.h"
+#include "pages/network/common/availability.h"
 #include "pages/network/common/detailsdialog.h"
 #include "pages/network/common/networklist.h"
 #include "pages/network/common/rows.h"
@@ -124,18 +125,15 @@ private:
         m_card->setVisible(mock || m_enabled.isWiredAvailable());
         m_switch->setChecked(mock || m_enabled.isWiredEnabled());
 
-        const std::vector<nm::NetworkItem> items = m_list.rows(nm::ConnectionType::Wired);
-        std::vector<std::string> keys;
-        for (const nm::NetworkItem& item : items)
-            keys.push_back(item.key);
-        const std::vector<WiredRow*> rows = m_rows->update(m_card, keys);
-        std::vector<View*> order{m_switch};
-        for (size_t i = 0; i < rows.size(); ++i) {
-            rows[i]->setItem(items[i]);
-            rows[i]->setVisible(mock || m_enabled.isWiredEnabled());
-            order.push_back(rows[i]);
-        }
-        arrange(m_card, order);
+        const bool showRows = mock || m_enabled.isWiredEnabled();
+        m_rows->sync(
+                m_card, m_list.rows(nm::ConnectionType::Wired),
+                [](const nm::NetworkItem& item) -> const std::string& { return item.key; },
+                [showRows](WiredRow* row, const nm::NetworkItem& item) {
+                    row->setItem(item);
+                    row->setVisible(showRows);
+                },
+                {m_switch});
         requestLayout();
     }
 
@@ -149,47 +147,30 @@ private:
     std::unique_ptr<KeyedRows<WiredRow>> m_rows;
 };
 
-// The Ethernet page lists only connections on a present wired device;
-// without one it would be blank.
-class WiredConnectionsWatch : public AvailabilityWatch
-{
-public:
-    explicit WiredConnectionsWatch(AvailabilityCallback callback)
-        : m_callback(std::move(callback))
-    {
-        m_subscriptions.push_back(m_list.changed.connect([this] { report(); }));
-        m_subscriptions.push_back(m_enabled.changed.connect([this] { report(); }));
-        report();
-    }
-
-private:
-    void report()
-    {
-        // Known only once NetworkManager has been read.
-        if (!m_list.isMock() && !m_enabled.isReady())
-            return;
-        const bool available = !m_list.rows(nm::ConnectionType::Wired).empty();
-        if (m_reported && available == m_available)
-            return;
-        m_reported = true;
-        m_available = available;
-        m_callback(available);
-    }
-
-    NetworkList m_list;
-    nm::EnabledConnections m_enabled;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
-    AvailabilityCallback m_callback;
-    bool m_reported = false;
-    bool m_available = false;
-};
-
 } // namespace
 
 static const PageRegistration registration(
     "ethernet", [](SettingsWindow& window) -> std::unique_ptr<Page> { return std::make_unique<EthernetPage>(window); },
     [](SettingsWindow&, AvailabilityCallback callback) -> std::unique_ptr<AvailabilityWatch> {
-        return std::make_unique<WiredConnectionsWatch>(std::move(callback));
+        // The Ethernet page lists only connections on a present wired device;
+        // without one it would be blank.
+        struct State
+        {
+            NetworkList list;
+            nm::EnabledConnections enabled;
+        };
+        return makeAvailabilityWatch<State>(
+                std::move(callback),
+                [](const State& state) -> std::optional<bool> {
+                    // Known only once NetworkManager has been read.
+                    if (!state.list.isMock() && !state.enabled.isReady())
+                        return std::nullopt;
+                    return !state.list.rows(nm::ConnectionType::Wired).empty();
+                },
+                [](State& state, std::function<void()> report, auto& subscriptions) {
+                    subscriptions.push_back(state.list.changed.connect(report));
+                    subscriptions.push_back(state.enabled.changed.connect(std::move(report)));
+                });
     });
 
 } // namespace settings::network

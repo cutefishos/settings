@@ -42,20 +42,6 @@ namespace settings {
 
 namespace {
 
-// A label in the theme's secondary text colour.
-class SecondaryLabel : public Label
-{
-public:
-    using Label::Label;
-
-protected:
-    void layout() override
-    {
-        setColor(Theme::current().disabledText);
-        Label::layout();
-    }
-};
-
 // The icon of the application a package installs, when an entry is named
 // after the package or names it as its icon or program; a package's icon
 // otherwise.

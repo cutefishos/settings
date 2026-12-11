@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-11-23 18:28+0800\n"
+"POT-Creation-Date: 2026-12-05 09:13+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -162,9 +162,16 @@ msgstr ""
 msgid "Delete user “{name}”? Their home directory and its contents will be permanently deleted. This cannot be undone."
 msgstr ""
 
-#: src/pages/accounts/accountspage.cpp src/pages/datetime/timezonedialog.cpp
+#: src/pages/accounts/accountspage.cpp src/pages/accounts/picturedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
+#: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/language/addlanguagedialog.cpp
+#: src/pages/language/chooseregiondialog.cpp
+#: src/pages/network/common/ipsettingsview.cpp
 #: src/pages/network/hotspot/hotspotpage.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/network/wlan/newnetworkdialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 #: src/pages/shortcuts/shortcutspage.cpp
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -208,6 +215,14 @@ msgstr ""
 
 #: src/pages/accounts/userdetailsdialog.cpp
 msgid "Change password…"
+msgstr ""
+
+#: src/pages/accounts/userdetailsdialog.cpp
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+#: src/pages/fingerprint/enrolldialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Done"
 msgstr ""
 
 #: src/pages/accounts/userdetailsdialog.cpp src/pages/accounts/userdialogs.cpp
@@ -1081,10 +1096,6 @@ msgid "Add Fingerprint"
 msgstr ""
 
 #: src/pages/fingerprint/enrolldialog.cpp
-msgid "Done"
-msgstr ""
-
-#: src/pages/fingerprint/enrolldialog.cpp
 msgid "Fingerprint added"
 msgstr ""
 
@@ -1463,6 +1474,10 @@ msgid "Menu Bar"
 msgstr ""
 
 #: src/pages/menubar/menubarpage.cpp
+msgid "Show menu bar background"
+msgstr ""
+
+#: src/pages/menubar/menubarpage.cpp
 msgid "Menu Bar Controls"
 msgstr ""
 
@@ -1495,16 +1510,16 @@ msgid "IP Settings"
 msgstr ""
 
 #: src/pages/network/common/detailsdialog.cpp
+msgid "Wi-Fi type"
+msgstr ""
+
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
 msgid "Security"
 msgstr ""
 
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Signal"
-msgstr ""
-
-#: src/pages/network/common/detailsdialog.cpp
-msgid "Wi-Fi type"
 msgstr ""
 
 #: src/pages/network/common/detailsdialog.cpp

@@ -10,21 +10,24 @@
 #include "cutefish/networkmanager/connections.h"
 #include "cutefish/networkmanager/handler.h"
 #include "cutefish/networkmanager/hotspot.h"
+#include "pages/network/common/availability.h"
 #include "pages/network/common/detailsdialog.h"
 #include "pages/network/common/networklist.h"
 #include "pages/network/common/rows.h"
 #include "pages/network/wlan/newnetworkdialog.h"
+#include "ui/cell_layout.h"
 #include "ui/icon.h"
 #include "ui/label.h"
 #include "ui/layout.h"
-#include "ui/cell_layout.h"
+#include "ui/progress_bar.h"
 #include "ui/theme.h"
 #include "widgets/card.h"
+#include "widgets/iconbutton.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "widgets/sections.h"
-#include "window/page.h"
 #include "window/options.h"
+#include "window/page.h"
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
@@ -36,6 +39,72 @@ namespace nm = cutefish::networkmanager;
 namespace settings::network {
 
 namespace {
+
+// Joined with a user name, which the join window asks for.
+bool isEnterprise(nm::SecurityType type)
+{
+    return type == nm::SecurityType::WpaEap || type == nm::SecurityType::Wpa2Eap
+           || type == nm::SecurityType::Wpa3SuiteB192;
+}
+
+// One wireless network. Clicking connects; the current connection is managed
+// from the info dialog.
+class WifiRow : public ListRow
+{
+public:
+    WifiRow()
+    {
+        m_icon = setLeading<Icon>("network-wireless-connected-00", 18);
+        m_busy = addContent<BusyIndicator>();
+        m_busy->setLayoutHints({.preferredWidth = 18, .preferredHeight = 18});
+        m_check = addContent<Icon>("check", 16);
+        m_lock = addContent<Icon>("lock", 16);
+        m_info = addContent<IconButton>("info", 20);
+        m_info->onClicked = [this] {
+            if (onInfo)
+                onInfo(this);
+        };
+    }
+
+    // `displayed` is the state the row shows, which may lag behind NetworkManager's.
+    void setItem(const nm::NetworkItem& item, nm::ConnectionStatus displayed)
+    {
+        m_item = item;
+        m_displayed = displayed;
+        setName("wifi:" + item.name);
+        setText(item.uniqueName);
+        m_icon->setIconName(item.icon);
+        const bool busy =
+                displayed == nm::ConnectionStatus::Activating || displayed == nm::ConnectionStatus::Deactivating;
+        m_busy->setVisible(busy);
+        m_busy->setRunning(busy);
+        m_check->setVisible(item.connectionState == nm::ConnectionStatus::Activated);
+        m_lock->setVisible(item.securityType != nm::SecurityType::Unknown && item.securityType != nm::SecurityType::None);
+    }
+
+    const nm::NetworkItem& item() const { return m_item; }
+    nm::ConnectionStatus displayedState() const { return m_displayed; }
+
+    std::function<void(WifiRow* row)> onInfo;
+
+protected:
+    void layout() override
+    {
+        const Color highlight = Theme::current().highlight;
+        m_check->setColor(highlight);
+        m_info->setColor(highlight);
+        ListRow::layout();
+    }
+
+private:
+    nm::NetworkItem m_item;
+    nm::ConnectionStatus m_displayed = nm::ConnectionStatus::Deactivated;
+    Icon* m_icon;
+    BusyIndicator* m_busy;
+    Icon* m_check;
+    Icon* m_lock;
+    IconButton* m_info;
+};
 
 // A titled card of the networks a section takes; hidden while it has none.
 struct WifiSection
@@ -242,34 +311,26 @@ private:
                 other.push_back(&item);
         }
 
-        const auto fill = [&displayed](KeyedRows<WifiRow>& rows, Card* card,
-                                       const std::vector<const nm::NetworkItem*>& list) {
-            std::vector<std::string> keys;
-            for (const nm::NetworkItem* item : list)
-                keys.push_back(item->key);
-            const std::vector<WifiRow*> made = rows.update(card, keys);
-            for (size_t i = 0; i < made.size(); ++i)
-                made[i]->setItem(*list[i], displayed(*list[i]));
-            return std::vector<View*>(made.begin(), made.end());
+        const auto syncSection = [&displayed](KeyedRows<WifiRow>& rows, Card* card,
+                                              const std::vector<const nm::NetworkItem*>& list,
+                                              std::initializer_list<View*> before = {},
+                                              std::initializer_list<View*> after = {}) {
+            rows.sync(
+                    card, list, [](const nm::NetworkItem* item) -> const std::string& { return item->key; },
+                    [&displayed](WifiRow* row, const nm::NetworkItem* item) { row->setItem(*item, displayed(*item)); },
+                    before, after);
         };
 
-        std::vector<View*> mainOrder{m_switch};
-        for (View* row : fill(*m_currentRows, m_mainCard, current))
-            mainOrder.push_back(row);
-        mainOrder.push_back(m_hotspotRow);
-        arrange(m_mainCard, mainOrder);
+        syncSection(*m_currentRows, m_mainCard, current, {m_switch}, {m_hotspotRow});
 
         const bool hotspot = m_handler.hotspotActive();
         m_hotspotRow->setVisible(hotspot);
         m_hotspotRow->setText(nm::HotspotConfiguration::instance()->name());
 
-        std::vector<View*> knownOrder = fill(*m_known.rows, m_known.card, known);
-        arrange(m_known.card, knownOrder);
+        syncSection(*m_known.rows, m_known.card, known);
         m_known.section->setVisible(!hotspot && !known.empty());
 
-        std::vector<View*> otherOrder = fill(*m_other.rows, m_other.card, other);
-        otherOrder.push_back(m_other.footer);
-        arrange(m_other.card, otherOrder);
+        syncSection(*m_other.rows, m_other.card, other, {}, {m_other.footer});
         m_other.footer->setVisible(m_switch->isChecked());
         m_other.section->setVisible(!hotspot && (!other.empty() || m_switch->isChecked()));
         requestLayout();
@@ -296,34 +357,6 @@ private:
     WifiSection m_other;
 };
 
-// Answered once, for the sample networks.
-class FixedAvailability : public AvailabilityWatch
-{
-};
-
-// Once NetworkManager has been read, Wi-Fi leaves the sidebar if no adapter is there.
-class WirelessHardwareWatch : public AvailabilityWatch
-{
-public:
-    explicit WirelessHardwareWatch(AvailabilityCallback callback)
-        : m_callback(std::move(callback))
-    {
-        m_subscription = m_enabled.changed.connect([this] { report(); });
-        report();
-    }
-
-private:
-    void report()
-    {
-        if (m_enabled.isReady())
-            m_callback(m_enabled.isWirelessHwEnabled());
-    }
-
-    nm::EnabledConnections m_enabled;
-    cutefish::base::Subscription m_subscription;
-    AvailabilityCallback m_callback;
-};
-
 } // namespace
 
 static const PageRegistration registration(
@@ -332,9 +365,17 @@ static const PageRegistration registration(
         // The sample networks show the page whatever the hardware.
         if (options().mockNetwork) {
             callback(true);
-            return std::make_unique<FixedAvailability>();
+            return std::make_unique<AvailabilityWatch>();
         }
-        return std::make_unique<WirelessHardwareWatch>(std::move(callback));
+        // Once NetworkManager has been read, Wi-Fi leaves the sidebar if no adapter is there.
+        return makeAvailabilityWatch<nm::EnabledConnections>(
+                std::move(callback),
+                [](const nm::EnabledConnections& enabled) -> std::optional<bool> {
+                    return enabled.isReady() ? std::optional<bool>(enabled.isWirelessHwEnabled()) : std::nullopt;
+                },
+                [](nm::EnabledConnections& enabled, std::function<void()> report, auto& subscriptions) {
+                    subscriptions.push_back(enabled.changed.connect(std::move(report)));
+                });
     });
 
 } // namespace settings::network

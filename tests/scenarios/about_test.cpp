@@ -21,6 +21,12 @@ TEST(AboutPage, ShowsTheSystemRows)
     EXPECT_EQ(driver.countShown("about:info"), 6 + modelRows);
 }
 
+TEST(AboutPage, NamesTheSystemOnlyWhenNotCutefish)
+{
+    Scenario scenario("about");
+    EXPECT_EQ(scenario.driver.shows("about:running-on"), !settings::about::isCutefishSystem());
+}
+
 TEST(AboutPage, EditsTheDeviceName)
 {
     Scenario scenario("about");

@@ -21,6 +21,7 @@
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
+#include "widgets/sections.h"
 #include "widgets/sliderrow.h"
 #include "window/page.h"
 #include "window/pagelist.h"
@@ -91,20 +92,6 @@ static void setBalance(AudioObject& device, double value)
 
 namespace {
 
-// A label in the theme's secondary text colour.
-class SecondaryLabel : public Label
-{
-public:
-    using Label::Label;
-
-protected:
-    void layout() override
-    {
-        setColor(Theme::current().disabledText);
-        Label::layout();
-    }
-};
-
 // A sink or source: its name, its type and a check mark on the default one.
 class DeviceRow : public ListRow
 {
@@ -117,8 +104,6 @@ public:
         m_check = addContent<TrailingIcon>("check", 18);
         update();
     }
-
-    const std::shared_ptr<AudioObject>& device() const { return m_device; }
 
     void update()
     {
@@ -238,7 +223,6 @@ private:
 
     void setOperationError(const std::string& message)
     {
-        m_operationError = message;
         m_errorCard->setVisible(!message.empty());
         m_error->setText(format(tr("Could not apply the audio change: {error}"), {{"error", message}}));
     }
@@ -309,7 +293,6 @@ private:
     AudioModel m_outputs;
     AudioModel m_inputs;
     VolumeMonitor m_monitor;
-    std::string m_operationError;
     Card* m_connecting;
     Card* m_errorCard;
     Label* m_error;

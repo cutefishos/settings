@@ -5,11 +5,10 @@
 #include "cutefish/networkmanager/connections.h"
 #include "cutefish/networkmanager/handler.h"
 #include "cutefish/networkmanager/hotspot.h"
-#include "pages/network/common/textchecks.h"
-#include "ui/dialog_window.h"
-#include "ui/label.h"
-#include "ui/layout.h"
+#include "pages/network/common/availability.h"
 #include "ui/cell_layout.h"
+#include "ui/dialog_window.h"
+#include "ui/layout.h"
 #include "ui/switch.h"
 #include "ui/text_field.h"
 #include "ui/theme.h"
@@ -18,6 +17,7 @@
 #include "widgets/iconbutton.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
+#include "widgets/sections.h"
 #include "window/page.h"
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
@@ -88,7 +88,7 @@ public:
             m_switch->setChecked(m_handler.hotspotActive());
         };
 
-        m_status = addNote();
+        m_status = content()->addChild<Footnote>();
         m_status->setName("hotspot:status");
 
         // The cards stand a section apart, the status line between them.
@@ -127,8 +127,9 @@ public:
             update();
         };
 
-        m_validation = addNote();
+        m_validation = content()->addChild<Footnote>();
         m_validation->setName("hotspot:validation");
+        m_validation->setColor(accent::red);
 
         m_subscriptions.push_back(m_handler.hotspotFailed.connect([this](const std::string& message) {
             m_errorMessage = message;
@@ -152,26 +153,7 @@ public:
         update();
     }
 
-protected:
-    void layout() override
-    {
-        const Theme& theme = Theme::current();
-        m_status->setColor(m_errorMessage.empty() ? theme.disabledText : accent::red);
-        m_validation->setColor(accent::red);
-        Page::layout();
-    }
-
 private:
-    // Wrapping text lined up with the cards' text.
-    Label* addNote()
-    {
-        Label* label = content()->addChild<Label>();
-        label->setWrap(true);
-        label->setLayoutHints(
-            {.fillWidth = true, .margins = {metrics::cardHorizontalPadding, 0, metrics::cardHorizontalPadding, 0}});
-        return label;
-    }
-
     void start()
     {
         m_configuration->setName(m_name->text());
@@ -228,6 +210,7 @@ private:
         else
             status = description();
         m_status->setText(status);
+        m_status->setColor(m_errorMessage.empty() ? std::nullopt : std::optional<ColorRecipe>(accent::red));
 
         m_name->setEnabled(!active);
         m_password->setEnabled(!active);
@@ -250,35 +233,10 @@ private:
     std::unique_ptr<ConfirmDialog> m_confirm;
     std::string m_errorMessage;
     SwitchRow* m_switch;
-    Label* m_status;
+    Footnote* m_status;
     TextField* m_name;
     PasswordField* m_password;
-    Label* m_validation;
-};
-
-// Search offers the page only where a Wi-Fi adapter can run a hotspot.
-class HotspotWatch : public AvailabilityWatch
-{
-public:
-    explicit HotspotWatch(AvailabilityCallback callback)
-        : m_callback(std::move(callback))
-    {
-        m_subscriptions.push_back(m_handler.hotspotSupportedChanged.connect([this] { report(); }));
-        m_subscriptions.push_back(m_enabled.changed.connect([this] { report(); }));
-        report();
-    }
-
-private:
-    void report()
-    {
-        if (m_enabled.isReady())
-            m_callback(m_handler.hotspotCapable());
-    }
-
-    nm::Handler m_handler;
-    nm::EnabledConnections m_enabled;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
-    AvailabilityCallback m_callback;
+    Footnote* m_validation;
 };
 
 } // namespace
@@ -286,7 +244,21 @@ private:
 static const PageRegistration registration(
     "hotspot", [](SettingsWindow& window) -> std::unique_ptr<Page> { return std::make_unique<HotspotPage>(window); },
     [](SettingsWindow&, AvailabilityCallback callback) -> std::unique_ptr<AvailabilityWatch> {
-        return std::make_unique<HotspotWatch>(std::move(callback));
+        // Search offers the page only where a Wi-Fi adapter can run a hotspot.
+        struct State
+        {
+            nm::Handler handler;
+            nm::EnabledConnections enabled;
+        };
+        return makeAvailabilityWatch<State>(
+                std::move(callback),
+                [](const State& state) -> std::optional<bool> {
+                    return state.enabled.isReady() ? std::optional<bool>(state.handler.hotspotCapable()) : std::nullopt;
+                },
+                [](State& state, std::function<void()> report, auto& subscriptions) {
+                    subscriptions.push_back(state.handler.hotspotSupportedChanged.connect(report));
+                    subscriptions.push_back(state.enabled.changed.connect(std::move(report)));
+                });
     });
 
 } // namespace settings::network

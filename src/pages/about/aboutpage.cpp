@@ -9,11 +9,11 @@
 #include "ui/label.h"
 #include "ui/cell_layout.h"
 #include "ui/text_field.h"
-#include "ui/theme.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 #include "widgets/picture.h"
+#include "widgets/sections.h"
 #include "window/page.h"
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
@@ -50,9 +50,12 @@ public:
         name->setWeight(700);
         name->setColor(Color::rgb(0x3385FF));
         name->setLayoutHints({.horizontalAlignment = Alignment::Center, .verticalAlignment = Alignment::Start});
-        m_runningOn = brand->addChild<Label>(
-                format(tr("Running on {system}"), {{"system", about::prettyProductName()}}));
-        m_runningOn->setLayoutHints({.horizontalAlignment = Alignment::Center, .verticalAlignment = Alignment::Start});
+        if (!about::isCutefishSystem()) {
+            SecondaryLabel* runningOn = brand->addChild<SecondaryLabel>(
+                    format(tr("Running on {system}"), {{"system", about::prettyProductName()}}));
+            runningOn->setName("about:running-on");
+            runningOn->setLayoutHints({.horizontalAlignment = Alignment::Center, .verticalAlignment = Alignment::Start});
+        }
 
         Card* card = content()->addChild<Card>(Card::Style::List);
         ListRow* nameRow = card->addChild<ListRow>(tr("Device name"));
@@ -112,7 +115,6 @@ public:
 protected:
     void layout() override
     {
-        m_runningOn->setColor(Theme::current().disabledText);
         // As wide as an InfoRow's value may grow, and as tall as a row
         // leaves, so the name sits where the values do; a right-aligned field
         // keeps 1.5 px past its text for the caret.
@@ -129,7 +131,6 @@ protected:
 
 private:
     DeviceName m_deviceName;
-    Label* m_runningOn;
     ListRow* m_nameRow;
     TextField* m_name;
     bool m_selectOnFinish = false;

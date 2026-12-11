@@ -16,12 +16,9 @@ class Icon;
 
 namespace settings {
 
-class Picture;
-
 // A glyph that is a button, such as a row's info button: it fills its box and
-// whitens by half while pressed. A name ending in ".svg" is a path to one of
-// settings' pictures instead of a toolkit glyph. At the end of a row its
-// drawing, not its box, ends where a switch does.
+// whitens by half while pressed. At the end of a row its drawing, not its box,
+// ends where a switch does.
 class IconButton : public cutefish::ui::View, public TrailingOverhang
 {
 public:
@@ -43,14 +40,10 @@ protected:
     void pointerRelease(const cutefish::ui::PointerEvent& event) override;
 
 private:
-    void setPressedInside(bool inside);
-
     std::string m_glyph;
     double m_size;
-    cutefish::ui::Icon* m_icon = nullptr;
-    cutefish::ui::Icon* m_overlay = nullptr;
-    Picture* m_picture = nullptr;
-    Picture* m_pictureOverlay = nullptr;
+    cutefish::ui::Icon* m_icon;
+    cutefish::ui::Icon* m_overlay;
     bool m_pressed = false;
 };
 

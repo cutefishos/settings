@@ -352,7 +352,6 @@ bool PreferredLanguageList::isInside() const
 
 void PreferredLanguageList::press(int index, PointF point)
 {
-    m_pointerHeld = true;
     m_pressedIndex = index;
     m_targetIndex = index;
     m_pointer = point;
@@ -390,7 +389,6 @@ void PreferredLanguageList::cancel()
 
 void PreferredLanguageList::release()
 {
-    m_pointerHeld = false;
     const int from = m_pressedIndex;
     const int to = m_targetIndex;
     const bool move = m_dragging && isInside() && from != to;
