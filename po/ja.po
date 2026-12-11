@@ -2885,3 +2885,15 @@ msgstr "設定"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "結果なし"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Force Focus New Window"
+msgstr "新しいウインドウに強制的にフォーカス"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Motion"
+msgstr "視差効果を減らす"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Disable Glass Effect"
+msgstr "ガラス効果を無効にする"

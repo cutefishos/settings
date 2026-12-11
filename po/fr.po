@@ -2892,3 +2892,15 @@ msgstr "Paramètres"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Aucun résultat"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Force Focus New Window"
+msgstr "Forcer le focus sur la nouvelle fenêtre"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Motion"
+msgstr "Réduire les animations"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Disable Glass Effect"
+msgstr "Désactiver l'effet verre"

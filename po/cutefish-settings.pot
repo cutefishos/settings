@@ -2893,3 +2893,27 @@ msgstr ""
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr ""
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Force Focus New Window"
+msgstr ""
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Motion"
+msgstr ""
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Disable Glass Effect"
+msgstr ""
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Desktop Effects"
+msgstr ""
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Full quality"
+msgstr ""
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Best performance"
+msgstr ""

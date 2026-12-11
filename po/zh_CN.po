@@ -2885,3 +2885,15 @@ msgstr "设置"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "无结果"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Force Focus New Window"
+msgstr "强制聚焦新窗口"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Motion"
+msgstr "减少动态效果"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Disable Glass Effect"
+msgstr "禁用玻璃效果"

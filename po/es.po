@@ -2892,3 +2892,15 @@ msgstr "Configuración"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "No hay resultados"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Force Focus New Window"
+msgstr "Forzar el foco en la nueva ventana"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Motion"
+msgstr "Reducir movimiento"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Disable Glass Effect"
+msgstr "Desactivar efecto de cristal"
