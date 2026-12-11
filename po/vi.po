@@ -2897,3 +2897,15 @@ msgstr "Giảm chuyển động"
 #: src/pages/appearance/appearancepage.cpp
 msgid "Disable Glass Effect"
 msgstr "Tắt hiệu ứng kính"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Desktop Effects"
+msgstr "Hiệu ứng màn hình"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Full quality"
+msgstr "Chất lượng tối đa"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Best performance"
+msgstr "Hiệu năng tốt nhất"

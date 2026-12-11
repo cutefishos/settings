@@ -16,6 +16,7 @@
 #include "widgets/card.h"
 #include "widgets/imageselectionitem.h"
 #include "widgets/listrow.h"
+#include "widgets/rowcombobox.h"
 #include "widgets/metrics.h"
 #include "widgets/picture.h"
 #include "widgets/rowicon.h"
@@ -212,6 +213,13 @@ public:
         m_reduceMotion->onToggled = [this](bool checked) { m_appearance.setReduceMotion(checked); };
         m_coloredWindowControls = transparency->addChild<SwitchRow>(tr("Colored Window Buttons"));
         m_coloredWindowControls->onToggled = [this](bool checked) { m_appearance.setColoredWindowControls(checked); };
+        // How much of the desktop effects to keep: the compositor decides by how
+        // long frames take, all of them at full quality, or the cheap forms always.
+        ListRow* effects = transparency->addChild<ListRow>(tr("Desktop Effects"));
+        effects->setInteractive(false);
+        m_effectLevel = effects->addContent<RowComboBox>(
+                std::vector<std::string>{tr("Automatic"), tr("Full quality"), tr("Best performance")});
+        m_effectLevel->onActivated = [this](int index) { m_appearance.setEffectLevel(index); };
 
         Card* links = content()->addChild<Card>(Card::Style::List);
         const std::array<std::tuple<const char*, const char*, Color, const char*>, 3> pages = {
@@ -264,6 +272,7 @@ private:
         m_forceFocusNewWindow->setChecked(m_appearance.forceFocusNewWindow());
         m_reduceMotion->setChecked(m_appearance.reduceMotion());
         m_coloredWindowControls->setChecked(m_appearance.coloredWindowControls());
+        m_effectLevel->setCurrentIndex(std::clamp(m_appearance.effectLevel(), 0, m_effectLevel->count() - 1));
     }
 
     Appearance m_appearance;
@@ -277,6 +286,7 @@ private:
     SwitchRow* m_forceFocusNewWindow;
     SwitchRow* m_reduceMotion;
     SwitchRow* m_coloredWindowControls;
+    RowComboBox* m_effectLevel;
 };
 
 } // namespace
