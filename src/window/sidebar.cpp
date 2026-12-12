@@ -31,7 +31,6 @@ using cutefish::i18n::tr;
 namespace settings {
 
 static constexpr double kSearchHeight = 28;
-static constexpr double kItemPointSize = 8;
 static constexpr double kIconTile = 24;
 
 static bool windowActive(const View* view)
@@ -48,7 +47,6 @@ public:
     {
         m_icon = addChild<RowIcon>(page.icon, page.iconColor);
         m_title = addChild<Label>(tr(page.title.c_str()));
-        m_title->setFontSize(metrics::points(kItemPointSize));
         m_title->setVerticallyCentered(true);
     }
 
@@ -68,6 +66,13 @@ protected:
     void layout() override
     {
         const Theme& theme = Theme::current();
+        // A point below the body text, as the sidebar has always been, but
+        // following the session's font size instead of a fixed one.
+        const double fontSize = metrics::points(std::max(theme.fontPointSize - 1, 1.0));
+        if (fontSize != m_fontSize) {
+            m_fontSize = fontSize;
+            m_title->setFontSize(fontSize);
+        }
         const double height = geometry().height;
         m_icon->setGeometry({metrics::sidebarItemPadding, (height - kIconTile) / 2, kIconTile, kIconTile});
         const double x = metrics::sidebarItemPadding + kIconTile + metrics::s;
@@ -120,6 +125,7 @@ protected:
 private:
     RowIcon* m_icon;
     Label* m_title;
+    double m_fontSize = 0;
     bool m_current = false;
     bool m_pressed = false;
 };
