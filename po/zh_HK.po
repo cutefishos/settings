@@ -993,6 +993,18 @@ msgid "Minimized windows area"
 msgstr "最小化視窗區域"
 
 #: src/pages/dock/dockpage.cpp
+msgid "Minimize effect"
+msgstr "最小化效果"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Scale effect"
+msgstr "縮放效果"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Genie effect"
+msgstr "神奇效果"
+
+#: src/pages/dock/dockpage.cpp
 msgid "Desktop"
 msgstr "桌面"
 

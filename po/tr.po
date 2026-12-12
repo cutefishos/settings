@@ -994,6 +994,18 @@ msgid "Smart hide"
 msgstr "Akıllı gizleme"
 
 #: src/pages/dock/dockpage.cpp
+msgid "Minimize effect"
+msgstr "Küçültme efekti"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Scale effect"
+msgstr "Ölçek efekti"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Genie effect"
+msgstr "Cin efekti"
+
+#: src/pages/dock/dockpage.cpp
 msgid "Minimized windows area"
 msgstr "Küçültülmüş pencereler alanı"
 

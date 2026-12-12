@@ -989,6 +989,18 @@ msgid "Smart hide"
 msgstr "Sembunyikan cerdas"
 
 #: src/pages/dock/dockpage.cpp
+msgid "Minimize effect"
+msgstr "Efek minimalkan"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Scale effect"
+msgstr "Efek skala"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Genie effect"
+msgstr "Efek Jin"
+
+#: src/pages/dock/dockpage.cpp
 msgid "Minimized windows area"
 msgstr "Area jendela yang diminimalkan"
 

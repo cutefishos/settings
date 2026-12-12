@@ -989,6 +989,18 @@ msgid "Smart hide"
 msgstr "スマートに隠す"
 
 #: src/pages/dock/dockpage.cpp
+msgid "Minimize effect"
+msgstr "最小化エフェクト"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Scale effect"
+msgstr "スケールエフェクト"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Genie effect"
+msgstr "ジニーエフェクト"
+
+#: src/pages/dock/dockpage.cpp
 msgid "Minimized windows area"
 msgstr "最小化したウインドウの領域"
 
