@@ -321,6 +321,10 @@ msgstr "Уменьшить прозрачность"
 msgid "Colored Window Buttons"
 msgstr "Цветные кнопки окна"
 
+#: src/pages/appearance/appearancepage.cpp
+msgid "Window Buttons on the Right"
+msgstr "Кнопки окна справа"
+
 #: src/pages/appearance/appearancepage.cpp src/pages/fonts/fontspage.cpp
 #: src/window/pagelist.cpp
 msgid "Fonts"
