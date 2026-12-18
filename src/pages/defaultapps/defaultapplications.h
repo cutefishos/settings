@@ -41,7 +41,17 @@ public:
         std::vector<std::string> mimeTypes;
     };
 
+    // The files the choices are read from and written to.
+    struct Lists
+    {
+        std::string userList;
+        std::string terminalsList;
+        // Every mimeapps.list that applies, the user's first.
+        std::vector<std::string> lists;
+    };
+
     DefaultApplications();
+    explicit DefaultApplications(Lists lists);
 
     const std::vector<Application>& applications(Kind kind) const { return m_lists[kind]; }
     // -1 when none of them is the default.
@@ -56,6 +66,7 @@ private:
     void watchLists();
     std::vector<std::string> textTypes(const Application& editor) const;
 
+    Lists m_files;
     std::vector<Application> m_lists[KindCount];
     int m_defaults[KindCount] = {-1, -1, -1, -1, -1, -1, -1};
     cutefish::base::Subscription m_registry;

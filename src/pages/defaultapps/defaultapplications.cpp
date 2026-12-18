@@ -7,6 +7,7 @@
 #include <chrono>
 #include <cstdio>
 #include <filesystem>
+#include <utility>
 
 #include "base/application_bundle.h"
 #include "base/application_registry.h"
@@ -29,6 +30,10 @@ static const char* const kTextType = "text/plain";
 static const char* const kMusicType = "audio/mpeg";
 static const char* const kVideoType = "video/mp4";
 static const char* const kImageType = "image/jpeg";
+// The web browser opens these links and, when it says so, web pages.
+static const char* const kWebTypes[] = {"x-scheme-handler/http", "x-scheme-handler/https"};
+static const char* const kWebPageType = "text/html";
+static const char* const kMailType = "x-scheme-handler/mailto";
 
 // Text formats that are documents of another kind, opened by the programs
 // for that kind: web pages, calendars, contacts, tables, rich text, printed
@@ -56,6 +61,12 @@ static bool opensAny(const DesktopEntry& entry, const std::string& category, con
 }
 
 DefaultApplications::DefaultApplications()
+    : DefaultApplications(Lists{mimeapps::userListPath(), mimeapps::userTerminalsListPath(), mimeapps::listPaths()})
+{
+}
+
+DefaultApplications::DefaultApplications(Lists lists)
+    : m_files(std::move(lists))
 {
     ApplicationRegistry& registry = ApplicationRegistry::instance();
     m_registry = registry.changed.connect([this] { load(); });
@@ -72,9 +83,9 @@ void DefaultApplications::watchLists()
 {
     m_watches.clear();
     const auto reload = [this](auto&&...) { m_reload.start(std::chrono::milliseconds(100)); };
-    for (const std::string& path : {mimeapps::userListPath(), mimeapps::userTerminalsListPath()})
+    for (const std::string& path : {m_files.userList, m_files.terminalsList})
         m_watches.push_back(FileWatch::file(path, reload));
-    m_watches.push_back(FileWatch::directory(fs::path(mimeapps::userListPath()).parent_path().string(), reload));
+    m_watches.push_back(FileWatch::directory(fs::path(m_files.userList).parent_path().string(), reload));
 }
 
 void DefaultApplications::load()
@@ -90,6 +101,8 @@ void DefaultApplications::load()
         // is too wide for it (an editor that opens SVG is no image viewer),
         // so it has to open the type the default is read from.
         if (entry->bundle) {
+            if (bundle::opensType(*entry, kWebTypes[0]))
+                m_lists[Browser].push_back(application);
             if (bundle::opensType(*entry, kTextType))
                 m_lists[TextEditor].push_back(application);
             if (bundle::opensType(*entry, kMusicType))
@@ -103,9 +116,9 @@ void DefaultApplications::load()
             continue;
         }
         // A player can be both the music and the video player.
-        if (contains(entry->categories, "WebBrowser") && contains(entry->mimeTypes, "x-scheme-handler/http"))
+        if (contains(entry->categories, "WebBrowser") && contains(entry->mimeTypes, kWebTypes[0]))
             m_lists[Browser].push_back(application);
-        if (contains(entry->categories, "Email") && contains(entry->mimeTypes, "x-scheme-handler/mailto"))
+        if (contains(entry->categories, "Email") && contains(entry->mimeTypes, kMailType))
             m_lists[Email].push_back(application);
         if (contains(entry->categories, "TextEditor") && contains(entry->mimeTypes, kTextType))
             m_lists[TextEditor].push_back(application);
@@ -121,15 +134,15 @@ void DefaultApplications::load()
     }
 
     const auto first = [](const std::vector<std::string>& list) { return list.empty() ? std::string() : list.front(); };
-    const std::string browser = first(mimeapps::associations(mimeapps::userListPath(), "Default Applications",
-                                                             "x-scheme-handler/http"));
-    const std::string email = first(mimeapps::associations(mimeapps::userListPath(), "Default Applications",
-                                                           "x-scheme-handler/mailto"));
-    const std::string terminal = mimeapps::defaultTerminal(mimeapps::userTerminalsListPath());
-    const std::string textEditor = mimeapps::defaultApplication(mimeapps::listPaths(), kTextType);
-    const std::string musicPlayer = mimeapps::defaultApplication(mimeapps::listPaths(), kMusicType);
-    const std::string videoPlayer = mimeapps::defaultApplication(mimeapps::listPaths(), kVideoType);
-    const std::string imageViewer = mimeapps::defaultApplication(mimeapps::listPaths(), kImageType);
+    const std::string browser = first(mimeapps::associations(m_files.userList, "Default Applications",
+                                                             kWebTypes[0]));
+    const std::string email = first(mimeapps::associations(m_files.userList, "Default Applications",
+                                                           kMailType));
+    const std::string terminal = mimeapps::defaultTerminal(m_files.terminalsList);
+    const std::string textEditor = mimeapps::defaultApplication(m_files.lists, kTextType);
+    const std::string musicPlayer = mimeapps::defaultApplication(m_files.lists, kMusicType);
+    const std::string videoPlayer = mimeapps::defaultApplication(m_files.lists, kVideoType);
+    const std::string imageViewer = mimeapps::defaultApplication(m_files.lists, kImageType);
 
     const auto find = [this](Kind kind, const std::string& value, bool byPath) {
         const auto& list = m_lists[kind];
@@ -157,7 +170,7 @@ void DefaultApplications::load()
 std::vector<std::string> DefaultApplications::textTypes(const Application& editor) const
 {
     std::vector<std::string> types = {kTextType};
-    const std::vector<std::string> paths = mimeapps::listPaths();
+    const std::vector<std::string>& paths = m_files.lists;
     const auto& editors = m_lists[TextEditor];
     for (const Application& other : editors) {
         for (const std::string& listed : other.mimeTypes) {
@@ -186,7 +199,7 @@ void DefaultApplications::setDefault(Kind kind, int index)
     if (index < 0 || index >= int(list.size()))
         return;
     const Application& application = list[size_t(index)];
-    const std::string userList = mimeapps::userListPath();
+    const std::string& userList = m_files.userList;
     const auto set = [&userList](const std::string& type, const std::string& desktop) {
         if (!mimeapps::setDefault(userList, type, desktop))
             fprintf(stderr, "Failed to save default application for %s\n", type.c_str());
@@ -213,11 +226,13 @@ void DefaultApplications::setDefault(Kind kind, int index)
     };
     switch (kind) {
     case Browser:
-        set("x-scheme-handler/http", application.fileName);
-        set("x-scheme-handler/https", application.fileName);
+        for (const char* type : kWebTypes)
+            set(type, application.fileName);
+        if (opensType(application.mimeTypes, kWebPageType))
+            set(kWebPageType, application.fileName);
         break;
     case Email:
-        set("x-scheme-handler/mailto", application.fileName);
+        set(kMailType, application.fileName);
         break;
     case TextEditor:
         for (const std::string& type : textTypes(application))
@@ -233,7 +248,7 @@ void DefaultApplications::setDefault(Kind kind, int index)
         setAll("image/", kImageType);
         break;
     case Terminal:
-        if (!mimeapps::setDefaultTerminal(mimeapps::userTerminalsListPath(), application.fileName)) {
+        if (!mimeapps::setDefaultTerminal(m_files.terminalsList, application.fileName)) {
             fprintf(stderr, "Failed to save the default terminal\n");
             return;
         }
