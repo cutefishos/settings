@@ -37,7 +37,8 @@ inline constexpr double cardVerticalPadding = m;
 inline constexpr double cardSpacing = m;
 
 // Row inside a card.
-inline constexpr double rowHeight = 44;
+inline constexpr double rowHeight = 40;
+inline constexpr double rowVerticalPadding = s;
 // For a row holding a slider or another control taller than a switch: the
 // extra height keeps the control from crowding the row's edges.
 inline constexpr double controlRowHeight = 52;

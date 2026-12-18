@@ -118,7 +118,7 @@ bool ListRow::isHighlighted() const
 double ListRow::rowHeightForWidth(double width) const
 {
     const double content = std::max(0.0, width - 2 * metrics::cardHorizontalPadding);
-    return std::max(m_minimumRowHeight, m_row->heightForWidth(content) + metrics::cardVerticalPadding);
+    return std::max(m_minimumRowHeight, m_row->heightForWidth(content) + metrics::rowVerticalPadding);
 }
 
 double ListRow::rowHeight() const
@@ -130,7 +130,7 @@ SizeF ListRow::sizeHint() const
 {
     const SizeF row = m_row->sizeHint();
     return {row.width + 2 * metrics::cardHorizontalPadding,
-            std::max(m_minimumRowHeight, row.height + metrics::cardVerticalPadding)};
+            std::max(m_minimumRowHeight, row.height + metrics::rowVerticalPadding)};
 }
 
 double ListRow::heightForWidth(double width) const
@@ -341,7 +341,7 @@ void TextFieldRow::setFieldWidth(double width)
 {
     // The field's own height would make the row higher than its neighbours.
     m_field->setLayoutHints(
-            {.preferredWidth = width, .preferredHeight = metrics::rowHeight - metrics::cardVerticalPadding});
+            {.preferredWidth = width, .preferredHeight = metrics::rowHeight - metrics::rowVerticalPadding});
 }
 
 void TextFieldRow::pointerPress(const PointerEvent& event)

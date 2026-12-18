@@ -7,6 +7,8 @@
 
 #include "pagetest.h"
 #include "ui/layout.h"
+#include "ui/switch.h"
+#include "ui/text_field.h"
 #include "ui/window.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
@@ -54,10 +56,25 @@ TEST(ListRow, KeepsTheRowHeights)
     empty->setName("empty");
     InfoRow* info = card->addChild<InfoRow>("Info", "Value");
     info->setName("info");
+    SwitchRow* toggle = card->addChild<SwitchRow>("Toggle");
+    toggle->setName("toggle");
+    ComboRow* combo = card->addChild<ComboRow>("Choice");
+    combo->setName("combo");
+    TextFieldRow* field = card->addChild<TextFieldRow>("Field", 120);
+    field->setName("field");
     window.setContentView(std::move(page));
     window.show();
-    window.grab();
-    EXPECT_EQ(windowRect(window, "plain").height, 44);
-    EXPECT_TRUE(isHidden(window, "empty"));
-    EXPECT_EQ(windowRect(window, "info").y, 44);
+    for (double scale : {1.0, 1.75, 2.0}) {
+        SCOPED_TRACE(scale);
+        window.setScale(scale);
+        window.grab();
+        for (const char* name : {"plain", "info", "toggle", "combo", "field"})
+            EXPECT_NEAR(windowRect(window, name).height, 40, 0.5 / scale) << name;
+        EXPECT_TRUE(isHidden(window, "empty"));
+        EXPECT_NEAR(windowRect(window, "info").y, 40, 0.5 / scale);
+        for (const View* control : {static_cast<View*>(toggle->control()), static_cast<View*>(field->field())}) {
+            const RectF bounds = control->geometry();
+            EXPECT_NEAR(bounds.y + bounds.height / 2, 20, 1 / scale);
+        }
+    }
 }

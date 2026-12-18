@@ -17,14 +17,14 @@ TEST(DockPage, DisplayModeGoesUnderItsLabelInANarrowWindow)
     window.grab();
     auto* control = findView<SegmentedControl>(window.contentView(), "dock:displayMode");
     ASSERT_NE(control, nullptr);
-    // Across the card inside its padding, below the label's 44 px row.
+    // Across the card inside its padding, below the label's 40 px row.
     EXPECT_EQ(control->geometry().x, 16);
-    EXPECT_EQ(control->geometry().y, 44);
+    EXPECT_EQ(control->geometry().y, 40);
     EXPECT_EQ(control->geometry().width, 344);
     const double button = (control->geometry().width - 2 * control->padding()) / double(control->count());
     for (size_t i = 0; i < control->count(); ++i)
         EXPECT_GE(button, control->implicitItemWidth(i)) << i;
-    EXPECT_EQ(control->parent()->geometry().height, 44 + control->geometry().height + 12);
+    EXPECT_EQ(control->parent()->geometry().height, 40 + control->geometry().height + 12);
 }
 
 // 676 wide leaves the card the 380 a 640-wide window has beside a 180 sidebar.

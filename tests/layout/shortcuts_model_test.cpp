@@ -55,6 +55,6 @@ TEST_F(ShortcutsModelTest, PageListsTheActionsInTheirSections)
     settingsWindow.pushPage("shortcuts");
     window.grab();
     // One shortcut fits the plain row; two stack, with 4 px between and around them.
-    EXPECT_EQ(windowRect(window, "shortcut:lock-screen").height, 44);
-    EXPECT_EQ(windowRect(window, "shortcut:toggle-maximized").height, 72);
+    EXPECT_EQ(windowRect(window, "shortcut:lock-screen").height, 40);
+    EXPECT_EQ(windowRect(window, "shortcut:toggle-maximized").height, 68);
 }

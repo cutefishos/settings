@@ -56,8 +56,8 @@ TEST_F(TouchpadTest, BothCardsLeaveOutTheSecondaryClick)
     window.grab();
 
     // Both cards, the second without the secondary click row.
-    EXPECT_EQ(windowRect(window, "touchpad:device").height, 3 * 44);
+    EXPECT_EQ(windowRect(window, "touchpad:device").height, 3 * 40);
     const RectF gestures = windowRect(window, "touchpad:gestures");
-    EXPECT_EQ(gestures.y, 52 + 3 * 44 + 24);
-    EXPECT_EQ(gestures.height, 3 * 44 + 2 * 52);
+    EXPECT_EQ(gestures.y, 52 + 3 * 40 + 24);
+    EXPECT_EQ(gestures.height, 3 * 40 + 2 * 52);
 }

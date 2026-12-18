@@ -121,7 +121,7 @@ protected:
         const double cap = std::round(m_nameRow->geometry().width * 0.65);
         if (m_name->layoutHints().maximumWidth != cap) {
             LayoutHints hints{.fillWidth = true,
-                              .preferredHeight = metrics::rowHeight - metrics::cardVerticalPadding,
+                              .preferredHeight = metrics::rowHeight - metrics::rowVerticalPadding,
                               .maximumWidth = cap};
             hints.margins.right = -1.5;
             m_name->setLayoutHints(hints);

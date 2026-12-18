@@ -65,6 +65,6 @@ TEST_F(MouseTest, PageLaysOutAsTheQtVersion)
     EXPECT_EQ(card.x, 240);
     EXPECT_EQ(card.y, 52);
     EXPECT_EQ(card.width, 636);
-    EXPECT_EQ(card.height, 3 * 44 + 52);
+    EXPECT_EQ(card.height, 3 * 40 + 52);
     EXPECT_EQ(windowRect(window, "mouse:speed").height, 52);
 }
