@@ -17,6 +17,7 @@
 #include "base/timer.h"
 #include "cutefish/display/night_light.h"
 #include "cutefish/display/screen.h"
+#include "displaymap.h"
 #include "ui/dialog_window.h"
 #include "ui/label.h"
 #include "ui/cell_layout.h"
@@ -229,7 +230,20 @@ public:
         m_screens = content()->addChild<ColumnLayout>();
         m_screens->setSpacing(metrics::sectionLabelSpacing);
         m_screens->setLayoutHints({.fillWidth = true});
-        // A single screen is named; several are picked between here.
+        m_mapCard = m_screens->addChild<Card>();
+        m_mapCard->setName("display:map");
+        m_map = m_mapCard->addChild<DisplayMap>();
+        m_map->setLayoutHints({.fillWidth = true});
+        m_map->setClipsChildren(true);
+        m_map->onSelected = [this](int row) {
+            m_screenTabs->setCurrentIndex(row, true);
+            updateScreens();
+        };
+        m_map->onMoved = [this](int row, OutputModel::Point position) {
+            if (!outputs().setPosition(row, position))
+                updateScreens();
+        };
+
         m_screenName = m_screens->addChild<SectionLabel>();
         m_screenName->setName("display:name");
         m_screenTabs = m_screens->addChild<SegmentedControl>();
@@ -414,8 +428,10 @@ private:
         OutputModel& model = outputs();
         const int count = model.count();
         std::vector<std::string> names;
-        for (int row = 0; row < count; ++row)
-            names.push_back(model.name(row).empty() ? tr("Screen") : model.name(row));
+        for (int row = 0; row < count; ++row) {
+            const auto name = model.name(row).empty() ? tr("Screen") : model.name(row);
+            names.push_back(count > 1 ? std::to_string(row + 1) + " · " + name : name);
+        }
         if (names != m_tabNames) {
             m_tabNames = names;
             const int current = m_screenTabs->currentIndex();
@@ -428,6 +444,9 @@ private:
         const int row = currentRow();
         m_screenName->setText(count > 0 && !model.name(row).empty() ? model.name(row) : tr("Screen"));
         m_screenPage->setEnabled(m_screen.available() && !m_screen.busy() && !m_screen.pendingConfirmation());
+
+        m_mapCard->setVisible(m_map->refresh(model, row));
+        m_mapCard->setEnabled(m_screenPage->isEnabled());
 
         if (count > 0) {
             const std::vector<std::string> resolutions = model.resolutions(row);
@@ -558,6 +577,8 @@ private:
     std::vector<std::string> m_tabNames;
     ColumnLayout* m_screens;
     SectionLabel* m_screenName;
+    Card* m_mapCard;
+    DisplayMap* m_map;
     SegmentedControl* m_screenTabs;
     ColumnLayout* m_screenPage;
     HalfRow* m_brightnessRow;
