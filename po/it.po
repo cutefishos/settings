@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-12-05 09:13+0800\n"
+"POT-Creation-Date: 2026-12-20 23:05+0800\n"
 "PO-Revision-Date: 2026-11-13 15:22+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -165,12 +165,12 @@ msgstr "Eliminare l’utente “{name}”? La sua cartella home e il relativo co
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
-#: src/pages/language/addlanguagedialog.cpp
-#: src/pages/language/chooseregiondialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/language/pickerdialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/hotspot/hotspotpage.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 #: src/pages/shortcuts/shortcutspage.cpp
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -179,6 +179,7 @@ msgstr "Annulla"
 
 #: src/pages/accounts/accountspage.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Delete"
 msgstr "Elimina"
 
@@ -191,8 +192,9 @@ msgid "Choose File…"
 msgstr "Scegli file…"
 
 #: src/pages/accounts/picturedialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/proxy/proxypage.cpp src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Save"
 msgstr "Salva"
 
@@ -204,7 +206,6 @@ msgstr "File immagine ({patterns})"
 
 #. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
 #: src/pages/accounts/picturedialog.cpp src/pages/network/vpn/vpndialogs.cpp
-#: src/pages/network/vpn/vpnpage.cpp
 msgid "All files (*)"
 msgstr "Tutti i file (*)"
 
@@ -233,9 +234,10 @@ msgid "Administrator"
 msgstr "Amministratore"
 
 #: src/pages/accounts/userdialogs.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/vpn/vpneditor.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Required"
 msgstr "Obbligatorio"
 
@@ -284,8 +286,9 @@ msgstr "Il cambio della password non è terminato in tempo"
 msgid "Add new user"
 msgstr "Aggiungi nuovo utente"
 
-#: src/pages/accounts/userdialogs.cpp src/pages/language/addlanguagedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/language/pickerdialog.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Add"
 msgstr "Aggiungi"
 
@@ -1204,43 +1207,6 @@ msgstr "Antialiasing"
 msgid "General"
 msgstr "Generale"
 
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Control"
-msgstr "Control"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Ctrl"
-msgstr "Ctrl"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Option"
-msgstr "Opzione"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Alt"
-msgstr "Alt"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Shift"
-msgstr "Maiusc"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Command"
-msgstr "Comando"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Meta"
-msgstr "Meta"
-
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Show All Windows"
 msgstr "Mostra tutte le finestre"
@@ -1256,6 +1222,48 @@ msgstr "App"
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Lock Screen"
 msgstr "Blocca schermo"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Control"
+msgstr "Control"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Option"
+msgstr "Opzione"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Shift"
+msgstr "Maiusc"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Command"
+msgstr "Comando"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Meta"
+msgstr "Meta"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Hot corners are managed by the Cutefish compositor, which is not running."
@@ -1341,48 +1349,12 @@ msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be c
 msgstr "Ctrl è il tasto delle scorciatoie e Alt passa da una finestra all’altra. Le scorciatoie si possono cambiare in Scorciatoie da tastiera."
 
 #: src/pages/keyboard/layoutpage.cpp
-msgid "No layouts found"
-msgstr "Nessun layout trovato"
-
-#: src/pages/keyboard/layoutpage.cpp
 msgid "Search layouts"
 msgstr "Cerca layout"
 
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Add Language"
-msgstr "Aggiungi lingua"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Search languages"
-msgstr "Cerca lingue"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Loading languages…"
-msgstr "Caricamento delle lingue…"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "No languages found"
-msgstr "Nessuna lingua trovata"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose Region"
-msgstr "Scegli zona"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Search regions"
-msgstr "Cerca zone"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose"
-msgstr "Scegli"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Loading regions…"
-msgstr "Caricamento delle zone…"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "No regions found"
-msgstr "Nessuna zona trovata"
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No layouts found"
+msgstr "Nessun layout trovato"
 
 #: src/pages/language/language.cpp
 msgid "Could not save preferred languages. Please try again."
@@ -1472,6 +1444,42 @@ msgstr "Numero"
 msgid "Currency"
 msgstr "Valuta"
 
+#: src/pages/language/pickerdialog.cpp
+msgid "Add Language"
+msgstr "Aggiungi lingua"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search languages"
+msgstr "Cerca lingue"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading languages…"
+msgstr "Caricamento delle lingue…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No languages found"
+msgstr "Nessuna lingua trovata"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose Region"
+msgstr "Scegli zona"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search regions"
+msgstr "Cerca zone"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose"
+msgstr "Scegli"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading regions…"
+msgstr "Caricamento delle zone…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No regions found"
+msgstr "Nessuna zona trovata"
+
 #: src/pages/language/preferredlanguagelist.cpp
 msgid "System language"
 msgstr "Lingua di sistema"
@@ -1507,6 +1515,52 @@ msgstr "Accelerazione del mouse"
 #: src/pages/mouse/mousepage.cpp src/pages/touchpad/touchpadpage.cpp
 msgid "Pointer speed"
 msgstr "Velocità del puntatore"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv4"
+msgstr "Configura IPv4"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Subnet Mask"
+msgstr "Subnet mask"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv6"
+msgstr "Configura IPv6"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Prefix Length"
+msgstr "Lunghezza del prefisso"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Automatic DNS"
+msgstr "DNS automatico"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "DNS Servers"
+msgstr "Server DNS"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IP Address"
+msgstr "Indirizzo IP"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Router"
+msgstr "Router"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Optional"
+msgstr "Facoltativo"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "These servers are asked before the network's own."
+msgstr "Questi server vengono interrogati prima di quelli della rete."
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Saving…"
+msgstr "Salvataggio…"
 
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Auto-Join"
@@ -1558,52 +1612,6 @@ msgstr "DNS"
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Forget this network"
 msgstr "Dimentica questa rete"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv4"
-msgstr "Configura IPv4"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "IP Address"
-msgstr "Indirizzo IP"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Subnet Mask"
-msgstr "Subnet mask"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Router"
-msgstr "Router"
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Optional"
-msgstr "Facoltativo"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv6"
-msgstr "Configura IPv6"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Prefix Length"
-msgstr "Lunghezza del prefisso"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Automatic DNS"
-msgstr "DNS automatico"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "DNS Servers"
-msgstr "Server DNS"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "These servers are asked before the network's own."
-msgstr "Questi server vengono interrogati prima di quelli della rete."
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpndialogs.cpp
-msgid "Saving…"
-msgstr "Salvataggio…"
 
 #: src/pages/network/ethernet/ethernetpage.cpp src/window/pagelist.cpp
 msgid "Ethernet"
@@ -1723,18 +1731,24 @@ msgstr "Proxy FTP"
 msgid "SOCKS proxy"
 msgstr "Proxy SOCKS"
 
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/network/vpn/vpndialogs.cpp
+#, python-brace-format
+msgid "VPN configurations ({patterns})"
+msgstr "Configurazioni VPN ({patterns})"
+
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Add VPN"
 msgstr "Aggiungi VPN"
 
 #: src/pages/network/vpn/vpndialogs.cpp
-msgid "Type"
-msgstr "Tipo"
-
-#: src/pages/network/vpn/vpndialogs.cpp
 #, python-brace-format
 msgid "{type} (Not Installed)"
 msgstr "{type} (non installato)"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Type"
+msgstr "Tipo"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Status"
@@ -1747,12 +1761,6 @@ msgstr "Esporta in un file…"
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Export VPN Configuration"
 msgstr "Esporta configurazione VPN"
-
-#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
-#: src/pages/network/vpn/vpndialogs.cpp src/pages/network/vpn/vpnpage.cpp
-#, python-brace-format
-msgid "VPN configurations ({patterns})"
-msgstr "Configurazioni VPN ({patterns})"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Remove VPN"
@@ -1767,16 +1775,16 @@ msgid "Show advanced options"
 msgstr "Mostra opzioni avanzate"
 
 #: src/pages/network/vpn/vpneditor.cpp
+msgid "Hide advanced options"
+msgstr "Nascondi opzioni avanzate"
+
+#: src/pages/network/vpn/vpneditor.cpp
 msgid "Asked on connect"
 msgstr "Richiesta alla connessione"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Choose…"
 msgstr "Scegli…"
-
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Hide advanced options"
-msgstr "Nascondi opzioni avanzate"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Private key"
@@ -1858,6 +1866,7 @@ msgid "Peer {number}"
 msgstr "Peer {number}"
 
 #: src/pages/network/vpn/vpneditor.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Name"
 msgstr "Nome"
 
@@ -2104,6 +2113,26 @@ msgstr "Nessuna app può controllare questo computer senza chiedere."
 msgid "An app you always allow can let its agent see the screen and use the pointer and keyboard without asking first. The Stop button in the menu bar still shows while it is in control."
 msgstr "Un’app che consenti sempre può permettere al suo agente di vedere lo schermo e usare puntatore e tastiera senza chiedere prima. Il pulsante di arresto nella barra dei menu resta visibile finché ha il controllo."
 
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Add Custom Shortcut"
+msgstr "Aggiungi scorciatoia personalizzata"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Edit Custom Shortcut"
+msgstr "Modifica scorciatoia personalizzata"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "e.g. Launcher"
+msgstr "Es. Avviatore"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Command"
+msgstr "Comando"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "The command runs through the shell, as if typed in a terminal. After saving, choose the keys that run it."
+msgstr "La shell esegue il comando come se lo digitassi in un terminale. Dopo aver salvato, scegli i tasti per eseguirlo."
+
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Press the new shortcut…"
 msgstr "Premi la nuova scorciatoia…"
@@ -2125,8 +2154,17 @@ msgid "Restore default"
 msgstr "Ripristina predefinita"
 
 #: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Edit…"
+msgstr "Modifica…"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Change"
 msgstr "Modifica"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+#, python-brace-format
+msgid "Runs: {command}"
+msgstr "Esegue: {command}"
 
 #. TRANSLATORS: the group of keyboard shortcuts that act on windows.
 #: src/pages/shortcuts/shortcutsmodel.cpp
@@ -2140,6 +2178,11 @@ msgstr "Desktop virtuali"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Screenshots and Recording"
 msgstr "Screenshot e registrazione"
+
+#. TRANSLATORS: the group of keyboard shortcuts the user made to run commands.
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Custom Shortcuts"
+msgstr "Scorciatoie personalizzate"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Open Apps"
@@ -2294,146 +2337,6 @@ msgid "Stop screen recording"
 msgstr "Interrompi la registrazione dello schermo"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Esc"
-msgstr "Esc"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Enter"
-msgstr "Invio"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Space"
-msgstr "Spazio"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Backspace"
-msgstr "Backspace"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Delete"
-msgstr "Canc"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Insert"
-msgstr "Ins"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home"
-msgstr "Home"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "End"
-msgstr "Fine"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Up"
-msgstr "PgSu"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Down"
-msgstr "PgGiù"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Print Screen"
-msgstr "Stamp"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Tab"
-msgstr "Tab"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Menu"
-msgstr "Menu"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Up"
-msgstr "Volume su"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Down"
-msgstr "Volume giù"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mute"
-msgstr "Disattiva audio"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Up"
-msgstr "Luminosità su"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Down"
-msgstr "Luminosità giù"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Play/Pause"
-msgstr "Riproduci/Pausa"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Pause"
-msgstr "Pausa"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Next Track"
-msgstr "Traccia successiva"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Previous Track"
-msgstr "Traccia precedente"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Stop"
-msgstr "Stop"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Calculator"
-msgstr "Calcolatrice"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "File Manager"
-msgstr "Gestore file"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Search"
-msgstr "Cerca"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home Page"
-msgstr "Pagina iniziale"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mail"
-msgstr "Posta"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut service is not available."
 msgstr "Il servizio delle scorciatoie non è disponibile."
 
@@ -2488,12 +2391,24 @@ msgid "This shortcut no longer exists."
 msgstr "Questa scorciatoia non esiste più."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Enter the command to run."
+msgstr "Inserisci il comando da eseguire."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "You have reached the maximum number of custom shortcuts."
+msgstr "Hai raggiunto il numero massimo di scorciatoie personalizzate."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut could not be changed."
 msgstr "Impossibile modificare la scorciatoia."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
 msgstr "Le scorciatoie da tastiera sono gestite dal compositor di Cutefish, che non è in esecuzione."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Add custom shortcut…"
+msgstr "Aggiungi scorciatoia personalizzata…"
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"
@@ -2765,7 +2680,7 @@ msgstr "Scegli cartella…"
 msgid "Add Wallpaper Folder"
 msgstr "Aggiungi cartella di sfondi"
 
-#: src/widgets/searchfield.cpp src/window/sidebar.cpp
+#: src/widgets/searchfield.h src/window/sidebar.cpp
 msgid "Search"
 msgstr "Cerca"
 
@@ -2917,11 +2832,122 @@ msgstr "tasti di scelta rapida, combinazioni di tasti, hotkey"
 msgid "license, copyright, source code, open source"
 msgstr "licenza, copyright, codice sorgente, open source"
 
-#: src/window/settingswindow.cpp src/window/sidebar.cpp
-#: cutefish-settings.desktop
+#: src/window/settingswindow.cpp cutefish-settings.desktop
 msgid "Settings"
 msgstr "Impostazioni"
 
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Nessun risultato"
+
+#~ msgctxt "key"
+#~ msgid "Esc"
+#~ msgstr "Esc"
+
+#~ msgctxt "key"
+#~ msgid "Enter"
+#~ msgstr "Invio"
+
+#~ msgctxt "key"
+#~ msgid "Space"
+#~ msgstr "Spazio"
+
+#~ msgctxt "key"
+#~ msgid "Backspace"
+#~ msgstr "Backspace"
+
+#~ msgctxt "key"
+#~ msgid "Delete"
+#~ msgstr "Canc"
+
+#~ msgctxt "key"
+#~ msgid "Insert"
+#~ msgstr "Ins"
+
+#~ msgctxt "key"
+#~ msgid "Home"
+#~ msgstr "Home"
+
+#~ msgctxt "key"
+#~ msgid "End"
+#~ msgstr "Fine"
+
+#~ msgctxt "key"
+#~ msgid "Page Up"
+#~ msgstr "PgSu"
+
+#~ msgctxt "key"
+#~ msgid "Page Down"
+#~ msgstr "PgGiù"
+
+#~ msgctxt "key"
+#~ msgid "Print Screen"
+#~ msgstr "Stamp"
+
+#~ msgctxt "key"
+#~ msgid "Tab"
+#~ msgstr "Tab"
+
+#~ msgctxt "key"
+#~ msgid "Menu"
+#~ msgstr "Menu"
+
+#~ msgctxt "key"
+#~ msgid "Volume Up"
+#~ msgstr "Volume su"
+
+#~ msgctxt "key"
+#~ msgid "Volume Down"
+#~ msgstr "Volume giù"
+
+#~ msgctxt "key"
+#~ msgid "Mute"
+#~ msgstr "Disattiva audio"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Up"
+#~ msgstr "Luminosità su"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Down"
+#~ msgstr "Luminosità giù"
+
+#~ msgctxt "key"
+#~ msgid "Play/Pause"
+#~ msgstr "Riproduci/Pausa"
+
+#~ msgctxt "key"
+#~ msgid "Pause"
+#~ msgstr "Pausa"
+
+#~ msgctxt "key"
+#~ msgid "Next Track"
+#~ msgstr "Traccia successiva"
+
+#~ msgctxt "key"
+#~ msgid "Previous Track"
+#~ msgstr "Traccia precedente"
+
+#~ msgctxt "key"
+#~ msgid "Stop"
+#~ msgstr "Stop"
+
+#~ msgctxt "key"
+#~ msgid "Calculator"
+#~ msgstr "Calcolatrice"
+
+#~ msgctxt "key"
+#~ msgid "File Manager"
+#~ msgstr "Gestore file"
+
+#~ msgctxt "key"
+#~ msgid "Search"
+#~ msgstr "Cerca"
+
+#~ msgctxt "key"
+#~ msgid "Home Page"
+#~ msgstr "Pagina iniziale"
+
+#~ msgctxt "key"
+#~ msgid "Mail"
+#~ msgstr "Posta"

@@ -2,10 +2,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-12-05 09:13+0800\n"
+"POT-Creation-Date: 2026-12-20 23:05+0800\n"
 "PO-Revision-Date: 2026-12-05 09:13+0800\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -165,12 +165,12 @@ msgstr "Poistetaanko käyttäjä ”{name}”? Kotikansio sisältöineen poistet
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
-#: src/pages/language/addlanguagedialog.cpp
-#: src/pages/language/chooseregiondialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/language/pickerdialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/hotspot/hotspotpage.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 #: src/pages/shortcuts/shortcutspage.cpp
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -179,6 +179,7 @@ msgstr "Peruuta"
 
 #: src/pages/accounts/accountspage.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Delete"
 msgstr "Poista"
 
@@ -191,8 +192,9 @@ msgid "Choose File…"
 msgstr "Valitse tiedosto…"
 
 #: src/pages/accounts/picturedialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/proxy/proxypage.cpp src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Save"
 msgstr "Tallenna"
 
@@ -204,7 +206,6 @@ msgstr "Kuvatiedostot ({patterns})"
 
 #. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
 #: src/pages/accounts/picturedialog.cpp src/pages/network/vpn/vpndialogs.cpp
-#: src/pages/network/vpn/vpnpage.cpp
 msgid "All files (*)"
 msgstr "Kaikki tiedostot (*)"
 
@@ -233,9 +234,10 @@ msgid "Administrator"
 msgstr "Ylläpitäjä"
 
 #: src/pages/accounts/userdialogs.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/vpn/vpneditor.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Required"
 msgstr "Pakollinen"
 
@@ -284,8 +286,9 @@ msgstr "Salasanan vaihto ei valmistunut ajoissa"
 msgid "Add new user"
 msgstr "Lisää uusi käyttäjä"
 
-#: src/pages/accounts/userdialogs.cpp src/pages/language/addlanguagedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/language/pickerdialog.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Add"
 msgstr "Lisää"
 
@@ -994,6 +997,18 @@ msgid "Smart hide"
 msgstr "Älykäs piilotus"
 
 #: src/pages/dock/dockpage.cpp
+msgid "Minimize effect"
+msgstr "Pienennystehoste"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Scale effect"
+msgstr "Skaalaustehoste"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Genie effect"
+msgstr "Taikalampputehoste"
+
+#: src/pages/dock/dockpage.cpp
 msgid "Minimized windows area"
 msgstr "Pienennettyjen ikkunoiden alue"
 
@@ -1192,43 +1207,6 @@ msgstr "Reunanpehmennys"
 msgid "General"
 msgstr "Yleiset"
 
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Control"
-msgstr "Control"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Ctrl"
-msgstr "Ctrl"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Option"
-msgstr "Option"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Alt"
-msgstr "Alt"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Shift"
-msgstr "Vaihto"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Command"
-msgstr "Komento"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Meta"
-msgstr "Meta"
-
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Show All Windows"
 msgstr "Näytä kaikki ikkunat"
@@ -1244,6 +1222,48 @@ msgstr "Sovellukset"
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Lock Screen"
 msgstr "Lukitusnäyttö"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Control"
+msgstr "Control"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Option"
+msgstr "Option"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Shift"
+msgstr "Vaihto"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Command"
+msgstr "Komento"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Meta"
+msgstr "Meta"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Hot corners are managed by the Cutefish compositor, which is not running."
@@ -1329,48 +1349,12 @@ msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be c
 msgstr "Ctrl on pikanäppäinmuunnin ja Alt vaihtaa ikkunoita. Pikanäppäimiä voi muuttaa kohdassa Pikanäppäimet."
 
 #: src/pages/keyboard/layoutpage.cpp
-msgid "No layouts found"
-msgstr "Asetteluja ei löytynyt"
-
-#: src/pages/keyboard/layoutpage.cpp
 msgid "Search layouts"
 msgstr "Hae asetteluja"
 
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Add Language"
-msgstr "Lisää kieli"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Search languages"
-msgstr "Hae kieliä"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Loading languages…"
-msgstr "Ladataan kieliä…"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "No languages found"
-msgstr "Kieliä ei löytynyt"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose Region"
-msgstr "Valitse alue"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Search regions"
-msgstr "Hae alueita"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose"
-msgstr "Valitse"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Loading regions…"
-msgstr "Ladataan alueita…"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "No regions found"
-msgstr "Alueita ei löytynyt"
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No layouts found"
+msgstr "Asetteluja ei löytynyt"
 
 #: src/pages/language/language.cpp
 msgid "Could not save preferred languages. Please try again."
@@ -1460,6 +1444,42 @@ msgstr "Luku"
 msgid "Currency"
 msgstr "Valuutta"
 
+#: src/pages/language/pickerdialog.cpp
+msgid "Add Language"
+msgstr "Lisää kieli"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search languages"
+msgstr "Hae kieliä"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading languages…"
+msgstr "Ladataan kieliä…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No languages found"
+msgstr "Kieliä ei löytynyt"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose Region"
+msgstr "Valitse alue"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search regions"
+msgstr "Hae alueita"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose"
+msgstr "Valitse"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading regions…"
+msgstr "Ladataan alueita…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No regions found"
+msgstr "Alueita ei löytynyt"
+
 #: src/pages/language/preferredlanguagelist.cpp
 msgid "System language"
 msgstr "Järjestelmän kieli"
@@ -1495,6 +1515,52 @@ msgstr "Hiiren kiihdytys"
 #: src/pages/mouse/mousepage.cpp src/pages/touchpad/touchpadpage.cpp
 msgid "Pointer speed"
 msgstr "Osoittimen nopeus"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv4"
+msgstr "Määritä IPv4"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Subnet Mask"
+msgstr "Aliverkon peite"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv6"
+msgstr "Määritä IPv6"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Prefix Length"
+msgstr "Etuliitteen pituus"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Automatic DNS"
+msgstr "Automaattinen DNS"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "DNS Servers"
+msgstr "DNS-palvelimet"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IP Address"
+msgstr "IP-osoite"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Router"
+msgstr "Reititin"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Optional"
+msgstr "Valinnainen"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "These servers are asked before the network's own."
+msgstr "Näitä palvelimia käytetään ennen verkon omia palvelimia."
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Saving…"
+msgstr "Tallennetaan…"
 
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Auto-Join"
@@ -1546,52 +1612,6 @@ msgstr "DNS"
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Forget this network"
 msgstr "Unohda tämä verkko"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv4"
-msgstr "Määritä IPv4"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "IP Address"
-msgstr "IP-osoite"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Subnet Mask"
-msgstr "Aliverkon peite"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Router"
-msgstr "Reititin"
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Optional"
-msgstr "Valinnainen"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv6"
-msgstr "Määritä IPv6"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Prefix Length"
-msgstr "Etuliitteen pituus"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Automatic DNS"
-msgstr "Automaattinen DNS"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "DNS Servers"
-msgstr "DNS-palvelimet"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "These servers are asked before the network's own."
-msgstr "Näitä palvelimia käytetään ennen verkon omia palvelimia."
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpndialogs.cpp
-msgid "Saving…"
-msgstr "Tallennetaan…"
 
 #: src/pages/network/ethernet/ethernetpage.cpp src/window/pagelist.cpp
 msgid "Ethernet"
@@ -1711,18 +1731,24 @@ msgstr "FTP-välityspalvelin"
 msgid "SOCKS proxy"
 msgstr "SOCKS-välityspalvelin"
 
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/network/vpn/vpndialogs.cpp
+#, python-brace-format
+msgid "VPN configurations ({patterns})"
+msgstr "VPN-määritykset ({patterns})"
+
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Add VPN"
 msgstr "Lisää VPN"
 
 #: src/pages/network/vpn/vpndialogs.cpp
-msgid "Type"
-msgstr "Tyyppi"
-
-#: src/pages/network/vpn/vpndialogs.cpp
 #, python-brace-format
 msgid "{type} (Not Installed)"
 msgstr "{type} (ei asennettu)"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Type"
+msgstr "Tyyppi"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Status"
@@ -1735,12 +1761,6 @@ msgstr "Vie tiedostoon…"
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Export VPN Configuration"
 msgstr "Vie VPN-määritys"
-
-#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
-#: src/pages/network/vpn/vpndialogs.cpp src/pages/network/vpn/vpnpage.cpp
-#, python-brace-format
-msgid "VPN configurations ({patterns})"
-msgstr "VPN-määritykset ({patterns})"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Remove VPN"
@@ -1755,16 +1775,16 @@ msgid "Show advanced options"
 msgstr "Näytä lisäasetukset"
 
 #: src/pages/network/vpn/vpneditor.cpp
+msgid "Hide advanced options"
+msgstr "Piilota lisäasetukset"
+
+#: src/pages/network/vpn/vpneditor.cpp
 msgid "Asked on connect"
 msgstr "Kysy yhdistettäessä"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Choose…"
 msgstr "Valitse…"
-
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Hide advanced options"
-msgstr "Piilota lisäasetukset"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Private key"
@@ -1846,6 +1866,7 @@ msgid "Peer {number}"
 msgstr "Vertaislaite {number}"
 
 #: src/pages/network/vpn/vpneditor.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Name"
 msgstr "Nimi"
 
@@ -2092,6 +2113,26 @@ msgstr "Mikään sovellus ei saa ohjata tätä tietokonetta kysymättä lupaa."
 msgid "An app you always allow can let its agent see the screen and use the pointer and keyboard without asking first. The Stop button in the menu bar still shows while it is in control."
 msgstr "Aina sallittu sovellus voi antaa agenttinsa nähdä näytön ja käyttää osoitinta sekä näppäimistöä kysymättä ensin lupaa. Ohjauksen aikana valikkopalkissa näkyy silti Pysäytä-painike."
 
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Add Custom Shortcut"
+msgstr "Lisää oma pikanäppäin"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Edit Custom Shortcut"
+msgstr "Muokkaa omaa pikanäppäintä"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "e.g. Launcher"
+msgstr "Esim. Käynnistin"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Command"
+msgstr "Komento"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "The command runs through the shell, as if typed in a terminal. After saving, choose the keys that run it."
+msgstr "Komentotulkki suorittaa komennon aivan kuin kirjoittaisit sen päätteeseen. Valitse tallennuksen jälkeen näppäimet, joilla komento suoritetaan."
+
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Press the new shortcut…"
 msgstr "Paina uutta pikanäppäintä…"
@@ -2113,8 +2154,17 @@ msgid "Restore default"
 msgstr "Palauta oletus"
 
 #: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Edit…"
+msgstr "Muokkaa…"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Change"
 msgstr "Vaihda"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+#, python-brace-format
+msgid "Runs: {command}"
+msgstr "Suorittaa: {command}"
 
 #. TRANSLATORS: the group of keyboard shortcuts that act on windows.
 #: src/pages/shortcuts/shortcutsmodel.cpp
@@ -2128,6 +2178,11 @@ msgstr "Työpöydät"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Screenshots and Recording"
 msgstr "Kuvakaappaukset ja tallennus"
+
+#. TRANSLATORS: the group of keyboard shortcuts the user made to run commands.
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Custom Shortcuts"
+msgstr "Omat pikanäppäimet"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Open Apps"
@@ -2282,146 +2337,6 @@ msgid "Stop screen recording"
 msgstr "Lopeta näytön tallennus"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Esc"
-msgstr "Esc"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Space"
-msgstr "Välilyönti"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Backspace"
-msgstr "Askelpalautin"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Delete"
-msgstr "Poista"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Insert"
-msgstr "Insert"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home"
-msgstr "Home"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "End"
-msgstr "End"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Up"
-msgstr "Page Up"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Down"
-msgstr "Page Down"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Print Screen"
-msgstr "Print Screen"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Tab"
-msgstr "Sarkain"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Menu"
-msgstr "Valikko"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Up"
-msgstr "Lisää äänenvoimakkuutta"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Down"
-msgstr "Vähennä äänenvoimakkuutta"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mute"
-msgstr "Mykistä"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Up"
-msgstr "Lisää kirkkautta"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Down"
-msgstr "Vähennä kirkkautta"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Play/Pause"
-msgstr "Toista/keskeytä"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Pause"
-msgstr "Keskeytä"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Next Track"
-msgstr "Seuraava raita"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Previous Track"
-msgstr "Edellinen raita"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Stop"
-msgstr "Pysäytä"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Calculator"
-msgstr "Laskin"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "File Manager"
-msgstr "Tiedostonhallinta"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Search"
-msgstr "Hae"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home Page"
-msgstr "Kotisivu"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mail"
-msgstr "Sähköposti"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut service is not available."
 msgstr "Pikanäppäinpalvelu ei ole käytettävissä."
 
@@ -2476,12 +2391,24 @@ msgid "This shortcut no longer exists."
 msgstr "Tätä pikanäppäintä ei ole enää olemassa."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Enter the command to run."
+msgstr "Anna suoritettava komento."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "You have reached the maximum number of custom shortcuts."
+msgstr "Omien pikanäppäinten enimmäismäärä on saavutettu."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut could not be changed."
 msgstr "Pikanäppäintä ei voitu muuttaa."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
 msgstr "Pikanäppäimiä hallitsee Cutefish-koostin, joka ei ole käynnissä."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Add custom shortcut…"
+msgstr "Lisää oma pikanäppäin…"
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"
@@ -2753,7 +2680,7 @@ msgstr "Valitse kansio…"
 msgid "Add Wallpaper Folder"
 msgstr "Lisää taustakuvakansio"
 
-#: src/widgets/searchfield.cpp src/window/sidebar.cpp
+#: src/widgets/searchfield.h src/window/sidebar.cpp
 msgid "Search"
 msgstr "Hae"
 
@@ -2905,11 +2832,122 @@ msgstr "pikanäppäimet;näppäinsidonnat;"
 msgid "license, copyright, source code, open source"
 msgstr "lisenssi;tekijänoikeus;lähdekoodi;avoin lähdekoodi;"
 
-#: src/window/settingswindow.cpp src/window/sidebar.cpp
-#: cutefish-settings.desktop
+#: src/window/settingswindow.cpp cutefish-settings.desktop
 msgid "Settings"
 msgstr "Asetukset"
 
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Ei tuloksia"
+
+#~ msgctxt "key"
+#~ msgid "Esc"
+#~ msgstr "Esc"
+
+#~ msgctxt "key"
+#~ msgid "Enter"
+#~ msgstr "Enter"
+
+#~ msgctxt "key"
+#~ msgid "Space"
+#~ msgstr "Välilyönti"
+
+#~ msgctxt "key"
+#~ msgid "Backspace"
+#~ msgstr "Askelpalautin"
+
+#~ msgctxt "key"
+#~ msgid "Delete"
+#~ msgstr "Poista"
+
+#~ msgctxt "key"
+#~ msgid "Insert"
+#~ msgstr "Insert"
+
+#~ msgctxt "key"
+#~ msgid "Home"
+#~ msgstr "Home"
+
+#~ msgctxt "key"
+#~ msgid "End"
+#~ msgstr "End"
+
+#~ msgctxt "key"
+#~ msgid "Page Up"
+#~ msgstr "Page Up"
+
+#~ msgctxt "key"
+#~ msgid "Page Down"
+#~ msgstr "Page Down"
+
+#~ msgctxt "key"
+#~ msgid "Print Screen"
+#~ msgstr "Print Screen"
+
+#~ msgctxt "key"
+#~ msgid "Tab"
+#~ msgstr "Sarkain"
+
+#~ msgctxt "key"
+#~ msgid "Menu"
+#~ msgstr "Valikko"
+
+#~ msgctxt "key"
+#~ msgid "Volume Up"
+#~ msgstr "Lisää äänenvoimakkuutta"
+
+#~ msgctxt "key"
+#~ msgid "Volume Down"
+#~ msgstr "Vähennä äänenvoimakkuutta"
+
+#~ msgctxt "key"
+#~ msgid "Mute"
+#~ msgstr "Mykistä"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Up"
+#~ msgstr "Lisää kirkkautta"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Down"
+#~ msgstr "Vähennä kirkkautta"
+
+#~ msgctxt "key"
+#~ msgid "Play/Pause"
+#~ msgstr "Toista/keskeytä"
+
+#~ msgctxt "key"
+#~ msgid "Pause"
+#~ msgstr "Keskeytä"
+
+#~ msgctxt "key"
+#~ msgid "Next Track"
+#~ msgstr "Seuraava raita"
+
+#~ msgctxt "key"
+#~ msgid "Previous Track"
+#~ msgstr "Edellinen raita"
+
+#~ msgctxt "key"
+#~ msgid "Stop"
+#~ msgstr "Pysäytä"
+
+#~ msgctxt "key"
+#~ msgid "Calculator"
+#~ msgstr "Laskin"
+
+#~ msgctxt "key"
+#~ msgid "File Manager"
+#~ msgstr "Tiedostonhallinta"
+
+#~ msgctxt "key"
+#~ msgid "Search"
+#~ msgstr "Hae"
+
+#~ msgctxt "key"
+#~ msgid "Home Page"
+#~ msgstr "Kotisivu"
+
+#~ msgctxt "key"
+#~ msgid "Mail"
+#~ msgstr "Sähköposti"

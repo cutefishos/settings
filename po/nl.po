@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-12-05 09:13+0800\n"
+"POT-Creation-Date: 2026-12-20 23:05+0800\n"
 "PO-Revision-Date: 2026-11-29 22:22+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -165,12 +165,12 @@ msgstr "Gebruiker “{name}” verwijderen? De thuismap en de inhoud ervan worde
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
-#: src/pages/language/addlanguagedialog.cpp
-#: src/pages/language/chooseregiondialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/language/pickerdialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/hotspot/hotspotpage.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 #: src/pages/shortcuts/shortcutspage.cpp
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -179,6 +179,7 @@ msgstr "Annuleren"
 
 #: src/pages/accounts/accountspage.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Delete"
 msgstr "Verwijderen"
 
@@ -191,8 +192,9 @@ msgid "Choose File…"
 msgstr "Kies bestand…"
 
 #: src/pages/accounts/picturedialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/proxy/proxypage.cpp src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Save"
 msgstr "Opslaan"
 
@@ -204,7 +206,6 @@ msgstr "Afbeeldingsbestanden ({patterns})"
 
 #. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
 #: src/pages/accounts/picturedialog.cpp src/pages/network/vpn/vpndialogs.cpp
-#: src/pages/network/vpn/vpnpage.cpp
 msgid "All files (*)"
 msgstr "Alle bestanden (*)"
 
@@ -233,9 +234,10 @@ msgid "Administrator"
 msgstr "Beheerder"
 
 #: src/pages/accounts/userdialogs.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/vpn/vpneditor.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Required"
 msgstr "Vereist"
 
@@ -284,8 +286,9 @@ msgstr "De wachtwoordwijziging is niet op tijd voltooid"
 msgid "Add new user"
 msgstr "Nieuwe gebruiker toevoegen"
 
-#: src/pages/accounts/userdialogs.cpp src/pages/language/addlanguagedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/language/pickerdialog.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Add"
 msgstr "Toevoegen"
 
@@ -1204,43 +1207,6 @@ msgstr "Anti-aliasing"
 msgid "General"
 msgstr "Algemeen"
 
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Control"
-msgstr "Control"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Ctrl"
-msgstr "Ctrl"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Option"
-msgstr "Option"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Alt"
-msgstr "Alt"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Shift"
-msgstr "Shift"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Command"
-msgstr "Command"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Meta"
-msgstr "Meta"
-
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Show All Windows"
 msgstr "Alle vensters tonen"
@@ -1256,6 +1222,48 @@ msgstr "Apps"
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Lock Screen"
 msgstr "Scherm vergrendelen"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Control"
+msgstr "Control"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Option"
+msgstr "Option"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Command"
+msgstr "Command"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Meta"
+msgstr "Meta"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Hot corners are managed by the Cutefish compositor, which is not running."
@@ -1341,48 +1349,12 @@ msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be c
 msgstr "Ctrl is de sneltoets en Alt wisselt van venster. De sneltoetsen kunnen worden gewijzigd in Sneltoetsen."
 
 #: src/pages/keyboard/layoutpage.cpp
-msgid "No layouts found"
-msgstr "Geen indelingen gevonden"
-
-#: src/pages/keyboard/layoutpage.cpp
 msgid "Search layouts"
 msgstr "Indelingen zoeken"
 
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Add Language"
-msgstr "Taal toevoegen"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Search languages"
-msgstr "Talen zoeken"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Loading languages…"
-msgstr "Talen laden…"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "No languages found"
-msgstr "Geen talen gevonden"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose Region"
-msgstr "Kies regio"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Search regions"
-msgstr "Regio's zoeken"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose"
-msgstr "Kiezen"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Loading regions…"
-msgstr "Regio's laden…"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "No regions found"
-msgstr "Geen regio's gevonden"
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No layouts found"
+msgstr "Geen indelingen gevonden"
 
 #: src/pages/language/language.cpp
 msgid "Could not save preferred languages. Please try again."
@@ -1472,6 +1444,42 @@ msgstr "Getal"
 msgid "Currency"
 msgstr "Valuta"
 
+#: src/pages/language/pickerdialog.cpp
+msgid "Add Language"
+msgstr "Taal toevoegen"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search languages"
+msgstr "Talen zoeken"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading languages…"
+msgstr "Talen laden…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No languages found"
+msgstr "Geen talen gevonden"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose Region"
+msgstr "Kies regio"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search regions"
+msgstr "Regio's zoeken"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose"
+msgstr "Kiezen"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading regions…"
+msgstr "Regio's laden…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No regions found"
+msgstr "Geen regio's gevonden"
+
 #: src/pages/language/preferredlanguagelist.cpp
 msgid "System language"
 msgstr "Systeemtaal"
@@ -1507,6 +1515,52 @@ msgstr "Muisversnelling"
 #: src/pages/mouse/mousepage.cpp src/pages/touchpad/touchpadpage.cpp
 msgid "Pointer speed"
 msgstr "Aanwijzersnelheid"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv4"
+msgstr "IPv4 configureren"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Subnet Mask"
+msgstr "Subnetmasker"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv6"
+msgstr "IPv6 configureren"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Prefix Length"
+msgstr "Prefixlengte"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Automatic DNS"
+msgstr "Automatische DNS"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "DNS Servers"
+msgstr "DNS-servers"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IP Address"
+msgstr "IP-adres"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Router"
+msgstr "Router"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Optional"
+msgstr "Optioneel"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "These servers are asked before the network's own."
+msgstr "Deze servers worden gevraagd vóór die van het netwerk zelf."
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Saving…"
+msgstr "Opslaan…"
 
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Auto-Join"
@@ -1558,52 +1612,6 @@ msgstr "DNS"
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Forget this network"
 msgstr "Dit netwerk vergeten"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv4"
-msgstr "IPv4 configureren"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "IP Address"
-msgstr "IP-adres"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Subnet Mask"
-msgstr "Subnetmasker"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Router"
-msgstr "Router"
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Optional"
-msgstr "Optioneel"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv6"
-msgstr "IPv6 configureren"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Prefix Length"
-msgstr "Prefixlengte"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Automatic DNS"
-msgstr "Automatische DNS"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "DNS Servers"
-msgstr "DNS-servers"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "These servers are asked before the network's own."
-msgstr "Deze servers worden gevraagd vóór die van het netwerk zelf."
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpndialogs.cpp
-msgid "Saving…"
-msgstr "Opslaan…"
 
 #: src/pages/network/ethernet/ethernetpage.cpp src/window/pagelist.cpp
 msgid "Ethernet"
@@ -1723,18 +1731,24 @@ msgstr "FTP-proxy"
 msgid "SOCKS proxy"
 msgstr "SOCKS-proxy"
 
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/network/vpn/vpndialogs.cpp
+#, python-brace-format
+msgid "VPN configurations ({patterns})"
+msgstr "VPN-configuraties ({patterns})"
+
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Add VPN"
 msgstr "VPN toevoegen"
 
 #: src/pages/network/vpn/vpndialogs.cpp
-msgid "Type"
-msgstr "Type"
-
-#: src/pages/network/vpn/vpndialogs.cpp
 #, python-brace-format
 msgid "{type} (Not Installed)"
 msgstr "{type} (niet geïnstalleerd)"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Type"
+msgstr "Type"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Status"
@@ -1747,12 +1761,6 @@ msgstr "Exporteren naar bestand…"
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Export VPN Configuration"
 msgstr "VPN-configuratie exporteren"
-
-#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
-#: src/pages/network/vpn/vpndialogs.cpp src/pages/network/vpn/vpnpage.cpp
-#, python-brace-format
-msgid "VPN configurations ({patterns})"
-msgstr "VPN-configuraties ({patterns})"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Remove VPN"
@@ -1767,16 +1775,16 @@ msgid "Show advanced options"
 msgstr "Geavanceerde opties tonen"
 
 #: src/pages/network/vpn/vpneditor.cpp
+msgid "Hide advanced options"
+msgstr "Geavanceerde opties verbergen"
+
+#: src/pages/network/vpn/vpneditor.cpp
 msgid "Asked on connect"
 msgstr "Gevraagd bij verbinden"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Choose…"
 msgstr "Kiezen…"
-
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Hide advanced options"
-msgstr "Geavanceerde opties verbergen"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Private key"
@@ -1858,6 +1866,7 @@ msgid "Peer {number}"
 msgstr "Peer {number}"
 
 #: src/pages/network/vpn/vpneditor.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Name"
 msgstr "Naam"
 
@@ -2104,6 +2113,26 @@ msgstr "Geen apps mogen deze computer bedienen zonder te vragen."
 msgid "An app you always allow can let its agent see the screen and use the pointer and keyboard without asking first. The Stop button in the menu bar still shows while it is in control."
 msgstr "Een app die je altijd toestaat, kan zijn agent het scherm laten zien en de aanwijzer en het toetsenbord laten gebruiken zonder eerst te vragen. De knop Stop in de menubalk blijft zichtbaar zolang de app de bediening heeft."
 
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Add Custom Shortcut"
+msgstr "Eigen sneltoets toevoegen"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Edit Custom Shortcut"
+msgstr "Eigen sneltoets bewerken"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "e.g. Launcher"
+msgstr "Bijv. Starter"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Command"
+msgstr "Opdracht"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "The command runs through the shell, as if typed in a terminal. After saving, choose the keys that run it."
+msgstr "De shell voert de opdracht uit alsof je deze in een terminal hebt getypt. Kies na het opslaan de toetsen waarmee je de opdracht uitvoert."
+
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Press the new shortcut…"
 msgstr "Druk op de nieuwe sneltoets…"
@@ -2125,8 +2154,17 @@ msgid "Restore default"
 msgstr "Standaard herstellen"
 
 #: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Edit…"
+msgstr "Bewerken…"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Change"
 msgstr "Wijzigen"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+#, python-brace-format
+msgid "Runs: {command}"
+msgstr "Voert uit: {command}"
 
 #. TRANSLATORS: the group of keyboard shortcuts that act on windows.
 #: src/pages/shortcuts/shortcutsmodel.cpp
@@ -2140,6 +2178,11 @@ msgstr "Bureaus"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Screenshots and Recording"
 msgstr "Schermafbeeldingen en opnamen"
+
+#. TRANSLATORS: the group of keyboard shortcuts the user made to run commands.
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Custom Shortcuts"
+msgstr "Eigen sneltoetsen"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Open Apps"
@@ -2294,146 +2337,6 @@ msgid "Stop screen recording"
 msgstr "Schermopname stoppen"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Esc"
-msgstr "Esc"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Space"
-msgstr "Spatie"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Backspace"
-msgstr "Backspace"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Delete"
-msgstr "Delete"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Insert"
-msgstr "Insert"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home"
-msgstr "Home"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "End"
-msgstr "End"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Up"
-msgstr "Page Up"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Down"
-msgstr "Page Down"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Print Screen"
-msgstr "Print Screen"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Tab"
-msgstr "Tab"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Menu"
-msgstr "Menu"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Up"
-msgstr "Volume omhoog"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Down"
-msgstr "Volume omlaag"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mute"
-msgstr "Geluid uit"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Up"
-msgstr "Helderheid omhoog"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Down"
-msgstr "Helderheid omlaag"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Play/Pause"
-msgstr "Afspelen/pauzeren"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Pause"
-msgstr "Pauze"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Next Track"
-msgstr "Volgende track"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Previous Track"
-msgstr "Vorige track"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Stop"
-msgstr "Stop"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Calculator"
-msgstr "Rekenmachine"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "File Manager"
-msgstr "Bestandsbeheer"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Search"
-msgstr "Zoeken"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home Page"
-msgstr "Startpagina"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mail"
-msgstr "Mail"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut service is not available."
 msgstr "De sneltoetsdienst is niet beschikbaar."
 
@@ -2488,12 +2391,24 @@ msgid "This shortcut no longer exists."
 msgstr "Deze sneltoets bestaat niet meer."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Enter the command to run."
+msgstr "Typ de opdracht die je wilt uitvoeren."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "You have reached the maximum number of custom shortcuts."
+msgstr "Het maximale aantal eigen sneltoetsen is bereikt."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut could not be changed."
 msgstr "De sneltoets kan niet worden gewijzigd."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
 msgstr "Sneltoetsen worden beheerd door de Cutefish-compositor, die niet actief is."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Add custom shortcut…"
+msgstr "Eigen sneltoets toevoegen…"
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"
@@ -2765,7 +2680,7 @@ msgstr "Kies map…"
 msgid "Add Wallpaper Folder"
 msgstr "Achtergrondmap toevoegen"
 
-#: src/widgets/searchfield.cpp src/window/sidebar.cpp
+#: src/widgets/searchfield.h src/window/sidebar.cpp
 msgid "Search"
 msgstr "Zoeken"
 
@@ -2917,11 +2832,122 @@ msgstr "sneltoetsen, toetstoewijzingen"
 msgid "license, copyright, source code, open source"
 msgstr "licentie, copyright, broncode, open source"
 
-#: src/window/settingswindow.cpp src/window/sidebar.cpp
-#: cutefish-settings.desktop
+#: src/window/settingswindow.cpp cutefish-settings.desktop
 msgid "Settings"
 msgstr "Instellingen"
 
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Geen resultaten"
+
+#~ msgctxt "key"
+#~ msgid "Esc"
+#~ msgstr "Esc"
+
+#~ msgctxt "key"
+#~ msgid "Enter"
+#~ msgstr "Enter"
+
+#~ msgctxt "key"
+#~ msgid "Space"
+#~ msgstr "Spatie"
+
+#~ msgctxt "key"
+#~ msgid "Backspace"
+#~ msgstr "Backspace"
+
+#~ msgctxt "key"
+#~ msgid "Delete"
+#~ msgstr "Delete"
+
+#~ msgctxt "key"
+#~ msgid "Insert"
+#~ msgstr "Insert"
+
+#~ msgctxt "key"
+#~ msgid "Home"
+#~ msgstr "Home"
+
+#~ msgctxt "key"
+#~ msgid "End"
+#~ msgstr "End"
+
+#~ msgctxt "key"
+#~ msgid "Page Up"
+#~ msgstr "Page Up"
+
+#~ msgctxt "key"
+#~ msgid "Page Down"
+#~ msgstr "Page Down"
+
+#~ msgctxt "key"
+#~ msgid "Print Screen"
+#~ msgstr "Print Screen"
+
+#~ msgctxt "key"
+#~ msgid "Tab"
+#~ msgstr "Tab"
+
+#~ msgctxt "key"
+#~ msgid "Menu"
+#~ msgstr "Menu"
+
+#~ msgctxt "key"
+#~ msgid "Volume Up"
+#~ msgstr "Volume omhoog"
+
+#~ msgctxt "key"
+#~ msgid "Volume Down"
+#~ msgstr "Volume omlaag"
+
+#~ msgctxt "key"
+#~ msgid "Mute"
+#~ msgstr "Geluid uit"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Up"
+#~ msgstr "Helderheid omhoog"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Down"
+#~ msgstr "Helderheid omlaag"
+
+#~ msgctxt "key"
+#~ msgid "Play/Pause"
+#~ msgstr "Afspelen/pauzeren"
+
+#~ msgctxt "key"
+#~ msgid "Pause"
+#~ msgstr "Pauze"
+
+#~ msgctxt "key"
+#~ msgid "Next Track"
+#~ msgstr "Volgende track"
+
+#~ msgctxt "key"
+#~ msgid "Previous Track"
+#~ msgstr "Vorige track"
+
+#~ msgctxt "key"
+#~ msgid "Stop"
+#~ msgstr "Stop"
+
+#~ msgctxt "key"
+#~ msgid "Calculator"
+#~ msgstr "Rekenmachine"
+
+#~ msgctxt "key"
+#~ msgid "File Manager"
+#~ msgstr "Bestandsbeheer"
+
+#~ msgctxt "key"
+#~ msgid "Search"
+#~ msgstr "Zoeken"
+
+#~ msgctxt "key"
+#~ msgid "Home Page"
+#~ msgstr "Startpagina"
+
+#~ msgctxt "key"
+#~ msgid "Mail"
+#~ msgstr "Mail"

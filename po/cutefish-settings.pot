@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-12-05 09:13+0800\n"
+"POT-Creation-Date: 2026-12-20 23:05+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -166,12 +166,12 @@ msgstr ""
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
-#: src/pages/language/addlanguagedialog.cpp
-#: src/pages/language/chooseregiondialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/language/pickerdialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/hotspot/hotspotpage.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 #: src/pages/shortcuts/shortcutspage.cpp
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -180,6 +180,7 @@ msgstr ""
 
 #: src/pages/accounts/accountspage.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Delete"
 msgstr ""
 
@@ -192,8 +193,9 @@ msgid "Choose File…"
 msgstr ""
 
 #: src/pages/accounts/picturedialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/proxy/proxypage.cpp src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Save"
 msgstr ""
 
@@ -205,7 +207,6 @@ msgstr ""
 
 #. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
 #: src/pages/accounts/picturedialog.cpp src/pages/network/vpn/vpndialogs.cpp
-#: src/pages/network/vpn/vpnpage.cpp
 msgid "All files (*)"
 msgstr ""
 
@@ -234,9 +235,10 @@ msgid "Administrator"
 msgstr ""
 
 #: src/pages/accounts/userdialogs.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/vpn/vpneditor.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Required"
 msgstr ""
 
@@ -285,8 +287,9 @@ msgstr ""
 msgid "Add new user"
 msgstr ""
 
-#: src/pages/accounts/userdialogs.cpp src/pages/language/addlanguagedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/language/pickerdialog.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Add"
 msgstr ""
 
@@ -995,10 +998,6 @@ msgid "Smart hide"
 msgstr ""
 
 #: src/pages/dock/dockpage.cpp
-msgid "Minimized windows area"
-msgstr ""
-
-#: src/pages/dock/dockpage.cpp
 msgid "Minimize effect"
 msgstr ""
 
@@ -1008,6 +1007,10 @@ msgstr ""
 
 #: src/pages/dock/dockpage.cpp
 msgid "Genie effect"
+msgstr ""
+
+#: src/pages/dock/dockpage.cpp
+msgid "Minimized windows area"
 msgstr ""
 
 #: src/pages/dock/dockpage.cpp
@@ -1205,43 +1208,6 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Control"
-msgstr ""
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Ctrl"
-msgstr ""
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Option"
-msgstr ""
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Alt"
-msgstr ""
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Shift"
-msgstr ""
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Command"
-msgstr ""
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Meta"
-msgstr ""
-
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Show All Windows"
 msgstr ""
@@ -1256,6 +1222,48 @@ msgstr ""
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Lock Screen"
+msgstr ""
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Control"
+msgstr ""
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Ctrl"
+msgstr ""
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Option"
+msgstr ""
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Alt"
+msgstr ""
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Shift"
+msgstr ""
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Command"
+msgstr ""
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Meta"
 msgstr ""
 
 #: src/pages/hotcorners/hotcornerspage.cpp
@@ -1342,47 +1350,11 @@ msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be c
 msgstr ""
 
 #: src/pages/keyboard/layoutpage.cpp
-msgid "No layouts found"
-msgstr ""
-
-#: src/pages/keyboard/layoutpage.cpp
 msgid "Search layouts"
 msgstr ""
 
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Add Language"
-msgstr ""
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Search languages"
-msgstr ""
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Loading languages…"
-msgstr ""
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "No languages found"
-msgstr ""
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose Region"
-msgstr ""
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Search regions"
-msgstr ""
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose"
-msgstr ""
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Loading regions…"
-msgstr ""
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "No regions found"
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No layouts found"
 msgstr ""
 
 #: src/pages/language/language.cpp
@@ -1473,6 +1445,42 @@ msgstr ""
 msgid "Currency"
 msgstr ""
 
+#: src/pages/language/pickerdialog.cpp
+msgid "Add Language"
+msgstr ""
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search languages"
+msgstr ""
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading languages…"
+msgstr ""
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No languages found"
+msgstr ""
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose Region"
+msgstr ""
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search regions"
+msgstr ""
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose"
+msgstr ""
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading regions…"
+msgstr ""
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No regions found"
+msgstr ""
+
 #: src/pages/language/preferredlanguagelist.cpp
 msgid "System language"
 msgstr ""
@@ -1507,6 +1515,52 @@ msgstr ""
 
 #: src/pages/mouse/mousepage.cpp src/pages/touchpad/touchpadpage.cpp
 msgid "Pointer speed"
+msgstr ""
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv4"
+msgstr ""
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Subnet Mask"
+msgstr ""
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv6"
+msgstr ""
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Prefix Length"
+msgstr ""
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Automatic DNS"
+msgstr ""
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "DNS Servers"
+msgstr ""
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IP Address"
+msgstr ""
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Router"
+msgstr ""
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Optional"
+msgstr ""
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "These servers are asked before the network's own."
+msgstr ""
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Saving…"
 msgstr ""
 
 #: src/pages/network/common/detailsdialog.cpp
@@ -1558,52 +1612,6 @@ msgstr ""
 
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Forget this network"
-msgstr ""
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv4"
-msgstr ""
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "IP Address"
-msgstr ""
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Subnet Mask"
-msgstr ""
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Router"
-msgstr ""
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Optional"
-msgstr ""
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv6"
-msgstr ""
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Prefix Length"
-msgstr ""
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Automatic DNS"
-msgstr ""
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "DNS Servers"
-msgstr ""
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "These servers are asked before the network's own."
-msgstr ""
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpndialogs.cpp
-msgid "Saving…"
 msgstr ""
 
 #: src/pages/network/ethernet/ethernetpage.cpp src/window/pagelist.cpp
@@ -1724,17 +1732,23 @@ msgstr ""
 msgid "SOCKS proxy"
 msgstr ""
 
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/network/vpn/vpndialogs.cpp
+#, python-brace-format
+msgid "VPN configurations ({patterns})"
+msgstr ""
+
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Add VPN"
 msgstr ""
 
 #: src/pages/network/vpn/vpndialogs.cpp
-msgid "Type"
+#, python-brace-format
+msgid "{type} (Not Installed)"
 msgstr ""
 
 #: src/pages/network/vpn/vpndialogs.cpp
-#, python-brace-format
-msgid "{type} (Not Installed)"
+msgid "Type"
 msgstr ""
 
 #: src/pages/network/vpn/vpndialogs.cpp
@@ -1747,12 +1761,6 @@ msgstr ""
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Export VPN Configuration"
-msgstr ""
-
-#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
-#: src/pages/network/vpn/vpndialogs.cpp src/pages/network/vpn/vpnpage.cpp
-#, python-brace-format
-msgid "VPN configurations ({patterns})"
 msgstr ""
 
 #: src/pages/network/vpn/vpndialogs.cpp
@@ -1768,15 +1776,15 @@ msgid "Show advanced options"
 msgstr ""
 
 #: src/pages/network/vpn/vpneditor.cpp
+msgid "Hide advanced options"
+msgstr ""
+
+#: src/pages/network/vpn/vpneditor.cpp
 msgid "Asked on connect"
 msgstr ""
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Choose…"
-msgstr ""
-
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Hide advanced options"
 msgstr ""
 
 #: src/pages/network/vpn/vpneditor.cpp
@@ -1859,6 +1867,7 @@ msgid "Peer {number}"
 msgstr ""
 
 #: src/pages/network/vpn/vpneditor.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Name"
 msgstr ""
 
@@ -2105,6 +2114,26 @@ msgstr ""
 msgid "An app you always allow can let its agent see the screen and use the pointer and keyboard without asking first. The Stop button in the menu bar still shows while it is in control."
 msgstr ""
 
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Add Custom Shortcut"
+msgstr ""
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Edit Custom Shortcut"
+msgstr ""
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "e.g. Launcher"
+msgstr ""
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Command"
+msgstr ""
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "The command runs through the shell, as if typed in a terminal. After saving, choose the keys that run it."
+msgstr ""
+
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Press the new shortcut…"
 msgstr ""
@@ -2126,7 +2155,16 @@ msgid "Restore default"
 msgstr ""
 
 #: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Edit…"
+msgstr ""
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Change"
+msgstr ""
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+#, python-brace-format
+msgid "Runs: {command}"
 msgstr ""
 
 #. TRANSLATORS: the group of keyboard shortcuts that act on windows.
@@ -2140,6 +2178,11 @@ msgstr ""
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Screenshots and Recording"
+msgstr ""
+
+#. TRANSLATORS: the group of keyboard shortcuts the user made to run commands.
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Custom Shortcuts"
 msgstr ""
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
@@ -2295,146 +2338,6 @@ msgid "Stop screen recording"
 msgstr ""
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Esc"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Enter"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Space"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Backspace"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Delete"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Insert"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "End"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Up"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Down"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Print Screen"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Tab"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Menu"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Up"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Down"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mute"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Up"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Down"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Play/Pause"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Pause"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Next Track"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Previous Track"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Stop"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Calculator"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "File Manager"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Search"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home Page"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mail"
-msgstr ""
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut service is not available."
 msgstr ""
 
@@ -2489,11 +2392,23 @@ msgid "This shortcut no longer exists."
 msgstr ""
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Enter the command to run."
+msgstr ""
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "You have reached the maximum number of custom shortcuts."
+msgstr ""
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut could not be changed."
 msgstr ""
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
+msgstr ""
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Add custom shortcut…"
 msgstr ""
 
 #: src/pages/shortcuts/shortcutspage.cpp
@@ -2766,7 +2681,7 @@ msgstr ""
 msgid "Add Wallpaper Folder"
 msgstr ""
 
-#: src/widgets/searchfield.cpp src/window/sidebar.cpp
+#: src/widgets/searchfield.h src/window/sidebar.cpp
 msgid "Search"
 msgstr ""
 
@@ -2918,8 +2833,7 @@ msgstr ""
 msgid "license, copyright, source code, open source"
 msgstr ""
 
-#: src/window/settingswindow.cpp src/window/sidebar.cpp
-#: cutefish-settings.desktop
+#: src/window/settingswindow.cpp cutefish-settings.desktop
 msgid "Settings"
 msgstr ""
 

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-12-05 09:13+0800\n"
+"POT-Creation-Date: 2026-12-20 23:05+0800\n"
 "PO-Revision-Date: 2026-11-29 12:00+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -165,12 +165,12 @@ msgstr "Видалити користувача «{name}»? Його домаш�
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
-#: src/pages/language/addlanguagedialog.cpp
-#: src/pages/language/chooseregiondialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/language/pickerdialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/hotspot/hotspotpage.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 #: src/pages/shortcuts/shortcutspage.cpp
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -179,6 +179,7 @@ msgstr "Скасувати"
 
 #: src/pages/accounts/accountspage.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Delete"
 msgstr "Видалити"
 
@@ -191,8 +192,9 @@ msgid "Choose File…"
 msgstr "Вибрати файл…"
 
 #: src/pages/accounts/picturedialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/proxy/proxypage.cpp src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Save"
 msgstr "Зберегти"
 
@@ -204,7 +206,6 @@ msgstr "Файли зображень ({patterns})"
 
 #. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
 #: src/pages/accounts/picturedialog.cpp src/pages/network/vpn/vpndialogs.cpp
-#: src/pages/network/vpn/vpnpage.cpp
 msgid "All files (*)"
 msgstr "Усі файли (*)"
 
@@ -233,9 +234,10 @@ msgid "Administrator"
 msgstr "Адміністратор"
 
 #: src/pages/accounts/userdialogs.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/vpn/vpneditor.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Required"
 msgstr "Обов’язково"
 
@@ -284,8 +286,9 @@ msgstr "Зміну пароля не завершено вчасно"
 msgid "Add new user"
 msgstr "Додати нового користувача"
 
-#: src/pages/accounts/userdialogs.cpp src/pages/language/addlanguagedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/language/pickerdialog.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Add"
 msgstr "Додати"
 
@@ -1209,43 +1212,6 @@ msgstr "Згладжування"
 msgid "General"
 msgstr "Загальні"
 
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Control"
-msgstr "Control"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Ctrl"
-msgstr "Ctrl"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Option"
-msgstr "Option"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Alt"
-msgstr "Alt"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Shift"
-msgstr "Shift"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Command"
-msgstr "Command"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Meta"
-msgstr "Meta"
-
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Show All Windows"
 msgstr "Показати всі вікна"
@@ -1261,6 +1227,48 @@ msgstr "Застосунки"
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Lock Screen"
 msgstr "Заблокувати екран"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Control"
+msgstr "Control"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Option"
+msgstr "Option"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Command"
+msgstr "Command"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Meta"
+msgstr "Meta"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Hot corners are managed by the Cutefish compositor, which is not running."
@@ -1346,48 +1354,12 @@ msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be c
 msgstr "Ctrl — клавіша скорочень, а Alt перемикає вікна. Комбінації можна змінити в розділі «Комбінації клавіш»."
 
 #: src/pages/keyboard/layoutpage.cpp
-msgid "No layouts found"
-msgstr "Розкладок не знайдено"
-
-#: src/pages/keyboard/layoutpage.cpp
 msgid "Search layouts"
 msgstr "Шукати розкладки"
 
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Add Language"
-msgstr "Додати мову"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Search languages"
-msgstr "Шукати мови"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Loading languages…"
-msgstr "Завантаження мов…"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "No languages found"
-msgstr "Мов не знайдено"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose Region"
-msgstr "Вибір регіону"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Search regions"
-msgstr "Шукати регіони"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose"
-msgstr "Вибрати"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Loading regions…"
-msgstr "Завантаження регіонів…"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "No regions found"
-msgstr "Регіонів не знайдено"
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No layouts found"
+msgstr "Розкладок не знайдено"
 
 #: src/pages/language/language.cpp
 msgid "Could not save preferred languages. Please try again."
@@ -1477,6 +1449,42 @@ msgstr "Число"
 msgid "Currency"
 msgstr "Валюта"
 
+#: src/pages/language/pickerdialog.cpp
+msgid "Add Language"
+msgstr "Додати мову"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search languages"
+msgstr "Шукати мови"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading languages…"
+msgstr "Завантаження мов…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No languages found"
+msgstr "Мов не знайдено"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose Region"
+msgstr "Вибір регіону"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search regions"
+msgstr "Шукати регіони"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose"
+msgstr "Вибрати"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading regions…"
+msgstr "Завантаження регіонів…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No regions found"
+msgstr "Регіонів не знайдено"
+
 #: src/pages/language/preferredlanguagelist.cpp
 msgid "System language"
 msgstr "Мова системи"
@@ -1512,6 +1520,52 @@ msgstr "Прискорення миші"
 #: src/pages/mouse/mousepage.cpp src/pages/touchpad/touchpadpage.cpp
 msgid "Pointer speed"
 msgstr "Швидкість вказівника"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv4"
+msgstr "Налаштування IPv4"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Subnet Mask"
+msgstr "Маска підмережі"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv6"
+msgstr "Налаштування IPv6"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Prefix Length"
+msgstr "Довжина префікса"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Automatic DNS"
+msgstr "Автоматичний DNS"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "DNS Servers"
+msgstr "Сервери DNS"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IP Address"
+msgstr "IP-адреса"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Router"
+msgstr "Маршрутизатор"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Optional"
+msgstr "Необов’язково"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "These servers are asked before the network's own."
+msgstr "Ці сервери опитуються раніше, ніж власні сервери мережі."
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Saving…"
+msgstr "Збереження…"
 
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Auto-Join"
@@ -1563,52 +1617,6 @@ msgstr "DNS"
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Forget this network"
 msgstr "Забути цю мережу"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv4"
-msgstr "Налаштування IPv4"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "IP Address"
-msgstr "IP-адреса"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Subnet Mask"
-msgstr "Маска підмережі"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Router"
-msgstr "Маршрутизатор"
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Optional"
-msgstr "Необов’язково"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv6"
-msgstr "Налаштування IPv6"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Prefix Length"
-msgstr "Довжина префікса"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Automatic DNS"
-msgstr "Автоматичний DNS"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "DNS Servers"
-msgstr "Сервери DNS"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "These servers are asked before the network's own."
-msgstr "Ці сервери опитуються раніше, ніж власні сервери мережі."
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpndialogs.cpp
-msgid "Saving…"
-msgstr "Збереження…"
 
 #: src/pages/network/ethernet/ethernetpage.cpp src/window/pagelist.cpp
 msgid "Ethernet"
@@ -1728,18 +1736,24 @@ msgstr "FTP-проксі"
 msgid "SOCKS proxy"
 msgstr "SOCKS-проксі"
 
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/network/vpn/vpndialogs.cpp
+#, python-brace-format
+msgid "VPN configurations ({patterns})"
+msgstr "Конфігурації VPN ({patterns})"
+
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Add VPN"
 msgstr "Додати VPN"
 
 #: src/pages/network/vpn/vpndialogs.cpp
-msgid "Type"
-msgstr "Тип"
-
-#: src/pages/network/vpn/vpndialogs.cpp
 #, python-brace-format
 msgid "{type} (Not Installed)"
 msgstr "{type} (не встановлено)"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Type"
+msgstr "Тип"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Status"
@@ -1752,12 +1766,6 @@ msgstr "Експортувати у файл…"
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Export VPN Configuration"
 msgstr "Експорт конфігурації VPN"
-
-#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
-#: src/pages/network/vpn/vpndialogs.cpp src/pages/network/vpn/vpnpage.cpp
-#, python-brace-format
-msgid "VPN configurations ({patterns})"
-msgstr "Конфігурації VPN ({patterns})"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Remove VPN"
@@ -1772,16 +1780,16 @@ msgid "Show advanced options"
 msgstr "Показати додаткові параметри"
 
 #: src/pages/network/vpn/vpneditor.cpp
+msgid "Hide advanced options"
+msgstr "Сховати додаткові параметри"
+
+#: src/pages/network/vpn/vpneditor.cpp
 msgid "Asked on connect"
 msgstr "Запитувати під час під’єднання"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Choose…"
 msgstr "Вибрати…"
-
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Hide advanced options"
-msgstr "Сховати додаткові параметри"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Private key"
@@ -1863,6 +1871,7 @@ msgid "Peer {number}"
 msgstr "Вузол {number}"
 
 #: src/pages/network/vpn/vpneditor.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Name"
 msgstr "Назва"
 
@@ -2110,6 +2119,26 @@ msgstr "Жодному застосунку не дозволено керува
 msgid "An app you always allow can let its agent see the screen and use the pointer and keyboard without asking first. The Stop button in the menu bar still shows while it is in control."
 msgstr "Застосунок, якому ви завжди дозволяєте, може дати своєму агенту бачити екран і користуватися вказівником і клавіатурою без попереднього запиту. Кнопка «Зупинити» в рядку меню однаково показується, поки він керує."
 
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Add Custom Shortcut"
+msgstr "Додати власну комбінацію клавіш"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Edit Custom Shortcut"
+msgstr "Змінити власну комбінацію клавіш"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "e.g. Launcher"
+msgstr "Наприклад, «Запускач»"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Command"
+msgstr "Команда"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "The command runs through the shell, as if typed in a terminal. After saving, choose the keys that run it."
+msgstr "Оболонка виконує команду так само, як і після введення в терміналі. Після збереження виберіть клавіші для її запуску."
+
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Press the new shortcut…"
 msgstr "Натисніть нову комбінацію…"
@@ -2131,8 +2160,17 @@ msgid "Restore default"
 msgstr "Відновити типову"
 
 #: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Edit…"
+msgstr "Змінити…"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Change"
 msgstr "Змінити"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+#, python-brace-format
+msgid "Runs: {command}"
+msgstr "Виконує: {command}"
 
 #. TRANSLATORS: the group of keyboard shortcuts that act on windows.
 #: src/pages/shortcuts/shortcutsmodel.cpp
@@ -2146,6 +2184,11 @@ msgstr "Столи"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Screenshots and Recording"
 msgstr "Знімки екрана й запис"
+
+#. TRANSLATORS: the group of keyboard shortcuts the user made to run commands.
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Custom Shortcuts"
+msgstr "Власні комбінації клавіш"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Open Apps"
@@ -2300,146 +2343,6 @@ msgid "Stop screen recording"
 msgstr "Зупинити запис екрана"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Esc"
-msgstr "Esc"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Space"
-msgstr "Пробіл"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Backspace"
-msgstr "Backspace"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Delete"
-msgstr "Delete"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Insert"
-msgstr "Insert"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home"
-msgstr "Home"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "End"
-msgstr "End"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Up"
-msgstr "Page Up"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Down"
-msgstr "Page Down"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Print Screen"
-msgstr "Print Screen"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Tab"
-msgstr "Tab"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Menu"
-msgstr "Меню"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Up"
-msgstr "Гучніше"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Down"
-msgstr "Тихіше"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mute"
-msgstr "Вимкнути звук"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Up"
-msgstr "Яскравіше"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Down"
-msgstr "Тьмяніше"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Play/Pause"
-msgstr "Відтворення/пауза"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Pause"
-msgstr "Пауза"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Next Track"
-msgstr "Наступна доріжка"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Previous Track"
-msgstr "Попередня доріжка"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Stop"
-msgstr "Стоп"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Calculator"
-msgstr "Калькулятор"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "File Manager"
-msgstr "Файловий менеджер"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Search"
-msgstr "Пошук"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home Page"
-msgstr "Домашня сторінка"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mail"
-msgstr "Пошта"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut service is not available."
 msgstr "Служба комбінацій клавіш недоступна."
 
@@ -2494,12 +2397,24 @@ msgid "This shortcut no longer exists."
 msgstr "Цієї комбінації більше не існує."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Enter the command to run."
+msgstr "Введіть команду для виконання."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "You have reached the maximum number of custom shortcuts."
+msgstr "Досягнуто максимальної кількості власних комбінацій клавіш."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut could not be changed."
 msgstr "Не вдалося змінити комбінацію."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
 msgstr "Комбінаціями клавіш керує композитор Cutefish, який не запущено."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Add custom shortcut…"
+msgstr "Додати власну комбінацію клавіш…"
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"
@@ -2772,7 +2687,7 @@ msgstr "Вибрати теку…"
 msgid "Add Wallpaper Folder"
 msgstr "Додати теку зі шпалерами"
 
-#: src/widgets/searchfield.cpp src/window/sidebar.cpp
+#: src/widgets/searchfield.h src/window/sidebar.cpp
 msgid "Search"
 msgstr "Пошук"
 
@@ -2924,11 +2839,122 @@ msgstr "гарячі клавіші, прив’язки клавіш"
 msgid "license, copyright, source code, open source"
 msgstr "ліцензія, авторське право, вихідний код, відкритий код"
 
-#: src/window/settingswindow.cpp src/window/sidebar.cpp
-#: cutefish-settings.desktop
+#: src/window/settingswindow.cpp cutefish-settings.desktop
 msgid "Settings"
 msgstr "Налаштування"
 
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Нічого не знайдено"
+
+#~ msgctxt "key"
+#~ msgid "Esc"
+#~ msgstr "Esc"
+
+#~ msgctxt "key"
+#~ msgid "Enter"
+#~ msgstr "Enter"
+
+#~ msgctxt "key"
+#~ msgid "Space"
+#~ msgstr "Пробіл"
+
+#~ msgctxt "key"
+#~ msgid "Backspace"
+#~ msgstr "Backspace"
+
+#~ msgctxt "key"
+#~ msgid "Delete"
+#~ msgstr "Delete"
+
+#~ msgctxt "key"
+#~ msgid "Insert"
+#~ msgstr "Insert"
+
+#~ msgctxt "key"
+#~ msgid "Home"
+#~ msgstr "Home"
+
+#~ msgctxt "key"
+#~ msgid "End"
+#~ msgstr "End"
+
+#~ msgctxt "key"
+#~ msgid "Page Up"
+#~ msgstr "Page Up"
+
+#~ msgctxt "key"
+#~ msgid "Page Down"
+#~ msgstr "Page Down"
+
+#~ msgctxt "key"
+#~ msgid "Print Screen"
+#~ msgstr "Print Screen"
+
+#~ msgctxt "key"
+#~ msgid "Tab"
+#~ msgstr "Tab"
+
+#~ msgctxt "key"
+#~ msgid "Menu"
+#~ msgstr "Меню"
+
+#~ msgctxt "key"
+#~ msgid "Volume Up"
+#~ msgstr "Гучніше"
+
+#~ msgctxt "key"
+#~ msgid "Volume Down"
+#~ msgstr "Тихіше"
+
+#~ msgctxt "key"
+#~ msgid "Mute"
+#~ msgstr "Вимкнути звук"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Up"
+#~ msgstr "Яскравіше"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Down"
+#~ msgstr "Тьмяніше"
+
+#~ msgctxt "key"
+#~ msgid "Play/Pause"
+#~ msgstr "Відтворення/пауза"
+
+#~ msgctxt "key"
+#~ msgid "Pause"
+#~ msgstr "Пауза"
+
+#~ msgctxt "key"
+#~ msgid "Next Track"
+#~ msgstr "Наступна доріжка"
+
+#~ msgctxt "key"
+#~ msgid "Previous Track"
+#~ msgstr "Попередня доріжка"
+
+#~ msgctxt "key"
+#~ msgid "Stop"
+#~ msgstr "Стоп"
+
+#~ msgctxt "key"
+#~ msgid "Calculator"
+#~ msgstr "Калькулятор"
+
+#~ msgctxt "key"
+#~ msgid "File Manager"
+#~ msgstr "Файловий менеджер"
+
+#~ msgctxt "key"
+#~ msgid "Search"
+#~ msgstr "Пошук"
+
+#~ msgctxt "key"
+#~ msgid "Home Page"
+#~ msgstr "Домашня сторінка"
+
+#~ msgctxt "key"
+#~ msgid "Mail"
+#~ msgstr "Пошта"

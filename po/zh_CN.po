@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-12-05 09:13+0800\n"
+"POT-Creation-Date: 2026-12-20 23:05+0800\n"
 "PO-Revision-Date: 2026-11-13 16:33+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -165,12 +165,12 @@ msgstr "要删除用户“{name}”吗？其个人目录及其中的内容将被
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
-#: src/pages/language/addlanguagedialog.cpp
-#: src/pages/language/chooseregiondialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/language/pickerdialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/hotspot/hotspotpage.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 #: src/pages/shortcuts/shortcutspage.cpp
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -179,6 +179,7 @@ msgstr "取消"
 
 #: src/pages/accounts/accountspage.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Delete"
 msgstr "删除"
 
@@ -191,8 +192,9 @@ msgid "Choose File…"
 msgstr "选择文件…"
 
 #: src/pages/accounts/picturedialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/proxy/proxypage.cpp src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Save"
 msgstr "保存"
 
@@ -204,7 +206,6 @@ msgstr "图像文件 ({patterns})"
 
 #. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
 #: src/pages/accounts/picturedialog.cpp src/pages/network/vpn/vpndialogs.cpp
-#: src/pages/network/vpn/vpnpage.cpp
 msgid "All files (*)"
 msgstr "所有文件 (*)"
 
@@ -233,9 +234,10 @@ msgid "Administrator"
 msgstr "管理员"
 
 #: src/pages/accounts/userdialogs.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/vpn/vpneditor.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Required"
 msgstr "必填"
 
@@ -284,8 +286,9 @@ msgstr "更改密码未能及时完成"
 msgid "Add new user"
 msgstr "添加新用户"
 
-#: src/pages/accounts/userdialogs.cpp src/pages/language/addlanguagedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/language/pickerdialog.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Add"
 msgstr "添加"
 
@@ -1199,43 +1202,6 @@ msgstr "抗锯齿"
 msgid "General"
 msgstr "通用"
 
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Control"
-msgstr "Control"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Ctrl"
-msgstr "Ctrl"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Option"
-msgstr "Option"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Alt"
-msgstr "Alt"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Shift"
-msgstr "Shift"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Command"
-msgstr "Command"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Meta"
-msgstr "Meta"
-
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Show All Windows"
 msgstr "显示所有窗口"
@@ -1251,6 +1217,48 @@ msgstr "应用程序"
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Lock Screen"
 msgstr "锁定屏幕"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Control"
+msgstr "Control"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Option"
+msgstr "Option"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Command"
+msgstr "Command"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Meta"
+msgstr "Meta"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Hot corners are managed by the Cutefish compositor, which is not running."
@@ -1336,48 +1344,12 @@ msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be c
 msgstr "Ctrl 是快捷键，Alt 用于切换窗口。可在“键盘快捷键”中更改这些快捷键。"
 
 #: src/pages/keyboard/layoutpage.cpp
-msgid "No layouts found"
-msgstr "未找到布局"
-
-#: src/pages/keyboard/layoutpage.cpp
 msgid "Search layouts"
 msgstr "搜索布局"
 
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Add Language"
-msgstr "添加语言"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Search languages"
-msgstr "搜索语言"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Loading languages…"
-msgstr "正在载入语言…"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "No languages found"
-msgstr "未找到语言"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose Region"
-msgstr "选择地区"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Search regions"
-msgstr "搜索地区"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose"
-msgstr "选择"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Loading regions…"
-msgstr "正在载入地区…"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "No regions found"
-msgstr "未找到地区"
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No layouts found"
+msgstr "未找到布局"
 
 #: src/pages/language/language.cpp
 msgid "Could not save preferred languages. Please try again."
@@ -1467,6 +1439,42 @@ msgstr "数字"
 msgid "Currency"
 msgstr "货币"
 
+#: src/pages/language/pickerdialog.cpp
+msgid "Add Language"
+msgstr "添加语言"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search languages"
+msgstr "搜索语言"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading languages…"
+msgstr "正在载入语言…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No languages found"
+msgstr "未找到语言"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose Region"
+msgstr "选择地区"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search regions"
+msgstr "搜索地区"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose"
+msgstr "选择"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading regions…"
+msgstr "正在载入地区…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No regions found"
+msgstr "未找到地区"
+
 #: src/pages/language/preferredlanguagelist.cpp
 msgid "System language"
 msgstr "系统语言"
@@ -1502,6 +1510,52 @@ msgstr "鼠标加速"
 #: src/pages/mouse/mousepage.cpp src/pages/touchpad/touchpadpage.cpp
 msgid "Pointer speed"
 msgstr "指针速度"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv4"
+msgstr "配置 IPv4"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Subnet Mask"
+msgstr "子网掩码"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv6"
+msgstr "配置 IPv6"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Prefix Length"
+msgstr "前缀长度"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Automatic DNS"
+msgstr "自动 DNS"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "DNS Servers"
+msgstr "DNS 服务器"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IP Address"
+msgstr "IP 地址"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Router"
+msgstr "路由器"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Optional"
+msgstr "可选"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "These servers are asked before the network's own."
+msgstr "会优先于网络自身的 DNS 服务器使用这些服务器。"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Saving…"
+msgstr "正在保存…"
 
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Auto-Join"
@@ -1553,52 +1607,6 @@ msgstr "DNS"
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Forget this network"
 msgstr "忽略此网络"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv4"
-msgstr "配置 IPv4"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "IP Address"
-msgstr "IP 地址"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Subnet Mask"
-msgstr "子网掩码"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Router"
-msgstr "路由器"
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Optional"
-msgstr "可选"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv6"
-msgstr "配置 IPv6"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Prefix Length"
-msgstr "前缀长度"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Automatic DNS"
-msgstr "自动 DNS"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "DNS Servers"
-msgstr "DNS 服务器"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "These servers are asked before the network's own."
-msgstr "会优先于网络自身的 DNS 服务器使用这些服务器。"
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpndialogs.cpp
-msgid "Saving…"
-msgstr "正在保存…"
 
 #: src/pages/network/ethernet/ethernetpage.cpp src/window/pagelist.cpp
 msgid "Ethernet"
@@ -1718,18 +1726,24 @@ msgstr "FTP 代理"
 msgid "SOCKS proxy"
 msgstr "SOCKS 代理"
 
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/network/vpn/vpndialogs.cpp
+#, python-brace-format
+msgid "VPN configurations ({patterns})"
+msgstr "VPN 配置 ({patterns})"
+
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Add VPN"
 msgstr "添加 VPN"
 
 #: src/pages/network/vpn/vpndialogs.cpp
-msgid "Type"
-msgstr "类型"
-
-#: src/pages/network/vpn/vpndialogs.cpp
 #, python-brace-format
 msgid "{type} (Not Installed)"
 msgstr "{type}（未安装）"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Type"
+msgstr "类型"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Status"
@@ -1742,12 +1756,6 @@ msgstr "导出到文件…"
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Export VPN Configuration"
 msgstr "导出 VPN 配置"
-
-#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
-#: src/pages/network/vpn/vpndialogs.cpp src/pages/network/vpn/vpnpage.cpp
-#, python-brace-format
-msgid "VPN configurations ({patterns})"
-msgstr "VPN 配置 ({patterns})"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Remove VPN"
@@ -1762,16 +1770,16 @@ msgid "Show advanced options"
 msgstr "显示高级选项"
 
 #: src/pages/network/vpn/vpneditor.cpp
+msgid "Hide advanced options"
+msgstr "隐藏高级选项"
+
+#: src/pages/network/vpn/vpneditor.cpp
 msgid "Asked on connect"
 msgstr "连接时询问"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Choose…"
 msgstr "选择…"
-
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Hide advanced options"
-msgstr "隐藏高级选项"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Private key"
@@ -1853,6 +1861,7 @@ msgid "Peer {number}"
 msgstr "对等体 {number}"
 
 #: src/pages/network/vpn/vpneditor.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Name"
 msgstr "名称"
 
@@ -2098,6 +2107,26 @@ msgstr "没有应用被允许不经询问就控制这台电脑。"
 msgid "An app you always allow can let its agent see the screen and use the pointer and keyboard without asking first. The Stop button in the menu bar still shows while it is in control."
 msgstr "你设为始终允许的应用可以让其代理查看屏幕并使用指针和键盘，而无需事先询问。在其控制期间，菜单栏中仍会显示“停止”按钮。"
 
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Add Custom Shortcut"
+msgstr "添加自定义快捷键"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Edit Custom Shortcut"
+msgstr "编辑自定义快捷键"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "e.g. Launcher"
+msgstr "例如：启动器"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Command"
+msgstr "命令"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "The command runs through the shell, as if typed in a terminal. After saving, choose the keys that run it."
+msgstr "命令会通过 Shell 执行，就像在终端中输入一样。保存后，选择用于执行命令的组合键。"
+
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Press the new shortcut…"
 msgstr "请按下新的快捷键…"
@@ -2119,8 +2148,17 @@ msgid "Restore default"
 msgstr "恢复默认"
 
 #: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Edit…"
+msgstr "编辑…"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Change"
 msgstr "更改"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+#, python-brace-format
+msgid "Runs: {command}"
+msgstr "执行：{command}"
 
 #. TRANSLATORS: the group of keyboard shortcuts that act on windows.
 #: src/pages/shortcuts/shortcutsmodel.cpp
@@ -2134,6 +2172,11 @@ msgstr "虚拟桌面"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Screenshots and Recording"
 msgstr "截图和录屏"
+
+#. TRANSLATORS: the group of keyboard shortcuts the user made to run commands.
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Custom Shortcuts"
+msgstr "自定义快捷键"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Open Apps"
@@ -2288,146 +2331,6 @@ msgid "Stop screen recording"
 msgstr "停止屏幕录制"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Esc"
-msgstr "Esc"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Space"
-msgstr "空格"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Backspace"
-msgstr "Backspace"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Delete"
-msgstr "Delete"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Insert"
-msgstr "Insert"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home"
-msgstr "Home"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "End"
-msgstr "End"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Up"
-msgstr "Page Up"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Down"
-msgstr "Page Down"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Print Screen"
-msgstr "Print Screen"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Tab"
-msgstr "Tab"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Menu"
-msgstr "菜单"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Up"
-msgstr "调高音量"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Down"
-msgstr "调低音量"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mute"
-msgstr "静音"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Up"
-msgstr "调高亮度"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Down"
-msgstr "调低亮度"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Play/Pause"
-msgstr "播放/暂停"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Pause"
-msgstr "暂停"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Next Track"
-msgstr "下一曲"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Previous Track"
-msgstr "上一曲"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Stop"
-msgstr "停止"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Calculator"
-msgstr "计算器"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "File Manager"
-msgstr "文件管理器"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Search"
-msgstr "搜索"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home Page"
-msgstr "主页"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mail"
-msgstr "邮件"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut service is not available."
 msgstr "快捷键服务不可用。"
 
@@ -2482,12 +2385,24 @@ msgid "This shortcut no longer exists."
 msgstr "此快捷键已不存在。"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Enter the command to run."
+msgstr "请输入要执行的命令。"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "You have reached the maximum number of custom shortcuts."
+msgstr "自定义快捷键数量已达上限。"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut could not be changed."
 msgstr "无法更改快捷键。"
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
 msgstr "键盘快捷键由 Cutefish 合成器管理，但合成器未在运行。"
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Add custom shortcut…"
+msgstr "添加自定义快捷键…"
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"
@@ -2758,7 +2673,7 @@ msgstr "选择文件夹…"
 msgid "Add Wallpaper Folder"
 msgstr "添加壁纸文件夹"
 
-#: src/widgets/searchfield.cpp src/window/sidebar.cpp
+#: src/widgets/searchfield.h src/window/sidebar.cpp
 msgid "Search"
 msgstr "搜索"
 
@@ -2910,11 +2825,122 @@ msgstr "hotkeys, key bindings, 热键, 快捷键, 按键绑定"
 msgid "license, copyright, source code, open source"
 msgstr "license, copyright, source code, open source, 许可证, 版权, 源代码, 开源"
 
-#: src/window/settingswindow.cpp src/window/sidebar.cpp
-#: cutefish-settings.desktop
+#: src/window/settingswindow.cpp cutefish-settings.desktop
 msgid "Settings"
 msgstr "设置"
 
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "无结果"
+
+#~ msgctxt "key"
+#~ msgid "Esc"
+#~ msgstr "Esc"
+
+#~ msgctxt "key"
+#~ msgid "Enter"
+#~ msgstr "Enter"
+
+#~ msgctxt "key"
+#~ msgid "Space"
+#~ msgstr "空格"
+
+#~ msgctxt "key"
+#~ msgid "Backspace"
+#~ msgstr "Backspace"
+
+#~ msgctxt "key"
+#~ msgid "Delete"
+#~ msgstr "Delete"
+
+#~ msgctxt "key"
+#~ msgid "Insert"
+#~ msgstr "Insert"
+
+#~ msgctxt "key"
+#~ msgid "Home"
+#~ msgstr "Home"
+
+#~ msgctxt "key"
+#~ msgid "End"
+#~ msgstr "End"
+
+#~ msgctxt "key"
+#~ msgid "Page Up"
+#~ msgstr "Page Up"
+
+#~ msgctxt "key"
+#~ msgid "Page Down"
+#~ msgstr "Page Down"
+
+#~ msgctxt "key"
+#~ msgid "Print Screen"
+#~ msgstr "Print Screen"
+
+#~ msgctxt "key"
+#~ msgid "Tab"
+#~ msgstr "Tab"
+
+#~ msgctxt "key"
+#~ msgid "Menu"
+#~ msgstr "菜单"
+
+#~ msgctxt "key"
+#~ msgid "Volume Up"
+#~ msgstr "调高音量"
+
+#~ msgctxt "key"
+#~ msgid "Volume Down"
+#~ msgstr "调低音量"
+
+#~ msgctxt "key"
+#~ msgid "Mute"
+#~ msgstr "静音"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Up"
+#~ msgstr "调高亮度"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Down"
+#~ msgstr "调低亮度"
+
+#~ msgctxt "key"
+#~ msgid "Play/Pause"
+#~ msgstr "播放/暂停"
+
+#~ msgctxt "key"
+#~ msgid "Pause"
+#~ msgstr "暂停"
+
+#~ msgctxt "key"
+#~ msgid "Next Track"
+#~ msgstr "下一曲"
+
+#~ msgctxt "key"
+#~ msgid "Previous Track"
+#~ msgstr "上一曲"
+
+#~ msgctxt "key"
+#~ msgid "Stop"
+#~ msgstr "停止"
+
+#~ msgctxt "key"
+#~ msgid "Calculator"
+#~ msgstr "计算器"
+
+#~ msgctxt "key"
+#~ msgid "File Manager"
+#~ msgstr "文件管理器"
+
+#~ msgctxt "key"
+#~ msgid "Search"
+#~ msgstr "搜索"
+
+#~ msgctxt "key"
+#~ msgid "Home Page"
+#~ msgstr "主页"
+
+#~ msgctxt "key"
+#~ msgid "Mail"
+#~ msgstr "邮件"

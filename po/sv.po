@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-12-05 09:13+0800\n"
+"POT-Creation-Date: 2026-12-20 23:05+0800\n"
 "PO-Revision-Date: 2026-12-03 21:16+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -166,12 +166,12 @@ msgstr "Ta bort användaren ”{name}”? Dess hemkatalog och allt innehåll rad
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
-#: src/pages/language/addlanguagedialog.cpp
-#: src/pages/language/chooseregiondialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/language/pickerdialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/hotspot/hotspotpage.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 #: src/pages/shortcuts/shortcutspage.cpp
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -180,6 +180,7 @@ msgstr "Avbryt"
 
 #: src/pages/accounts/accountspage.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Delete"
 msgstr "Ta bort"
 
@@ -192,8 +193,9 @@ msgid "Choose File…"
 msgstr "Välj fil…"
 
 #: src/pages/accounts/picturedialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/proxy/proxypage.cpp src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Save"
 msgstr "Spara"
 
@@ -205,7 +207,6 @@ msgstr "Bildfiler ({patterns})"
 
 #. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
 #: src/pages/accounts/picturedialog.cpp src/pages/network/vpn/vpndialogs.cpp
-#: src/pages/network/vpn/vpnpage.cpp
 msgid "All files (*)"
 msgstr "Alla filer (*)"
 
@@ -234,9 +235,10 @@ msgid "Administrator"
 msgstr "Administratör"
 
 #: src/pages/accounts/userdialogs.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/vpn/vpneditor.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Required"
 msgstr "Krävs"
 
@@ -285,8 +287,9 @@ msgstr "Lösenordsbytet slutfördes inte i tid"
 msgid "Add new user"
 msgstr "Lägg till ny användare"
 
-#: src/pages/accounts/userdialogs.cpp src/pages/language/addlanguagedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/language/pickerdialog.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Add"
 msgstr "Lägg till"
 
@@ -1205,43 +1208,6 @@ msgstr "Kantutjämning"
 msgid "General"
 msgstr "Allmänt"
 
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Control"
-msgstr "Ctrl"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Ctrl"
-msgstr "Ctrl"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Option"
-msgstr "Alternativ"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Alt"
-msgstr "Alt"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Shift"
-msgstr "Skift"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Command"
-msgstr "Kommando"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Meta"
-msgstr "Meta"
-
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Show All Windows"
 msgstr "Visa alla fönster"
@@ -1257,6 +1223,48 @@ msgstr "Appar"
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Lock Screen"
 msgstr "Låsskärm"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Control"
+msgstr "Ctrl"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Option"
+msgstr "Alternativ"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Shift"
+msgstr "Skift"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Command"
+msgstr "Kommando"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Meta"
+msgstr "Meta"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Hot corners are managed by the Cutefish compositor, which is not running."
@@ -1342,48 +1350,12 @@ msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be c
 msgstr "Ctrl är genvägsknappen och Alt växlar fönster. Du kan ändra genvägarna under Kortkommandon."
 
 #: src/pages/keyboard/layoutpage.cpp
-msgid "No layouts found"
-msgstr "Inga layouter hittades"
-
-#: src/pages/keyboard/layoutpage.cpp
 msgid "Search layouts"
 msgstr "Sök layouter"
 
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Add Language"
-msgstr "Lägg till språk"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Search languages"
-msgstr "Sök efter språk"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Loading languages…"
-msgstr "Läser in språk…"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "No languages found"
-msgstr "Inga språk hittades"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose Region"
-msgstr "Välj region"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Search regions"
-msgstr "Sök regioner"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose"
-msgstr "Välj"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Loading regions…"
-msgstr "Läser in regioner…"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "No regions found"
-msgstr "Inga regioner hittades"
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No layouts found"
+msgstr "Inga layouter hittades"
 
 #: src/pages/language/language.cpp
 msgid "Could not save preferred languages. Please try again."
@@ -1473,6 +1445,42 @@ msgstr "Tal"
 msgid "Currency"
 msgstr "Valuta"
 
+#: src/pages/language/pickerdialog.cpp
+msgid "Add Language"
+msgstr "Lägg till språk"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search languages"
+msgstr "Sök efter språk"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading languages…"
+msgstr "Läser in språk…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No languages found"
+msgstr "Inga språk hittades"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose Region"
+msgstr "Välj region"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search regions"
+msgstr "Sök regioner"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose"
+msgstr "Välj"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading regions…"
+msgstr "Läser in regioner…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No regions found"
+msgstr "Inga regioner hittades"
+
 #: src/pages/language/preferredlanguagelist.cpp
 msgid "System language"
 msgstr "Systemspråk"
@@ -1508,6 +1516,52 @@ msgstr "Musacceleration"
 #: src/pages/mouse/mousepage.cpp src/pages/touchpad/touchpadpage.cpp
 msgid "Pointer speed"
 msgstr "Pekarhastighet"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv4"
+msgstr "Konfigurera IPv4"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Subnet Mask"
+msgstr "Nätmask"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv6"
+msgstr "Konfigurera IPv6"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Prefix Length"
+msgstr "Prefixlängd"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Automatic DNS"
+msgstr "Automatisk DNS"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "DNS Servers"
+msgstr "DNS-servrar"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IP Address"
+msgstr "IP-adress"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Router"
+msgstr "Router"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Optional"
+msgstr "Valfritt"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "These servers are asked before the network's own."
+msgstr "Dessa DNS-servrar används före nätverkets egna."
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Saving…"
+msgstr "Sparar…"
 
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Auto-Join"
@@ -1559,52 +1613,6 @@ msgstr "DNS"
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Forget this network"
 msgstr "Glöm detta nätverk"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv4"
-msgstr "Konfigurera IPv4"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "IP Address"
-msgstr "IP-adress"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Subnet Mask"
-msgstr "Nätmask"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Router"
-msgstr "Router"
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Optional"
-msgstr "Valfritt"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv6"
-msgstr "Konfigurera IPv6"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Prefix Length"
-msgstr "Prefixlängd"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Automatic DNS"
-msgstr "Automatisk DNS"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "DNS Servers"
-msgstr "DNS-servrar"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "These servers are asked before the network's own."
-msgstr "Dessa DNS-servrar används före nätverkets egna."
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpndialogs.cpp
-msgid "Saving…"
-msgstr "Sparar…"
 
 #: src/pages/network/ethernet/ethernetpage.cpp src/window/pagelist.cpp
 msgid "Ethernet"
@@ -1724,18 +1732,24 @@ msgstr "FTP-proxy"
 msgid "SOCKS proxy"
 msgstr "SOCKS-proxy"
 
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/network/vpn/vpndialogs.cpp
+#, python-brace-format
+msgid "VPN configurations ({patterns})"
+msgstr "VPN-konfigurationer ({patterns})"
+
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Add VPN"
 msgstr "Lägg till VPN"
 
 #: src/pages/network/vpn/vpndialogs.cpp
-msgid "Type"
-msgstr "Typ"
-
-#: src/pages/network/vpn/vpndialogs.cpp
 #, python-brace-format
 msgid "{type} (Not Installed)"
 msgstr "{type} (ej installerad)"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Type"
+msgstr "Typ"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Status"
@@ -1748,12 +1762,6 @@ msgstr "Exportera till fil..."
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Export VPN Configuration"
 msgstr "Exportera VPN-konfiguration"
-
-#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
-#: src/pages/network/vpn/vpndialogs.cpp src/pages/network/vpn/vpnpage.cpp
-#, python-brace-format
-msgid "VPN configurations ({patterns})"
-msgstr "VPN-konfigurationer ({patterns})"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Remove VPN"
@@ -1768,16 +1776,16 @@ msgid "Show advanced options"
 msgstr "Visa avancerade alternativ"
 
 #: src/pages/network/vpn/vpneditor.cpp
+msgid "Hide advanced options"
+msgstr "Dölj avancerade alternativ"
+
+#: src/pages/network/vpn/vpneditor.cpp
 msgid "Asked on connect"
 msgstr "Fråga vid anslutning"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Choose…"
 msgstr "Välj..."
-
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Hide advanced options"
-msgstr "Dölj avancerade alternativ"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Private key"
@@ -1859,6 +1867,7 @@ msgid "Peer {number}"
 msgstr "Motpart {number}"
 
 #: src/pages/network/vpn/vpneditor.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Name"
 msgstr "Namn"
 
@@ -2105,6 +2114,26 @@ msgstr "Inga appar får styra den här datorn utan att fråga."
 msgid "An app you always allow can let its agent see the screen and use the pointer and keyboard without asking first. The Stop button in the menu bar still shows while it is in control."
 msgstr "Ett program som du alltid tillåter kan låta sin agent se skärmen och använda pekaren och tangentbordet utan att fråga först. Stoppknappen visas i menyraden så länge programmet styr datorn."
 
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Add Custom Shortcut"
+msgstr "Lägg till eget kortkommando"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Edit Custom Shortcut"
+msgstr "Redigera eget kortkommando"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "e.g. Launcher"
+msgstr "T.ex. Programstartare"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Command"
+msgstr "Kommando"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "The command runs through the shell, as if typed in a terminal. After saving, choose the keys that run it."
+msgstr "Kommandot körs i skalet precis som om du skrev det i en terminal. När du har sparat väljer du vilka tangenter som ska köra kommandot."
+
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Press the new shortcut…"
 msgstr "Tryck på den nya genvägen..."
@@ -2126,8 +2155,17 @@ msgid "Restore default"
 msgstr "Återställ standard"
 
 #: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Edit…"
+msgstr "Redigera…"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Change"
 msgstr "Ändra"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+#, python-brace-format
+msgid "Runs: {command}"
+msgstr "Kör: {command}"
 
 #. TRANSLATORS: the group of keyboard shortcuts that act on windows.
 #: src/pages/shortcuts/shortcutsmodel.cpp
@@ -2141,6 +2179,11 @@ msgstr "Skrivbord"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Screenshots and Recording"
 msgstr "Skärmdumpar och inspelning"
+
+#. TRANSLATORS: the group of keyboard shortcuts the user made to run commands.
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Custom Shortcuts"
+msgstr "Egna kortkommandon"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Open Apps"
@@ -2295,146 +2338,6 @@ msgid "Stop screen recording"
 msgstr "Stoppa skärminspelningen"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Esc"
-msgstr "Esc"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Enter"
-msgstr "Retur"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Space"
-msgstr "Blanksteg"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Backspace"
-msgstr "Backsteg"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Delete"
-msgstr "Ta bort"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Insert"
-msgstr "Infoga"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home"
-msgstr "Hem"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "End"
-msgstr "End"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Up"
-msgstr "Page Up"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Down"
-msgstr "Page Down"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Print Screen"
-msgstr "Print Screen"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Tab"
-msgstr "Tab"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Menu"
-msgstr "Meny"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Up"
-msgstr "Volym upp"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Down"
-msgstr "Volym ner"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mute"
-msgstr "Ljud av"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Up"
-msgstr "Ljusstyrka upp"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Down"
-msgstr "Ljusstyrka ner"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Play/Pause"
-msgstr "Spela/Pausa"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Pause"
-msgstr "Pausa"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Next Track"
-msgstr "Nästa spår"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Previous Track"
-msgstr "Föregående spår"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Stop"
-msgstr "Stoppa"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Calculator"
-msgstr "Kalkylator"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "File Manager"
-msgstr "Filhanterare"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Search"
-msgstr "Sök"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home Page"
-msgstr "Startsida"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mail"
-msgstr "E-post"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut service is not available."
 msgstr "Genvägstjänsten är inte tillgänglig."
 
@@ -2489,12 +2392,24 @@ msgid "This shortcut no longer exists."
 msgstr "Denna genväg finns inte längre."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Enter the command to run."
+msgstr "Ange kommandot som ska köras."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "You have reached the maximum number of custom shortcuts."
+msgstr "Du har nått det högsta tillåtna antalet egna kortkommandon."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut could not be changed."
 msgstr "Genvägen kunde inte ändras."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
 msgstr "Kortkommandon hanteras av Cutefish-kompositorn, som inte körs."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Add custom shortcut…"
+msgstr "Lägg till eget kortkommando…"
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"
@@ -2766,7 +2681,7 @@ msgstr "Välj mapp..."
 msgid "Add Wallpaper Folder"
 msgstr "Lägg till mapp med bakgrundsbilder"
 
-#: src/widgets/searchfield.cpp src/window/sidebar.cpp
+#: src/widgets/searchfield.h src/window/sidebar.cpp
 msgid "Search"
 msgstr "Sök"
 
@@ -2918,11 +2833,122 @@ msgstr "snabbtangenter; tangentbindningar;"
 msgid "license, copyright, source code, open source"
 msgstr "licens; upphovsrätt; källkod; öppen källkod;"
 
-#: src/window/settingswindow.cpp src/window/sidebar.cpp
-#: cutefish-settings.desktop
+#: src/window/settingswindow.cpp cutefish-settings.desktop
 msgid "Settings"
 msgstr "Inställningar"
 
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Inga resultat"
+
+#~ msgctxt "key"
+#~ msgid "Esc"
+#~ msgstr "Esc"
+
+#~ msgctxt "key"
+#~ msgid "Enter"
+#~ msgstr "Retur"
+
+#~ msgctxt "key"
+#~ msgid "Space"
+#~ msgstr "Blanksteg"
+
+#~ msgctxt "key"
+#~ msgid "Backspace"
+#~ msgstr "Backsteg"
+
+#~ msgctxt "key"
+#~ msgid "Delete"
+#~ msgstr "Ta bort"
+
+#~ msgctxt "key"
+#~ msgid "Insert"
+#~ msgstr "Infoga"
+
+#~ msgctxt "key"
+#~ msgid "Home"
+#~ msgstr "Hem"
+
+#~ msgctxt "key"
+#~ msgid "End"
+#~ msgstr "End"
+
+#~ msgctxt "key"
+#~ msgid "Page Up"
+#~ msgstr "Page Up"
+
+#~ msgctxt "key"
+#~ msgid "Page Down"
+#~ msgstr "Page Down"
+
+#~ msgctxt "key"
+#~ msgid "Print Screen"
+#~ msgstr "Print Screen"
+
+#~ msgctxt "key"
+#~ msgid "Tab"
+#~ msgstr "Tab"
+
+#~ msgctxt "key"
+#~ msgid "Menu"
+#~ msgstr "Meny"
+
+#~ msgctxt "key"
+#~ msgid "Volume Up"
+#~ msgstr "Volym upp"
+
+#~ msgctxt "key"
+#~ msgid "Volume Down"
+#~ msgstr "Volym ner"
+
+#~ msgctxt "key"
+#~ msgid "Mute"
+#~ msgstr "Ljud av"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Up"
+#~ msgstr "Ljusstyrka upp"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Down"
+#~ msgstr "Ljusstyrka ner"
+
+#~ msgctxt "key"
+#~ msgid "Play/Pause"
+#~ msgstr "Spela/Pausa"
+
+#~ msgctxt "key"
+#~ msgid "Pause"
+#~ msgstr "Pausa"
+
+#~ msgctxt "key"
+#~ msgid "Next Track"
+#~ msgstr "Nästa spår"
+
+#~ msgctxt "key"
+#~ msgid "Previous Track"
+#~ msgstr "Föregående spår"
+
+#~ msgctxt "key"
+#~ msgid "Stop"
+#~ msgstr "Stoppa"
+
+#~ msgctxt "key"
+#~ msgid "Calculator"
+#~ msgstr "Kalkylator"
+
+#~ msgctxt "key"
+#~ msgid "File Manager"
+#~ msgstr "Filhanterare"
+
+#~ msgctxt "key"
+#~ msgid "Search"
+#~ msgstr "Sök"
+
+#~ msgctxt "key"
+#~ msgid "Home Page"
+#~ msgstr "Startsida"
+
+#~ msgctxt "key"
+#~ msgid "Mail"
+#~ msgstr "E-post"

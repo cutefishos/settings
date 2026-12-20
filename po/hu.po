@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-12-05 09:13+0800\n"
+"POT-Creation-Date: 2026-12-20 23:05+0800\n"
 "PO-Revision-Date: 2026-12-05 09:13+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -165,12 +165,12 @@ msgstr "Törli a(z) „{name}” felhasználót? A saját könyvtára és annak 
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
-#: src/pages/language/addlanguagedialog.cpp
-#: src/pages/language/chooseregiondialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/language/pickerdialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/hotspot/hotspotpage.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 #: src/pages/shortcuts/shortcutspage.cpp
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -179,6 +179,7 @@ msgstr "Mégse"
 
 #: src/pages/accounts/accountspage.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Delete"
 msgstr "Törlés"
 
@@ -191,8 +192,9 @@ msgid "Choose File…"
 msgstr "Fájl kiválasztása…"
 
 #: src/pages/accounts/picturedialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/proxy/proxypage.cpp src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Save"
 msgstr "Mentés"
 
@@ -204,7 +206,6 @@ msgstr "Képfájlok ({patterns})"
 
 #. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
 #: src/pages/accounts/picturedialog.cpp src/pages/network/vpn/vpndialogs.cpp
-#: src/pages/network/vpn/vpnpage.cpp
 msgid "All files (*)"
 msgstr "Minden fájl (*)"
 
@@ -233,9 +234,10 @@ msgid "Administrator"
 msgstr "Rendszergazda"
 
 #: src/pages/accounts/userdialogs.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/vpn/vpneditor.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Required"
 msgstr "Kötelező"
 
@@ -284,8 +286,9 @@ msgstr "A jelszó módosítása időtúllépés miatt nem fejeződött be"
 msgid "Add new user"
 msgstr "Új felhasználó hozzáadása"
 
-#: src/pages/accounts/userdialogs.cpp src/pages/language/addlanguagedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/language/pickerdialog.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Add"
 msgstr "Hozzáadás"
 
@@ -994,10 +997,6 @@ msgid "Smart hide"
 msgstr "Intelligens elrejtés"
 
 #: src/pages/dock/dockpage.cpp
-msgid "Minimized windows area"
-msgstr "Kis méretű ablakok területe"
-
-#: src/pages/dock/dockpage.cpp
 msgid "Minimize effect"
 msgstr "Kis méretre csukás hatása"
 
@@ -1008,6 +1007,10 @@ msgstr "Méretezési hatás"
 #: src/pages/dock/dockpage.cpp
 msgid "Genie effect"
 msgstr "Dzsinni hatás"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Minimized windows area"
+msgstr "Kis méretű ablakok területe"
 
 #: src/pages/dock/dockpage.cpp
 msgid "Desktop"
@@ -1204,43 +1207,6 @@ msgstr "Élsimítás"
 msgid "General"
 msgstr "Általános"
 
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Control"
-msgstr "Control"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Ctrl"
-msgstr "Ctrl"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Option"
-msgstr "Option"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Alt"
-msgstr "Alt"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Shift"
-msgstr "Shift"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Command"
-msgstr "Command"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Meta"
-msgstr "Meta"
-
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Show All Windows"
 msgstr "Összes ablak megjelenítése"
@@ -1256,6 +1222,48 @@ msgstr "Alkalmazások"
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Lock Screen"
 msgstr "Zárolási képernyő"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Control"
+msgstr "Control"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Option"
+msgstr "Option"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Command"
+msgstr "Command"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Meta"
+msgstr "Meta"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Hot corners are managed by the Cutefish compositor, which is not running."
@@ -1341,48 +1349,12 @@ msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be c
 msgstr "A Ctrl a gyorsbillentyű, az Alt pedig az ablakok közötti váltásra szolgál. A parancsok a Billentyűparancsok részben módosíthatók."
 
 #: src/pages/keyboard/layoutpage.cpp
-msgid "No layouts found"
-msgstr "Nem található kiosztás"
-
-#: src/pages/keyboard/layoutpage.cpp
 msgid "Search layouts"
 msgstr "Kiosztások keresése"
 
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Add Language"
-msgstr "Nyelv hozzáadása"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Search languages"
-msgstr "Nyelvek keresése"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Loading languages…"
-msgstr "Nyelvek betöltése…"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "No languages found"
-msgstr "Nem található nyelv"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose Region"
-msgstr "Régió kiválasztása"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Search regions"
-msgstr "Régiók keresése"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose"
-msgstr "Kiválasztás"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Loading regions…"
-msgstr "Régiók betöltése…"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "No regions found"
-msgstr "Nem található régió"
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No layouts found"
+msgstr "Nem található kiosztás"
 
 #: src/pages/language/language.cpp
 msgid "Could not save preferred languages. Please try again."
@@ -1472,6 +1444,42 @@ msgstr "Szám"
 msgid "Currency"
 msgstr "Pénznem"
 
+#: src/pages/language/pickerdialog.cpp
+msgid "Add Language"
+msgstr "Nyelv hozzáadása"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search languages"
+msgstr "Nyelvek keresése"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading languages…"
+msgstr "Nyelvek betöltése…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No languages found"
+msgstr "Nem található nyelv"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose Region"
+msgstr "Régió kiválasztása"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search regions"
+msgstr "Régiók keresése"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose"
+msgstr "Kiválasztás"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading regions…"
+msgstr "Régiók betöltése…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No regions found"
+msgstr "Nem található régió"
+
 #: src/pages/language/preferredlanguagelist.cpp
 msgid "System language"
 msgstr "Rendszernyelv"
@@ -1507,6 +1515,52 @@ msgstr "Egérgyorsítás"
 #: src/pages/mouse/mousepage.cpp src/pages/touchpad/touchpadpage.cpp
 msgid "Pointer speed"
 msgstr "Mutató sebessége"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv4"
+msgstr "IPv4 beállítása"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Subnet Mask"
+msgstr "Alhálózati maszk"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv6"
+msgstr "IPv6 beállítása"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Prefix Length"
+msgstr "Előtag hossza"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Automatic DNS"
+msgstr "Automatikus DNS"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "DNS Servers"
+msgstr "DNS-kiszolgálók"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IP Address"
+msgstr "IP-cím"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Router"
+msgstr "Útválasztó"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Optional"
+msgstr "Opcionális"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "These servers are asked before the network's own."
+msgstr "Ezeket a kiszolgálókat a rendszer a hálózat saját kiszolgálói előtt kérdezi le."
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Saving…"
+msgstr "Mentés…"
 
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Auto-Join"
@@ -1558,52 +1612,6 @@ msgstr "DNS"
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Forget this network"
 msgstr "Hálózat elfelejtése"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv4"
-msgstr "IPv4 beállítása"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "IP Address"
-msgstr "IP-cím"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Subnet Mask"
-msgstr "Alhálózati maszk"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Router"
-msgstr "Útválasztó"
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Optional"
-msgstr "Opcionális"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv6"
-msgstr "IPv6 beállítása"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Prefix Length"
-msgstr "Előtag hossza"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Automatic DNS"
-msgstr "Automatikus DNS"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "DNS Servers"
-msgstr "DNS-kiszolgálók"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "These servers are asked before the network's own."
-msgstr "Ezeket a kiszolgálókat a rendszer a hálózat saját kiszolgálói előtt kérdezi le."
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpndialogs.cpp
-msgid "Saving…"
-msgstr "Mentés…"
 
 #: src/pages/network/ethernet/ethernetpage.cpp src/window/pagelist.cpp
 msgid "Ethernet"
@@ -1723,18 +1731,24 @@ msgstr "FTP-proxy"
 msgid "SOCKS proxy"
 msgstr "SOCKS-proxy"
 
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/network/vpn/vpndialogs.cpp
+#, python-brace-format
+msgid "VPN configurations ({patterns})"
+msgstr "VPN-konfigurációk ({patterns})"
+
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Add VPN"
 msgstr "VPN hozzáadása"
 
 #: src/pages/network/vpn/vpndialogs.cpp
-msgid "Type"
-msgstr "Típus"
-
-#: src/pages/network/vpn/vpndialogs.cpp
 #, python-brace-format
 msgid "{type} (Not Installed)"
 msgstr "{type} (Nincs telepítve)"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Type"
+msgstr "Típus"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Status"
@@ -1747,12 +1761,6 @@ msgstr "Exportálás fájlba…"
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Export VPN Configuration"
 msgstr "VPN-konfiguráció exportálása"
-
-#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
-#: src/pages/network/vpn/vpndialogs.cpp src/pages/network/vpn/vpnpage.cpp
-#, python-brace-format
-msgid "VPN configurations ({patterns})"
-msgstr "VPN-konfigurációk ({patterns})"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Remove VPN"
@@ -1767,16 +1775,16 @@ msgid "Show advanced options"
 msgstr "Speciális beállítások megjelenítése"
 
 #: src/pages/network/vpn/vpneditor.cpp
+msgid "Hide advanced options"
+msgstr "Speciális beállítások elrejtése"
+
+#: src/pages/network/vpn/vpneditor.cpp
 msgid "Asked on connect"
 msgstr "Kérdezés csatlakozáskor"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Choose…"
 msgstr "Kiválasztás…"
-
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Hide advanced options"
-msgstr "Speciális beállítások elrejtése"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Private key"
@@ -1858,6 +1866,7 @@ msgid "Peer {number}"
 msgstr "{number}. partner"
 
 #: src/pages/network/vpn/vpneditor.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Name"
 msgstr "Név"
 
@@ -2104,6 +2113,26 @@ msgstr "Egyetlen alkalmazásnak sincs engedélyezve, hogy kérés nélkül vezé
 msgid "An app you always allow can let its agent see the screen and use the pointer and keyboard without asking first. The Stop button in the menu bar still shows while it is in control."
 msgstr "Egy mindig engedélyezett alkalmazás lehetővé teheti az ügynökének, hogy előzetes kérés nélkül lássa a képernyőt, valamint használja a mutatót és a billentyűzetet. A menüsávon továbbra is megjelenik a Leállítás gomb, amíg a vezérlés tart."
 
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Add Custom Shortcut"
+msgstr "Egyéni billentyűparancs hozzáadása"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Edit Custom Shortcut"
+msgstr "Egyéni billentyűparancs szerkesztése"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "e.g. Launcher"
+msgstr "Pl. Indító"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Command"
+msgstr "Parancs"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "The command runs through the shell, as if typed in a terminal. After saving, choose the keys that run it."
+msgstr "A parancsot a parancsértelmező futtatja, mintha terminálba írná be. Mentés után válassza ki a futtatáshoz használandó billentyűket."
+
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Press the new shortcut…"
 msgstr "Nyomja meg az új billentyűparancsot…"
@@ -2125,8 +2154,17 @@ msgid "Restore default"
 msgstr "Alapértelmezés visszaállítása"
 
 #: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Edit…"
+msgstr "Szerkesztés…"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Change"
 msgstr "Módosítás"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+#, python-brace-format
+msgid "Runs: {command}"
+msgstr "Futtatás: {command}"
 
 #. TRANSLATORS: the group of keyboard shortcuts that act on windows.
 #: src/pages/shortcuts/shortcutsmodel.cpp
@@ -2140,6 +2178,11 @@ msgstr "Munkaasztalok"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Screenshots and Recording"
 msgstr "Képernyőképek és felvétel"
+
+#. TRANSLATORS: the group of keyboard shortcuts the user made to run commands.
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Custom Shortcuts"
+msgstr "Egyéni billentyűparancsok"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Open Apps"
@@ -2294,146 +2337,6 @@ msgid "Stop screen recording"
 msgstr "Képernyőfelvétel leállítása"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Esc"
-msgstr "Esc"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Space"
-msgstr "Szóköz"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Backspace"
-msgstr "Backspace"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Delete"
-msgstr "Delete"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Insert"
-msgstr "Insert"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home"
-msgstr "Home"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "End"
-msgstr "End"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Up"
-msgstr "Page Up"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Down"
-msgstr "Page Down"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Print Screen"
-msgstr "Print Screen"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Tab"
-msgstr "Tab"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Menu"
-msgstr "Menü"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Up"
-msgstr "Hangerő fel"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Down"
-msgstr "Hangerő le"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mute"
-msgstr "Némítás"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Up"
-msgstr "Fényerő fel"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Down"
-msgstr "Fényerő le"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Play/Pause"
-msgstr "Lejátszás/Szünet"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Pause"
-msgstr "Szünet"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Next Track"
-msgstr "Következő szám"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Previous Track"
-msgstr "Előző szám"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Stop"
-msgstr "Leállítás"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Calculator"
-msgstr "Számológép"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "File Manager"
-msgstr "Fájlkezelő"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Search"
-msgstr "Keresés"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home Page"
-msgstr "Kezdőlap"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mail"
-msgstr "Levelezés"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut service is not available."
 msgstr "A billentyűparancs-szolgáltatás nem érhető el."
 
@@ -2488,12 +2391,24 @@ msgid "This shortcut no longer exists."
 msgstr "Ez a billentyűparancs már nem létezik."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Enter the command to run."
+msgstr "Adja meg a futtatandó parancsot."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "You have reached the maximum number of custom shortcuts."
+msgstr "Elérte az egyéni billentyűparancsok maximális számát."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut could not be changed."
 msgstr "A billentyűparancsot nem sikerült módosítani."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
 msgstr "A billentyűparancsokat a Cutefish kompozitor kezeli, amely jelenleg nem fut."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Add custom shortcut…"
+msgstr "Egyéni billentyűparancs hozzáadása…"
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"
@@ -2765,7 +2680,7 @@ msgstr "Mappa kiválasztása…"
 msgid "Add Wallpaper Folder"
 msgstr "Háttérképmappa hozzáadása"
 
-#: src/widgets/searchfield.cpp src/window/sidebar.cpp
+#: src/widgets/searchfield.h src/window/sidebar.cpp
 msgid "Search"
 msgstr "Keresés"
 
@@ -2917,11 +2832,122 @@ msgstr "gyorsbillentyűk, billentyűparancsok"
 msgid "license, copyright, source code, open source"
 msgstr "licenc, szerzői jog, forráskód, nyílt forráskód"
 
-#: src/window/settingswindow.cpp src/window/sidebar.cpp
-#: cutefish-settings.desktop
+#: src/window/settingswindow.cpp cutefish-settings.desktop
 msgid "Settings"
 msgstr "Beállítások"
 
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Nincs találat"
+
+#~ msgctxt "key"
+#~ msgid "Esc"
+#~ msgstr "Esc"
+
+#~ msgctxt "key"
+#~ msgid "Enter"
+#~ msgstr "Enter"
+
+#~ msgctxt "key"
+#~ msgid "Space"
+#~ msgstr "Szóköz"
+
+#~ msgctxt "key"
+#~ msgid "Backspace"
+#~ msgstr "Backspace"
+
+#~ msgctxt "key"
+#~ msgid "Delete"
+#~ msgstr "Delete"
+
+#~ msgctxt "key"
+#~ msgid "Insert"
+#~ msgstr "Insert"
+
+#~ msgctxt "key"
+#~ msgid "Home"
+#~ msgstr "Home"
+
+#~ msgctxt "key"
+#~ msgid "End"
+#~ msgstr "End"
+
+#~ msgctxt "key"
+#~ msgid "Page Up"
+#~ msgstr "Page Up"
+
+#~ msgctxt "key"
+#~ msgid "Page Down"
+#~ msgstr "Page Down"
+
+#~ msgctxt "key"
+#~ msgid "Print Screen"
+#~ msgstr "Print Screen"
+
+#~ msgctxt "key"
+#~ msgid "Tab"
+#~ msgstr "Tab"
+
+#~ msgctxt "key"
+#~ msgid "Menu"
+#~ msgstr "Menü"
+
+#~ msgctxt "key"
+#~ msgid "Volume Up"
+#~ msgstr "Hangerő fel"
+
+#~ msgctxt "key"
+#~ msgid "Volume Down"
+#~ msgstr "Hangerő le"
+
+#~ msgctxt "key"
+#~ msgid "Mute"
+#~ msgstr "Némítás"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Up"
+#~ msgstr "Fényerő fel"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Down"
+#~ msgstr "Fényerő le"
+
+#~ msgctxt "key"
+#~ msgid "Play/Pause"
+#~ msgstr "Lejátszás/Szünet"
+
+#~ msgctxt "key"
+#~ msgid "Pause"
+#~ msgstr "Szünet"
+
+#~ msgctxt "key"
+#~ msgid "Next Track"
+#~ msgstr "Következő szám"
+
+#~ msgctxt "key"
+#~ msgid "Previous Track"
+#~ msgstr "Előző szám"
+
+#~ msgctxt "key"
+#~ msgid "Stop"
+#~ msgstr "Leállítás"
+
+#~ msgctxt "key"
+#~ msgid "Calculator"
+#~ msgstr "Számológép"
+
+#~ msgctxt "key"
+#~ msgid "File Manager"
+#~ msgstr "Fájlkezelő"
+
+#~ msgctxt "key"
+#~ msgid "Search"
+#~ msgstr "Keresés"
+
+#~ msgctxt "key"
+#~ msgid "Home Page"
+#~ msgstr "Kezdőlap"
+
+#~ msgctxt "key"
+#~ msgid "Mail"
+#~ msgstr "Levelezés"

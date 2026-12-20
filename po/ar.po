@@ -2,11 +2,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: settings\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos/settings/issues\n"
-"POT-Creation-Date: 2026-12-05 09:13+0800\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"POT-Creation-Date: 2026-12-20 23:05+0800\n"
 "PO-Revision-Date: 2026-12-06 18:15+0200\n"
-"Last-Translator: Ayman Salem <slayerbuggy9@gmail.com>\n"
-"Language-Team: Arabic\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -166,12 +166,12 @@ msgstr "هل تريد حذف المستخدم \"{name}\"؟ سيتم حذف مج�
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
-#: src/pages/language/addlanguagedialog.cpp
-#: src/pages/language/chooseregiondialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/language/pickerdialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/hotspot/hotspotpage.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 #: src/pages/shortcuts/shortcutspage.cpp
 #: src/pages/softwareupdate/softwareupdatepage.cpp
@@ -180,6 +180,7 @@ msgstr "إلغاء"
 
 #: src/pages/accounts/accountspage.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Delete"
 msgstr "حذف"
 
@@ -192,8 +193,9 @@ msgid "Choose File…"
 msgstr "اختر ملفًا…"
 
 #: src/pages/accounts/picturedialog.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/proxy/proxypage.cpp src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Save"
 msgstr "حفظ"
 
@@ -205,7 +207,6 @@ msgstr "ملفات الصور ({patterns})"
 
 #. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
 #: src/pages/accounts/picturedialog.cpp src/pages/network/vpn/vpndialogs.cpp
-#: src/pages/network/vpn/vpnpage.cpp
 msgid "All files (*)"
 msgstr "جميع الملفات (*)"
 
@@ -234,9 +235,10 @@ msgid "Administrator"
 msgstr "مسؤول"
 
 #: src/pages/accounts/userdialogs.cpp
-#: src/pages/network/common/ipsettingsview.cpp
+#: src/pages/network/common/detailsdialog.cpp
 #: src/pages/network/vpn/vpneditor.cpp
 #: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Required"
 msgstr "مطلوب"
 
@@ -285,8 +287,9 @@ msgstr "لم يكتمل تغيير كلمة السر في الوقت المحد�
 msgid "Add new user"
 msgstr "إضافة مستخدم جديد"
 
-#: src/pages/accounts/userdialogs.cpp src/pages/language/addlanguagedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/language/pickerdialog.cpp
 #: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Add"
 msgstr "إضافة"
 
@@ -1015,6 +1018,18 @@ msgid "Smart hide"
 msgstr "إخفاء ذكي"
 
 #: src/pages/dock/dockpage.cpp
+msgid "Minimize effect"
+msgstr "تأثير التصغير"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Scale effect"
+msgstr "تأثير التحجيم"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Genie effect"
+msgstr "تأثير الجني"
+
+#: src/pages/dock/dockpage.cpp
 msgid "Minimized windows area"
 msgstr "منطقة النوافذ المصغرة"
 
@@ -1213,43 +1228,6 @@ msgstr "تنعيم الحواف"
 msgid "General"
 msgstr "عام"
 
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Control"
-msgstr "Control"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Ctrl"
-msgstr "Ctrl"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Option"
-msgstr "Option"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Alt"
-msgstr "Alt"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Shift"
-msgstr "Shift"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/keyboard/keyboardpage.cpp
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Command"
-msgstr "Command"
-
-#: src/pages/hotcorners/hotcorners.cpp src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Meta"
-msgstr "Meta"
-
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Show All Windows"
 msgstr "إظهار جميع النوافذ"
@@ -1265,6 +1243,48 @@ msgstr "التطبيقات"
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Lock Screen"
 msgstr "قفل الشاشة"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Control"
+msgstr "Control"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Option"
+msgstr "Option"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Command"
+msgstr "Command"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Meta"
+msgstr "Meta"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Hot corners are managed by the Cutefish compositor, which is not running."
@@ -1350,48 +1370,12 @@ msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be c
 msgstr "يُعد Ctrl مفتاح الاختصار، ويُستخدم Alt للتبديل بين النوافذ. يمكن تغيير الاختصارات من اختصارات لوحة المفاتيح."
 
 #: src/pages/keyboard/layoutpage.cpp
-msgid "No layouts found"
-msgstr "لم يتم العثور على تخطيطات"
-
-#: src/pages/keyboard/layoutpage.cpp
 msgid "Search layouts"
 msgstr "البحث في التخطيطات"
 
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Add Language"
-msgstr "إضافة لغة"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Search languages"
-msgstr "البحث في اللغات"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "Loading languages…"
-msgstr "جارٍ تحميل اللغات…"
-
-#: src/pages/language/addlanguagedialog.cpp
-msgid "No languages found"
-msgstr "لم يتم العثور على لغات"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose Region"
-msgstr "اختيار المنطقة"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Search regions"
-msgstr "البحث في المناطق"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Choose"
-msgstr "اختيار"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "Loading regions…"
-msgstr "جارٍ تحميل المناطق…"
-
-#: src/pages/language/chooseregiondialog.cpp
-msgid "No regions found"
-msgstr "لم يتم العثور على مناطق"
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No layouts found"
+msgstr "لم يتم العثور على تخطيطات"
 
 #: src/pages/language/language.cpp
 msgid "Could not save preferred languages. Please try again."
@@ -1481,6 +1465,42 @@ msgstr "الرقم"
 msgid "Currency"
 msgstr "العملة"
 
+#: src/pages/language/pickerdialog.cpp
+msgid "Add Language"
+msgstr "إضافة لغة"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search languages"
+msgstr "البحث في اللغات"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading languages…"
+msgstr "جارٍ تحميل اللغات…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No languages found"
+msgstr "لم يتم العثور على لغات"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose Region"
+msgstr "اختيار المنطقة"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search regions"
+msgstr "البحث في المناطق"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose"
+msgstr "اختيار"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading regions…"
+msgstr "جارٍ تحميل المناطق…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No regions found"
+msgstr "لم يتم العثور على مناطق"
+
 #: src/pages/language/preferredlanguagelist.cpp
 msgid "System language"
 msgstr "لغة النظام"
@@ -1516,6 +1536,52 @@ msgstr "تسارع الفأرة"
 #: src/pages/mouse/mousepage.cpp src/pages/touchpad/touchpadpage.cpp
 msgid "Pointer speed"
 msgstr "سرعة المؤشر"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv4"
+msgstr "تكوين IPv4"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Subnet Mask"
+msgstr "قناع الشبكة الفرعية"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv6"
+msgstr "تكوين IPv6"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Prefix Length"
+msgstr "طول البادئة"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Automatic DNS"
+msgstr "DNS تلقائي"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "DNS Servers"
+msgstr "خوادم DNS"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IP Address"
+msgstr "عنوان IP"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Router"
+msgstr "الموجه"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Optional"
+msgstr "اختياري"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "These servers are asked before the network's own."
+msgstr "يتم الاستعلام من هذه الخوادم قبل خوادم الشبكة نفسها."
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Saving…"
+msgstr "جارٍ الحفظ…"
 
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Auto-Join"
@@ -1567,52 +1633,6 @@ msgstr "DNS"
 #: src/pages/network/common/detailsdialog.cpp
 msgid "Forget this network"
 msgstr "نسيان هذه الشبكة"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv4"
-msgstr "تكوين IPv4"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "IP Address"
-msgstr "عنوان IP"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Subnet Mask"
-msgstr "قناع الشبكة الفرعية"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Router"
-msgstr "الموجه"
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Optional"
-msgstr "اختياري"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Configure IPv6"
-msgstr "تكوين IPv6"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Prefix Length"
-msgstr "طول البادئة"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "Automatic DNS"
-msgstr "DNS تلقائي"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "DNS Servers"
-msgstr "خوادم DNS"
-
-#: src/pages/network/common/ipsettingsview.cpp
-msgid "These servers are asked before the network's own."
-msgstr "يتم الاستعلام من هذه الخوادم قبل خوادم الشبكة نفسها."
-
-#: src/pages/network/common/ipsettingsview.cpp
-#: src/pages/network/vpn/vpndialogs.cpp
-msgid "Saving…"
-msgstr "جارٍ الحفظ…"
 
 #: src/pages/network/ethernet/ethernetpage.cpp src/window/pagelist.cpp
 msgid "Ethernet"
@@ -1732,18 +1752,24 @@ msgstr "وكيل FTP"
 msgid "SOCKS proxy"
 msgstr "وكيل SOCKS"
 
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/network/vpn/vpndialogs.cpp
+#, python-brace-format
+msgid "VPN configurations ({patterns})"
+msgstr "تكوينات VPN ({patterns})"
+
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Add VPN"
 msgstr "إضافة VPN"
 
 #: src/pages/network/vpn/vpndialogs.cpp
-msgid "Type"
-msgstr "النوع"
-
-#: src/pages/network/vpn/vpndialogs.cpp
 #, python-brace-format
 msgid "{type} (Not Installed)"
 msgstr "{type} (غير مثبّت)"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Type"
+msgstr "النوع"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Status"
@@ -1756,12 +1782,6 @@ msgstr "تصدير إلى ملف…"
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Export VPN Configuration"
 msgstr "تصدير تكوين VPN"
-
-#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
-#: src/pages/network/vpn/vpndialogs.cpp src/pages/network/vpn/vpnpage.cpp
-#, python-brace-format
-msgid "VPN configurations ({patterns})"
-msgstr "تكوينات VPN ({patterns})"
 
 #: src/pages/network/vpn/vpndialogs.cpp
 msgid "Remove VPN"
@@ -1776,16 +1796,16 @@ msgid "Show advanced options"
 msgstr "إظهار الخيارات المتقدمة"
 
 #: src/pages/network/vpn/vpneditor.cpp
+msgid "Hide advanced options"
+msgstr "إخفاء الخيارات المتقدمة"
+
+#: src/pages/network/vpn/vpneditor.cpp
 msgid "Asked on connect"
 msgstr "يُطلب عند الاتصال"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Choose…"
 msgstr "اختيار…"
-
-#: src/pages/network/vpn/vpneditor.cpp
-msgid "Hide advanced options"
-msgstr "إخفاء الخيارات المتقدمة"
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Private key"
@@ -1867,6 +1887,7 @@ msgid "Peer {number}"
 msgstr "النظير {number}"
 
 #: src/pages/network/vpn/vpneditor.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
 msgid "Name"
 msgstr "الاسم"
 
@@ -2117,6 +2138,26 @@ msgstr "لا يُسمح لأي تطبيق بالتحكم في هذا الحاس�
 msgid "An app you always allow can let its agent see the screen and use the pointer and keyboard without asking first. The Stop button in the menu bar still shows while it is in control."
 msgstr "يمكن للتطبيق الذي تسمح له دائمًا أن يتيح لوكيله رؤية الشاشة واستخدام المؤشر ولوحة المفاتيح دون استئذان مسبق. ويظل زر إيقاف ظاهرًا في شريط القوائم أثناء تحكمه."
 
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Add Custom Shortcut"
+msgstr "إضافة اختصار مخصّص"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Edit Custom Shortcut"
+msgstr "تعديل اختصار مخصّص"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "e.g. Launcher"
+msgstr "مثال: مشغّل التطبيقات"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Command"
+msgstr "الأمر"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "The command runs through the shell, as if typed in a terminal. After saving, choose the keys that run it."
+msgstr "يُنفَّذ الأمر عبر الصدفة كما لو كتبته في الطرفية. بعد الحفظ، اختر المفاتيح التي تنفّذ الأمر."
+
 #: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Press the new shortcut…"
 msgstr "اضغط على الاختصار الجديد…"
@@ -2138,8 +2179,17 @@ msgid "Restore default"
 msgstr "استعادة الافتراضي"
 
 #: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Edit…"
+msgstr "تعديل…"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
 msgid "Change"
 msgstr "تغيير"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+#, python-brace-format
+msgid "Runs: {command}"
+msgstr "الأمر: {command}"
 
 #. TRANSLATORS: the group of keyboard shortcuts that act on windows.
 #: src/pages/shortcuts/shortcutsmodel.cpp
@@ -2153,6 +2203,11 @@ msgstr "أسطح المكتب"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Screenshots and Recording"
 msgstr "لقطات الشاشة والتسجيل"
+
+#. TRANSLATORS: the group of keyboard shortcuts the user made to run commands.
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Custom Shortcuts"
+msgstr "اختصارات مخصّصة"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Open Apps"
@@ -2307,146 +2362,6 @@ msgid "Stop screen recording"
 msgstr "إيقاف تسجيل الشاشة"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Esc"
-msgstr "Esc"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Enter"
-msgstr "إدخال"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Space"
-msgstr "مسافة"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Backspace"
-msgstr "مسافة للخلف"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Delete"
-msgstr "حذف"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Insert"
-msgstr "إدراج"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home"
-msgstr "البداية"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "End"
-msgstr "النهاية"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Up"
-msgstr "صفحة للأعلى"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Page Down"
-msgstr "صفحة للأسفل"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Print Screen"
-msgstr "طباعة الشاشة"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Tab"
-msgstr "Tab"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Menu"
-msgstr "القائمة"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Up"
-msgstr "رفع مستوى الصوت"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Volume Down"
-msgstr "خفض مستوى الصوت"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mute"
-msgstr "كتم الصوت"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Up"
-msgstr "زيادة السطوع"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Brightness Down"
-msgstr "خفض السطوع"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Play/Pause"
-msgstr "تشغيل/إيقاف مؤقت"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Pause"
-msgstr "إيقاف مؤقت"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Next Track"
-msgstr "المسار التالي"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Previous Track"
-msgstr "المسار السابق"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Stop"
-msgstr "إيقاف"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Calculator"
-msgstr "الحاسبة"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "File Manager"
-msgstr "مدير الملفات"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Search"
-msgstr "بحث"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Home Page"
-msgstr "الصفحة الرئيسية"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
-msgctxt "key"
-msgid "Mail"
-msgstr "البريد"
-
-#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut service is not available."
 msgstr "خدمة الاختصارات غير متوفرة."
 
@@ -2501,12 +2416,24 @@ msgid "This shortcut no longer exists."
 msgstr "لم يعد هذا الاختصار موجودًا."
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Enter the command to run."
+msgstr "أدخل الأمر المطلوب تنفيذه."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "You have reached the maximum number of custom shortcuts."
+msgstr "بلغت الحد الأقصى لعدد الاختصارات المخصّصة."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "The shortcut could not be changed."
 msgstr "تعذر تغيير الاختصار."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
 msgstr "تُدار اختصارات لوحة المفاتيح عبر مؤلف Cutefish، وهو لا يعمل."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Add custom shortcut…"
+msgstr "إضافة اختصار مخصّص…"
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"
@@ -2782,7 +2709,7 @@ msgstr "اختيار مجلد…"
 msgid "Add Wallpaper Folder"
 msgstr "إضافة مجلد خلفيات"
 
-#: src/widgets/searchfield.cpp src/window/sidebar.cpp
+#: src/widgets/searchfield.h src/window/sidebar.cpp
 msgid "Search"
 msgstr "بحث"
 
@@ -2934,8 +2861,7 @@ msgstr "مفاتيح الاختصار، ارتباطات المفاتيح"
 msgid "license, copyright, source code, open source"
 msgstr "ترخيص، حقوق النشر، الشيفرة المصدرية، مفتوح المصدر"
 
-#: src/window/settingswindow.cpp src/window/sidebar.cpp
-#: cutefish-settings.desktop
+#: src/window/settingswindow.cpp cutefish-settings.desktop
 msgid "Settings"
 msgstr "الإعدادات"
 
@@ -2943,11 +2869,114 @@ msgstr "الإعدادات"
 msgid "No results"
 msgstr "لا توجد نتائج"
 
-msgid "Minimize effect"
-msgstr "تأثير التصغير"
+#~ msgctxt "key"
+#~ msgid "Esc"
+#~ msgstr "Esc"
 
-msgid "Scale effect"
-msgstr "تأثير التحجيم"
+#~ msgctxt "key"
+#~ msgid "Enter"
+#~ msgstr "إدخال"
 
-msgid "Genie effect"
-msgstr "تأثير الجني"
+#~ msgctxt "key"
+#~ msgid "Space"
+#~ msgstr "مسافة"
+
+#~ msgctxt "key"
+#~ msgid "Backspace"
+#~ msgstr "مسافة للخلف"
+
+#~ msgctxt "key"
+#~ msgid "Delete"
+#~ msgstr "حذف"
+
+#~ msgctxt "key"
+#~ msgid "Insert"
+#~ msgstr "إدراج"
+
+#~ msgctxt "key"
+#~ msgid "Home"
+#~ msgstr "البداية"
+
+#~ msgctxt "key"
+#~ msgid "End"
+#~ msgstr "النهاية"
+
+#~ msgctxt "key"
+#~ msgid "Page Up"
+#~ msgstr "صفحة للأعلى"
+
+#~ msgctxt "key"
+#~ msgid "Page Down"
+#~ msgstr "صفحة للأسفل"
+
+#~ msgctxt "key"
+#~ msgid "Print Screen"
+#~ msgstr "طباعة الشاشة"
+
+#~ msgctxt "key"
+#~ msgid "Tab"
+#~ msgstr "Tab"
+
+#~ msgctxt "key"
+#~ msgid "Menu"
+#~ msgstr "القائمة"
+
+#~ msgctxt "key"
+#~ msgid "Volume Up"
+#~ msgstr "رفع مستوى الصوت"
+
+#~ msgctxt "key"
+#~ msgid "Volume Down"
+#~ msgstr "خفض مستوى الصوت"
+
+#~ msgctxt "key"
+#~ msgid "Mute"
+#~ msgstr "كتم الصوت"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Up"
+#~ msgstr "زيادة السطوع"
+
+#~ msgctxt "key"
+#~ msgid "Brightness Down"
+#~ msgstr "خفض السطوع"
+
+#~ msgctxt "key"
+#~ msgid "Play/Pause"
+#~ msgstr "تشغيل/إيقاف مؤقت"
+
+#~ msgctxt "key"
+#~ msgid "Pause"
+#~ msgstr "إيقاف مؤقت"
+
+#~ msgctxt "key"
+#~ msgid "Next Track"
+#~ msgstr "المسار التالي"
+
+#~ msgctxt "key"
+#~ msgid "Previous Track"
+#~ msgstr "المسار السابق"
+
+#~ msgctxt "key"
+#~ msgid "Stop"
+#~ msgstr "إيقاف"
+
+#~ msgctxt "key"
+#~ msgid "Calculator"
+#~ msgstr "الحاسبة"
+
+#~ msgctxt "key"
+#~ msgid "File Manager"
+#~ msgstr "مدير الملفات"
+
+#~ msgctxt "key"
+#~ msgid "Search"
+#~ msgstr "بحث"
+
+#~ msgctxt "key"
+#~ msgid "Home Page"
+#~ msgstr "الصفحة الرئيسية"
+
+#~ msgctxt "key"
+#~ msgid "Mail"
+#~ msgstr "البريد"
