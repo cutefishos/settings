@@ -2069,6 +2069,27 @@ msgstr "Zapobiegaj automatycznemu usypianiu na zasilaczu, gdy ekran jest wyłąc
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "Zapobiegaj automatycznemu usypianiu, gdy ekran jest wyłączony"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "Dostęp do urządzeń"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "Kamera"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "Ustawienia dostępu do urządzeń są niedostępne."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "Te ustawienia dotyczą wszystkich użytkowników tego komputera."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "Prywatność"
@@ -2808,8 +2829,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "audio, dźwięk, głośność, głośniki, słuchawki, mikrofon, wejście, wyjście"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "sterowanie komputerem, agenci, dozwolone aplikacje, uprawnienia"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "sterowanie komputerem, agenci, dozwolone aplikacje, uprawnienia, dostęp do urządzeń, kamera, mikrofon"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

@@ -2051,6 +2051,27 @@ msgstr "Estä automaattinen lepotila verkkovirralla näytön ollessa sammutettun
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "Estä automaattinen lepotila näytön ollessa sammutettuna"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "Laitteiden käyttö"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "Kamera"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "Mikrofoni"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "Laitteiden käyttöasetukset eivät ole käytettävissä."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "Nämä asetukset koskevat tämän tietokoneen kaikkia käyttäjiä."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "Tietosuoja"
@@ -2789,8 +2810,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "ääni;äänenvoimakkuus;kaiuttimet;kuulokkeet;mikrofoni;sisääntulo;ulostulo;"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "tietokoneen ohjaus;agentit;sallitut sovellukset;oikeudet;"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "tietokoneen ohjaus;agentit;sallitut sovellukset;oikeudet;, laitteiden käyttö, kamera, mikrofoni"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

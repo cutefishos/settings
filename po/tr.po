@@ -2063,6 +2063,27 @@ msgstr "Güç adaptörüne bağlıyken ekran kapalıysa otomatik uyku moduna ge�
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "Ekran kapalıyken otomatik uyku moduna geçmeyi engelle"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "Aygıt erişimi"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "Kamera"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "Aygıt erişimi ayarları kullanılamıyor."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "Bu ayarlar bu bilgisayardaki tüm kullanıcılar için geçerlidir."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "Gizlilik"
@@ -2801,8 +2822,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "ses, ses düzeyi, hoparlörler, kulaklık, mikrofon, giriş, çıkış"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "bilgisayar denetimi, aracılar, izin verilen uygulamalar, izinler"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "bilgisayar denetimi, aracılar, izin verilen uygulamalar, izinler, aygıt erişimi, kamera, mikrofon"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

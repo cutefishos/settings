@@ -2057,6 +2057,27 @@ msgstr "使用電源轉換器時，在顯示器關閉後防止自動睡眠"
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "在顯示器關閉後防止自動睡眠"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "裝置取用權限"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "相機"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "麥克風"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "裝置取用權限設定暫時無法使用。"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "這些設定適用於此電腦上的所有用户。"
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "私隱"
@@ -2794,8 +2815,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "音訊, 音量, 揚聲器, 耳機, 麥克風, 輸入, 輸出, audio"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "電腦控制, 代理程式, 允許的 App, 權限, agent"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "電腦控制, 代理程式, 允許的 App, 權限, agent, 裝置取用權限, 相機, 麥克風, 攝影機, camera, microphone"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

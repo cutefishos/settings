@@ -2064,6 +2064,27 @@ msgstr ""
 msgid "Prevent automatic sleeping when the display is off"
 msgstr ""
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr ""
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr ""
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr ""
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr ""
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr ""
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr ""
@@ -2802,7 +2823,7 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr ""
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
 msgstr ""
 
 #: src/window/pagelist.cpp

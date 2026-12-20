@@ -2063,6 +2063,27 @@ msgstr "Empêcher la mise en veille automatique sur secteur lorsque l'écran est
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "Empêcher la mise en veille automatique lorsque l'écran est éteint"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "Accès aux périphériques"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "Caméra"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "Micro"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "Les réglages d’accès aux périphériques sont indisponibles."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "Ces réglages s’appliquent à tous les utilisateurs de cet ordinateur."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "Confidentialité"
@@ -2801,8 +2822,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "audio, volume, haut-parleurs, écouteurs, casque, micro, microphone, entrée, sortie"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "contrôle de l'ordinateur, agents, applications autorisées, autorisations"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "contrôle de l'ordinateur, agents, applications autorisées, autorisations, accès aux périphériques, caméra, micro, microphone"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

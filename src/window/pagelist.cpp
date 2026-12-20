@@ -61,7 +61,7 @@ static std::vector<PageInfo> makePages()
          .keywords = trNoop("audio, volume, speakers, headphones, microphone, input, output")});
     add({.id = "privacy", .name = "privacy", .title = trNoop("Privacy"), .icon = "lock",
          .iconColor = Color::rgb(0x418CFF), .group = 4,
-         .keywords = trNoop("computer control, agents, allowed apps, permissions")});
+         .keywords = trNoop("computer control, agents, allowed apps, permissions, device access, camera, microphone")});
     add({.id = "power", .name = "power", .title = trNoop("Power"), .icon = "power.svg",
          .iconColor = Color::rgb(0xFE8433), .group = 4,
          .keywords = trNoop("energy, performance, power saving, sleep, turn off display")});

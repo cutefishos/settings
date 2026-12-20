@@ -2063,6 +2063,27 @@ msgstr "Automatische slaapstand op lichtnetadapter voorkomen als het beeldscherm
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "Automatische slaapstand voorkomen als het beeldscherm uit is"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "Apparaattoegang"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "Camera"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "Microfoon"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "De instellingen voor apparaattoegang zijn niet beschikbaar."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "Deze instellingen gelden voor alle gebruikers van deze computer."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "Privacy"
@@ -2801,8 +2822,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "audio, volume, luidsprekers, koptelefoon, microfoon, invoer, uitvoer"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "computerbediening, agents, toegestane apps, toestemmingen"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "computerbediening, agents, toegestane apps, toestemmingen, apparaattoegang, camera, microfoon"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

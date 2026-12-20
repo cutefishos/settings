@@ -2063,6 +2063,27 @@ msgstr "Automatischen Ruhezustand am Netzteil bei ausgeschaltetem Bildschirm ver
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "Automatischen Ruhezustand bei ausgeschaltetem Bildschirm verhindern"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "Gerätezugriff"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "Kamera"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "Die Einstellungen für den Gerätezugriff sind nicht verfügbar."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "Diese Einstellungen gelten für alle Benutzer dieses Computers."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "Datenschutz"
@@ -2801,8 +2822,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "audio, ton, lautstärke, lautsprecher, kopfhörer, mikrofon, eingabe, ausgabe"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "computersteuerung, agenten, erlaubte apps, berechtigungen"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "computersteuerung, agenten, erlaubte apps, berechtigungen, gerätezugriff, kamera, mikrofon"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

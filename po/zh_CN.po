@@ -2057,6 +2057,27 @@ msgstr "使用电源适配器时，防止在显示器关闭后自动进入睡眠
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "防止在显示器关闭后自动进入睡眠"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "设备访问"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "摄像头"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "麦克风"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "设备访问设置暂时不可用。"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "这些设置对这台电脑上的所有用户生效。"
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "隐私"
@@ -2794,8 +2815,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "audio, volume, speakers, headphones, microphone, input, output, 音频, 音量, 扬声器, 耳机, 麦克风, 输入, 输出"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "computer control, agents, allowed apps, permissions, 电脑控制, 代理, 智能体, 允许的应用, 权限"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "computer control, agents, allowed apps, permissions, 电脑控制, 代理, 智能体, 允许的应用, 权限, 设备访问, 摄像头, 麦克风, 相机, camera, microphone"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

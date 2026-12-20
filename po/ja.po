@@ -2057,6 +2057,27 @@ msgstr "電源アダプタ使用時、ディスプレイがオフのときに自
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "ディスプレイがオフのときに自動でスリープしない"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "デバイスへのアクセス"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "カメラ"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "マイク"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "デバイスへのアクセス設定は利用できません。"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "これらの設定は、このコンピュータのすべてのユーザーに適用されます。"
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "プライバシー"
@@ -2794,8 +2815,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "オーディオ, 音量, スピーカ, スピーカー, ヘッドフォン, イヤホン, マイク, 入力, 出力"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "コンピュータの操作, エージェント, 許可したアプリ, アクセス許可, 権限"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "コンピュータの操作, エージェント, 許可したアプリ, アクセス許可, 権限, デバイスへのアクセス, カメラ, マイク"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

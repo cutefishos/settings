@@ -11,6 +11,7 @@
 #include "base/desktop_entry.h"
 #include "base/i18n.h"
 #include "base/signal.h"
+#include "pages/privacy/deviceaccess.h"
 #include "ui/button.h"
 #include "ui/cell_layout.h"
 #include "ui/icon.h"
@@ -157,6 +158,8 @@ public:
     explicit PrivacyPage(SettingsWindow& window)
         : Page(window, tr("Privacy"))
     {
+        content()->addChild<DeviceAccess>(dbus::Connection::system());
+
         Section* section = content()->addChild<Section>(tr("Computer control"));
         m_unavailable = section->addChild<NoteCard>(
                 tr("Computer control is managed by the Cutefish compositor, which is not running."));

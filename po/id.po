@@ -2057,6 +2057,27 @@ msgstr "Cegah tidur otomatis dengan adaptor daya saat layar mati"
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "Cegah tidur otomatis saat layar mati"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "Akses perangkat"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "Kamera"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "Pengaturan akses perangkat tidak tersedia."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "Pengaturan ini berlaku untuk semua pengguna komputer ini."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "Privasi"
@@ -2794,8 +2815,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "audio, volume, speaker, pengeras suara, headphone, mikrofon, masukan, keluaran, input, output"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "kendali komputer, agen, aplikasi yang diizinkan, izin, permissions"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "kendali komputer, agen, aplikasi yang diizinkan, izin, permissions, akses perangkat, kamera, mikrofon"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

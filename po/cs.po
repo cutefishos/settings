@@ -2069,6 +2069,27 @@ msgstr "Na napájecím adaptéru zabránit automatickému uspání, když je obr
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "Zabránit automatickému uspání, když je obrazovka vypnutá"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "Přístup k zařízením"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "Kamera"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "Nastavení přístupu k zařízením není k dispozici."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "Tato nastavení platí pro všechny uživatele tohoto počítače."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "Soukromí"
@@ -2808,8 +2829,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "zvuk, hlasitost, reproduktory, sluchátka, mikrofon, vstup, výstup"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "ovládání počítače, agenti, povolené aplikace, oprávnění"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "ovládání počítače, agenti, povolené aplikace, oprávnění, přístup k zařízením, kamera, mikrofon"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

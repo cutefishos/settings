@@ -2063,6 +2063,27 @@ msgstr "Automatikus alvó állapot megakadályozása hálózati tápról, ha a k
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "Automatikus alvó állapot megakadályozása, ha a kijelző ki van kapcsolva"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "Eszközhozzáférés"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "Kamera"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "Az eszközhozzáférés beállításai nem érhetők el."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "Ezek a beállítások a számítógép minden felhasználójára vonatkoznak."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "Adatvédelem"
@@ -2801,8 +2822,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "hang, hangerő, hangszórók, fejhallgató, mikrofon, bemenet, kimenet"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "számítógép vezérlése, ügynökök, engedélyezett alkalmazások, jogosultságok"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "számítógép vezérlése, ügynökök, engedélyezett alkalmazások, jogosultságok, eszközhozzáférés, kamera, mikrofon"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

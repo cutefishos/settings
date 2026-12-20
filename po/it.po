@@ -2063,6 +2063,27 @@ msgstr "Impedisci la sospensione automatica con l’alimentatore quando lo scher
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "Impedisci la sospensione automatica quando lo schermo è spento"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "Accesso ai dispositivi"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "Fotocamera"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "Microfono"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "Le impostazioni di accesso ai dispositivi non sono disponibili."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "Queste impostazioni si applicano a tutti gli utenti di questo computer."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "Privacy"
@@ -2801,8 +2822,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "audio, volume, altoparlanti, casse, cuffie, microfono, ingresso, uscita"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "controllo del computer, agenti, app consentite, permessi"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "controllo del computer, agenti, app consentite, permessi, accesso ai dispositivi, fotocamera, microfono"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

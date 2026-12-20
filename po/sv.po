@@ -2064,6 +2064,27 @@ msgstr "Förhindra viloläge när nätadaptern är ansluten och skärmen är avs
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "Förhindra viloläge när skärmen är avstängd."
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "Enhetsåtkomst"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "Kamera"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "Inställningarna för enhetsåtkomst är inte tillgängliga."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "De här inställningarna gäller alla användare på den här datorn."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "Integritet"
@@ -2802,8 +2823,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "ljud; volym; högtalare; hörlurar; mikrofon; inmatning; utmatning;"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "datorstyrning; agenter; tillåtna program; behörigheter;"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "datorstyrning; agenter; tillåtna program; behörigheter;, enhetsåtkomst, kamera, mikrofon"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

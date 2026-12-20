@@ -2057,6 +2057,27 @@ msgstr "Không tự động ngủ khi cắm sạc và màn hình đang tắt"
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "Không tự động ngủ khi màn hình đang tắt"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "Quyền truy cập thiết bị"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "Máy ảnh"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "Micrô"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "Không có sẵn cài đặt quyền truy cập thiết bị."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "Các cài đặt này áp dụng cho mọi người dùng trên máy tính này."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "Quyền riêng tư"
@@ -2794,8 +2815,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "âm thanh, âm lượng, loa, tai nghe, micrô, đầu vào, đầu ra, audio, volume"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "điều khiển máy tính, tác nhân, ứng dụng được phép, quyền, agents, permissions"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "điều khiển máy tính, tác nhân, ứng dụng được phép, quyền, agents, permissions, quyền truy cập thiết bị, máy ảnh, micrô"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

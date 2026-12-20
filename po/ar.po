@@ -2076,6 +2076,27 @@ msgstr "منع السكون التلقائي على محول الطاقة عند
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "منع السكون التلقائي عندما تكون الشاشة مطفأة"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "الوصول إلى الأجهزة"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "الكاميرا"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "الميكروفون"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "إعدادات الوصول إلى الأجهزة غير متاحة."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "تنطبق هذه الإعدادات على جميع مستخدمي هذا الحاسوب."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "الخصوصية"
@@ -2818,8 +2839,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "صوت، مستوى الصوت، مكبرات الصوت، سماعات رأس، ميكروفون، إدخال، إخراج"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "التحكم بالحاسوب، الوكلاء، التطبيقات المسموح بها، الأذونات"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "التحكم بالحاسوب، الوكلاء، التطبيقات المسموح بها، الأذونات, الوصول إلى الأجهزة, الكاميرا, الميكروفون"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"

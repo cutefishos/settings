@@ -2069,6 +2069,27 @@ msgstr "Запобігати автоматичному переходу в ре
 msgid "Prevent automatic sleeping when the display is off"
 msgstr "Запобігати автоматичному переходу в режим сну, коли дисплей вимкнено"
 
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "Доступ до пристроїв"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "Камера"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "Мікрофон"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "Налаштування доступу до пристроїв недоступні."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "Ці налаштування діють для всіх користувачів цього комп’ютера."
+
 #: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
 msgid "Privacy"
 msgstr "Приватність"
@@ -2808,8 +2829,8 @@ msgid "audio, volume, speakers, headphones, microphone, input, output"
 msgstr "аудіо, гучність, динаміки, навушники, мікрофон, введення, виведення"
 
 #: src/window/pagelist.cpp
-msgid "computer control, agents, allowed apps, permissions"
-msgstr "керування комп’ютером, агенти, дозволені застосунки, дозволи"
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "керування комп’ютером, агенти, дозволені застосунки, дозволи, доступ до пристроїв, камера, мікрофон"
 
 #: src/window/pagelist.cpp
 msgid "energy, performance, power saving, sleep, turn off display"
