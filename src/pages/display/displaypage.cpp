@@ -20,6 +20,9 @@
 #include "ui/dialog_window.h"
 #include "ui/label.h"
 #include "ui/cell_layout.h"
+#include "ui/color_provider.h"
+#include "ui/painter.h"
+#include "ui/theme.h"
 #include "ui/segmented_control.h"
 #include "ui/slider.h"
 #include "ui/switch.h"
@@ -220,6 +223,336 @@ public:
     std::function<void(int minutes)> onPicked;
 };
 
+
+static OutputModel::Point parseLogicalSize(const OutputModel& model, int row)
+{
+    const auto resolutions = model.resolutions(row);
+    const int idx = model.resolutionIndex(row);
+    int w = 1920;
+    int h = 1080;
+    if (idx >= 0 && idx < int(resolutions.size())) {
+        const std::string& text = resolutions[idx];
+        std::vector<int> nums;
+        int cur = 0;
+        bool inNum = false;
+        for (unsigned char c : text) {
+            if (c >= '0' && c <= '9') {
+                cur = cur * 10 + (c - '0');
+                inNum = true;
+            } else if (inNum) {
+                nums.push_back(cur);
+                cur = 0;
+                inNum = false;
+            }
+        }
+        if (inNum)
+            nums.push_back(cur);
+        if (nums.size() >= 2 && nums[0] > 0 && nums[1] > 0) {
+            w = nums[0];
+            h = nums[1];
+        }
+    }
+    const int rot = model.rotation(row);
+    if (rot == OutputModel::Left || rot == OutputModel::Right)
+        std::swap(w, h);
+    const double scale = std::max(0.5, model.scale(row));
+    return {int(std::lround(w / scale)), int(std::lround(h / scale))};
+}
+
+// Interactive GNOME-style drag-and-drop preview of enabled monitors.
+class ArrangementCanvas : public View
+{
+public:
+    ArrangementCanvas()
+    {
+        setLayoutHints({.fillWidth = true, .preferredHeight = 200});
+    }
+
+    void setDisplays(const OutputModel& model, int selectedRow)
+    {
+        if (m_dragging)
+            return;
+        m_selectedRow = selectedRow;
+        std::vector<Item> next;
+        for (int row = 0; row < model.count(); ++row) {
+            if (!model.isEnabled(row))
+                continue;
+            const OutputModel::Point pos = model.position(row);
+            const OutputModel::Point size = parseLogicalSize(model, row);
+            Item item;
+            item.row = row;
+            item.name = model.name(row).empty() ? tr("Screen") : model.name(row);
+            item.x = pos.x;
+            item.y = pos.y;
+            item.width = std::max(320, size.x);
+            item.height = std::max(240, size.y);
+            item.primary = model.isPrimary(row);
+            next.push_back(std::move(item));
+        }
+
+        while (m_labels.size() < next.size()) {
+            Label* lbl = addChild<Label>();
+            lbl->setTextAlignment(Label::TextAlignment::Center);
+            lbl->setVerticallyCentered(true);
+            lbl->setFontSize(12);
+            m_labels.push_back(lbl);
+        }
+        for (size_t i = 0; i < m_labels.size(); ++i) {
+            const bool active = i < next.size();
+            m_labels[i]->setVisible(active);
+            if (active) {
+                const Item& it = next[i];
+                std::string text = it.name;
+                if (it.primary) {
+                    text += "\n(";
+                    text += tr("Primary");
+                    text += ")";
+                }
+                m_labels[i]->setText(text);
+            }
+        }
+        m_items = std::move(next);
+        m_guides.clear();
+        updateTransform();
+        layoutLabels();
+        requestPaint();
+    }
+
+    std::function<void(int row)> onSelectRow;
+    std::function<void(int row, int x, int y)> onCommitPosition;
+
+protected:
+    bool acceptsPointer() const override { return true; }
+
+    void layout() override
+    {
+        updateTransform();
+        layoutLabels();
+    }
+
+    void pointerPress(const PointerEvent& event) override
+    {
+        if (event.button != MouseButton::Left)
+            return;
+        const int idx = hitTest(event.position);
+        if (idx < 0)
+            return;
+        m_dragging = true;
+        m_dragIndex = idx;
+        m_dragStartPointer = event.position;
+        m_dragStartPos = {m_items[idx].x, m_items[idx].y};
+        m_selectedRow = m_items[idx].row;
+        if (onSelectRow)
+            onSelectRow(m_selectedRow);
+        requestPaint();
+    }
+
+    void pointerMove(const PointerEvent& event) override
+    {
+        if (!m_dragging || m_dragIndex < 0 || m_dragIndex >= int(m_items.size()) || m_items.size() < 2)
+            return;
+        Item& dragged = m_items[m_dragIndex];
+        const int anchorIdx = findAnchorIndex(m_dragIndex);
+        if (anchorIdx < 0)
+            return;
+        const Item& anchor = m_items[anchorIdx];
+
+        const double rawX = m_dragStartPos.x + (event.position.x - m_dragStartPointer.x) / m_viewScale;
+        const double rawY = m_dragStartPos.y + (event.position.y - m_dragStartPointer.y) / m_viewScale;
+        const double snapWorld = 20.0 / std::max(0.05, m_viewScale);
+
+        const double cx = rawX + dragged.width / 2.0;
+        const double cy = rawY + dragged.height / 2.0;
+        const double px = anchor.x + anchor.width / 2.0;
+        const double py = anchor.y + anchor.height / 2.0;
+        const double nx = (cx - px) / std::max(1.0, (dragged.width + anchor.width) / 2.0);
+        const double ny = (cy - py) / std::max(1.0, (dragged.height + anchor.height) / 2.0);
+
+        m_guides.clear();
+        if (std::abs(nx) >= std::abs(ny)) {
+            dragged.x = (nx >= 0) ? (anchor.x + anchor.width) : (anchor.x - dragged.width);
+            int sy = int(std::lround(rawY));
+            const std::pair<double, double> cands[] = {
+                {double(anchor.y), double(anchor.y)},
+                {double(anchor.y + anchor.height - dragged.height), double(anchor.y + anchor.height)},
+                {anchor.y + (anchor.height - dragged.height) / 2.0, anchor.y + anchor.height / 2.0},
+            };
+            for (const auto& c : cands) {
+                if (std::abs(sy - c.first) <= snapWorld) {
+                    sy = int(std::lround(c.first));
+                    m_guides.push_back({true, c.second});
+                    break;
+                }
+            }
+            const int minY = anchor.y - dragged.height + 60;
+            const int maxY = anchor.y + anchor.height - 60;
+            dragged.y = std::clamp(sy, minY, maxY);
+        } else {
+            dragged.y = (ny >= 0) ? (anchor.y + anchor.height) : (anchor.y - dragged.height);
+            int sx = int(std::lround(rawX));
+            const std::pair<double, double> cands[] = {
+                {double(anchor.x), double(anchor.x)},
+                {double(anchor.x + anchor.width - dragged.width), double(anchor.x + anchor.width)},
+                {anchor.x + (anchor.width - dragged.width) / 2.0, anchor.x + anchor.width / 2.0},
+            };
+            for (const auto& c : cands) {
+                if (std::abs(sx - c.first) <= snapWorld) {
+                    sx = int(std::lround(c.first));
+                    m_guides.push_back({false, c.second});
+                    break;
+                }
+            }
+            const int minX = anchor.x - dragged.width + 60;
+            const int maxX = anchor.x + anchor.width - 60;
+            dragged.x = std::clamp(sx, minX, maxX);
+        }
+
+        layoutLabels();
+        requestPaint();
+    }
+
+    void pointerRelease(const PointerEvent& event) override
+    {
+        if (!m_dragging)
+            return;
+        const int idx = m_dragIndex;
+        m_dragging = false;
+        m_dragIndex = -1;
+        m_guides.clear();
+        if (event.button == MouseButton::Left && idx >= 0 && idx < int(m_items.size())) {
+            const Item& it = m_items[idx];
+            if (onCommitPosition && (it.x != m_dragStartPos.x || it.y != m_dragStartPos.y))
+                onCommitPosition(it.row, it.x, it.y);
+        }
+        updateTransform();
+        layoutLabels();
+        requestPaint();
+    }
+
+    void paint(Painter& painter) override
+    {
+        const Theme& theme = Theme::current();
+        const RectF area = localRect();
+        painter.drawRoundedRect(area, {theme.mediumRadius}, color(ColorId::Background),
+                                1.0 / painter.scale(), color(ColorId::Separator));
+
+        const Color guideColor = color(ColorId::Highlight);
+        for (const auto& g : m_guides) {
+            if (g.horizontal) {
+                const double sy = toScreenY(g.value);
+                painter.drawLine({area.x + 8, sy}, {area.x + area.width - 8, sy}, guideColor, 1.0);
+            } else {
+                const double sx = toScreenX(g.value);
+                painter.drawLine({sx, area.y + 8}, {sx, area.y + area.height - 8}, guideColor, 1.0);
+            }
+        }
+
+        for (const Item& it : m_items) {
+            const RectF r{toScreenX(it.x) + 2, toScreenY(it.y) + 2,
+                          std::max(24.0, it.width * m_viewScale - 4),
+                          std::max(24.0, it.height * m_viewScale - 4)};
+            const bool selected = it.row == m_selectedRow;
+            const Color fill = selected ? color(ColorId::ButtonBackgroundHovered) : color(ColorId::SecondBackground);
+            const Color border = selected ? color(ColorId::Highlight) : color(ColorId::Separator);
+            painter.drawRoundedRect(r, {theme.smallRadius}, fill, selected ? 2.0 : 1.0, border);
+        }
+    }
+
+private:
+    struct Item {
+        int row = 0;
+        std::string name;
+        int x = 0;
+        int y = 0;
+        int width = 1920;
+        int height = 1080;
+        bool primary = false;
+    };
+    struct Guide {
+        bool horizontal = true;
+        double value = 0;
+    };
+
+    int findAnchorIndex(int excludeIdx) const
+    {
+        for (int i = 0; i < int(m_items.size()); ++i) {
+            if (i != excludeIdx && m_items[i].primary)
+                return i;
+        }
+        for (int i = 0; i < int(m_items.size()); ++i) {
+            if (i != excludeIdx)
+                return i;
+        }
+        return -1;
+    }
+
+    void updateTransform()
+    {
+        const RectF area = localRect();
+        if (m_items.empty() || area.width <= 0 || area.height <= 0)
+            return;
+        int minX = m_items[0].x;
+        int minY = m_items[0].y;
+        int maxX = m_items[0].x + m_items[0].width;
+        int maxY = m_items[0].y + m_items[0].height;
+        for (const Item& it : m_items) {
+            minX = std::min(minX, it.x);
+            minY = std::min(minY, it.y);
+            maxX = std::max(maxX, it.x + it.width);
+            maxY = std::max(maxY, it.y + it.height);
+        }
+        const double pad = 24.0;
+        const double availW = std::max(40.0, area.width - pad * 2);
+        const double availH = std::max(40.0, area.height - pad * 2);
+        m_viewScale = std::min({availW / std::max(1, maxX - minX), availH / std::max(1, maxY - minY), 0.14});
+        const double cx = (minX + maxX) / 2.0;
+        const double cy = (minY + maxY) / 2.0;
+        m_viewOx = area.width / 2.0 - cx * m_viewScale;
+        m_viewOy = area.height / 2.0 - cy * m_viewScale;
+    }
+
+    double toScreenX(double wx) const { return wx * m_viewScale + m_viewOx; }
+    double toScreenY(double wy) const { return wy * m_viewScale + m_viewOy; }
+
+    int hitTest(PointF p) const
+    {
+        for (int i = int(m_items.size()) - 1; i >= 0; --i) {
+            const Item& it = m_items[i];
+            const double sx = toScreenX(it.x);
+            const double sy = toScreenY(it.y);
+            const double sw = it.width * m_viewScale;
+            const double sh = it.height * m_viewScale;
+            if (p.x >= sx && p.x <= sx + sw && p.y >= sy && p.y <= sy + sh)
+                return i;
+        }
+        return -1;
+    }
+
+    void layoutLabels()
+    {
+        for (size_t i = 0; i < m_items.size() && i < m_labels.size(); ++i) {
+            const Item& it = m_items[i];
+            const double sx = toScreenX(it.x) + 6;
+            const double sy = toScreenY(it.y) + 6;
+            const double sw = std::max(12.0, it.width * m_viewScale - 12);
+            const double sh = std::max(12.0, it.height * m_viewScale - 12);
+            m_labels[i]->setGeometry({sx, sy, sw, sh});
+        }
+    }
+
+    std::vector<Item> m_items;
+    std::vector<Label*> m_labels;
+    std::vector<Guide> m_guides;
+    int m_selectedRow = 0;
+    bool m_dragging = false;
+    int m_dragIndex = -1;
+    PointF m_dragStartPointer;
+    OutputModel::Point m_dragStartPos;
+    double m_viewScale = 0.06;
+    double m_viewOx = 0;
+    double m_viewOy = 0;
+};
+
 class DisplayPage : public Page
 {
 public:
@@ -326,6 +659,9 @@ private:
     {
         m_arrangement = m_screenPage->addChild<Card>(Card::Style::List);
         m_arrangement->setName("display:arrangement");
+        m_arrangementCanvas = m_arrangement->addChild<ArrangementCanvas>();
+        m_arrangementCanvas->onSelectRow = [this](int row) { m_screenTabs->setCurrentIndex(row); };
+        m_arrangementCanvas->onCommitPosition = [this](int row, int x, int y) { outputs().setPosition(row, {x, y}); };
         m_enabled = m_arrangement->addChild<SwitchRow>(tr("Enabled"));
         m_enabled->onToggled = [this](bool checked) {
             if (!outputs().setEnabled(currentRow(), checked))
@@ -467,6 +803,7 @@ private:
             m_rotation->setCurrentIndex(rotation == std::end(rotations) ? 0 : int(rotation - std::begin(rotations)));
 
             m_arrangement->setVisible(count > 1);
+            m_arrangementCanvas->setDisplays(model, row);
             m_enabled->setChecked(model.isEnabled(row));
             m_primary->setChecked(model.isPrimary(row));
             m_primary->control()->setEnabled(model.isEnabled(row) && !model.isPrimary(row));
@@ -567,6 +904,7 @@ private:
     RowComboBox* m_scale;
     RowComboBox* m_rotation;
     Card* m_arrangement;
+    ArrangementCanvas* m_arrangementCanvas;
     SwitchRow* m_enabled;
     SwitchRow* m_primary;
     ComboRow* m_modeRow;
