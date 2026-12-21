@@ -19,8 +19,10 @@
 #include "base/dbus.h"
 #include "base/event_loop.h"
 #include "cutefish/display/display_types.h"
+#include "pages/display/displaymap.h"
 #include "scenario.h"
 #include "ui/keys.h"
+#include "ui/segmented_control.h"
 #include "widgets/rowcombobox.h"
 
 using namespace cutefish;
@@ -51,10 +53,10 @@ using Request = std::tuple<std::string, bool, RequestedMode, uint32_t, uint32_t>
 class FakeServices
 {
 public:
-    FakeServices()
+    explicit FakeServices(bool external = false)
     {
         std::promise<void> ready;
-        m_thread = std::thread([this, &ready] { run(ready); });
+        m_thread = std::thread([this, &ready, external] { run(ready, external); });
         ready.get_future().get();
     }
 
@@ -81,7 +83,7 @@ private:
         return value;
     }
 
-    void run(std::promise<void>& ready)
+    void run(std::promise<void>& ready, bool external)
     {
         EventLoop loop;
         m_loop = &loop;
@@ -114,6 +116,17 @@ private:
         logical.scale120 = 180;
         logical.primary = true;
         std::vector<LogicalDisplay> logicals = {logical};
+        if (external) {
+            panel.sessionId = "DP-1";
+            panel.connectorName = "DP-1";
+            panel.connectionType = 2;
+            physical.push_back(panel);
+            logical.id = "DP-1";
+            logical.destinations = {"DP-1"};
+            logical.primary = false;
+            logical.x = logical.width;
+            logicals.push_back(logical);
+        }
         uint64_t revision = 1;
         std::string previewToken;
 
@@ -270,6 +283,7 @@ TEST_F(DisplayPageTest, NamesTheOnlyScreen)
 {
     EXPECT_EQ(driver().texts("display:name"), std::vector<std::string>{"Built-in Display"});
     EXPECT_FALSE(driver().shows("display:tabs"));
+    EXPECT_FALSE(driver().shows("display:map"));
     EXPECT_FALSE(driver().shows("display:arrangement"));
     EXPECT_FALSE(driver().shows("display:error"));
     EXPECT_EQ(currentText("display:resolution"), "2160 × 1440 (Recommended)");
@@ -322,4 +336,83 @@ TEST_F(DisplayPageTest, NightLightScheduleRows)
                             [](const std::string& text) { return text.find("30") != std::string::npos; }));
     choose("display:schedule", "Custom");
     ASSERT_TRUE(waitFor([this] { return driver().shows("display:from") && !driver().shows("display:sunset"); }));
+}
+
+TEST(DisplayArrangement, SelectsAnExternalDisplayFromTheMap)
+{
+    FakeServices services(true);
+    ASSERT_TRUE(services.owned());
+    Scenario scenario("display");
+    auto& driver = scenario.driver;
+    ASSERT_TRUE(waitFor([&] { return driver.shows("display:tabs"); }));
+    driver.layout();
+    ASSERT_TRUE(driver.shows("display:monitor:2"));
+    ASSERT_TRUE(driver.click("display:monitor:2"));
+    EXPECT_EQ(driver.find<SegmentedControl>("display:tabs")->currentIndex(), 1);
+    EXPECT_TRUE(services.requests().empty());
+}
+
+TEST(DisplayArrangement, SnapsOnReleaseAndCancelsOutside)
+{
+    class TestMap : public DisplayMap
+    {
+    public:
+        using DisplayMap::layout;
+        using DisplayMap::pointerMove;
+        using DisplayMap::pointerPress;
+        using DisplayMap::pointerRelease;
+    };
+
+    DisplayClient::State state;
+    for (const char* id : {"DP-1", "DP-2"}) {
+        PhysicalDisplay panel;
+        panel.sessionId = id;
+        panel.connectorName = id;
+        Mode mode;
+        mode.width = 2160;
+        mode.height = 1440;
+        mode.refreshMilliHz = 60000;
+        mode.current = true;
+        panel.modes.push_back(mode);
+        state.physical.push_back(panel);
+
+        LogicalDisplay logical;
+        logical.id = id;
+        logical.destinations = {id};
+        logical.width = 1440;
+        logical.height = 960;
+        logical.scale120 = 180;
+        logical.primary = state.logical.empty();
+        logical.x = logical.primary ? 0 : 1440;
+        state.logical.push_back(logical);
+    }
+    OutputModel model;
+    model.setState(state);
+    TestMap map;
+    map.setGeometry({0, 0, 600, 172});
+    ASSERT_TRUE(map.refresh(model, 0));
+    map.layout();
+    std::vector<OutputModel::Point> moves;
+    map.onSelected = [](int row) { EXPECT_EQ(row, 1); };
+    map.onMoved = [&](int row, OutputModel::Point position) {
+        EXPECT_EQ(row, 1);
+        moves.push_back(position);
+    };
+
+    map.pointerPress({.position = {400, 86}});
+    map.pointerRelease({.position = {400, 97}});
+    EXPECT_TRUE(moves.empty());
+
+    map.pointerPress({.position = {400, 86}});
+    map.pointerMove({.position = {203, 4}});
+    map.layout();
+    EXPECT_TRUE(moves.empty());
+    map.pointerRelease({.position = {203, 4}});
+    ASSERT_EQ(moves.size(), 1u);
+    EXPECT_EQ(moves.front(), (OutputModel::Point{0, -960}));
+
+    map.layout();
+    map.pointerPress({.position = {400, 86}});
+    map.pointerRelease({.position = {-1, 86}});
+    EXPECT_EQ(moves.size(), 1u);
 }
