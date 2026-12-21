@@ -498,6 +498,7 @@ public:
     explicit MapArea(TimeZoneDialog& dialog)
         : m_dialog(dialog)
     {
+        setTouchBehavior(TouchBehavior::Drag);
         setClipsChildren(true);
         m_points = m_dialog.map().points();
         m_callout = addChild<Callout>(dialog);
@@ -677,9 +678,12 @@ protected:
 
     void pointerRelease(const PointerEvent& event) override
     {
-        if (!m_pressed || !localRect().contains(event.position))
+        if (!m_pressed)
             return;
         m_pressed = false;
+        if (!localRect().contains(event.position)
+            || (event.device == PointerDevice::TouchScreen && !window()->pointerInside()))
+            return;
         const RectF map = mapRect();
         m_dialog.mapClicked(int(event.position.x - map.x), int(event.position.y - map.y), int(map.width),
                             int(map.height));
@@ -709,6 +713,7 @@ public:
     explicit Root(TimeZoneDialog& dialog)
         : m_dialog(dialog)
     {
+        setTouchBehavior(TouchBehavior::Drag);
         // Under the title and search box, which take their own presses.
         m_header = addChild<WindowHeader>(kHeaderHeight);
         m_header->setMinimizeVisible(false);

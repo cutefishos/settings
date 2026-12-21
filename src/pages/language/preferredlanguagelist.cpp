@@ -90,6 +90,7 @@ public:
     explicit ReorderHandle(PreferredLanguageList& list)
         : m_list(list)
     {
+        setTouchBehavior(TouchBehavior::Drag);
     }
 
     int index = -1;
@@ -132,7 +133,10 @@ protected:
         if (event.button != MouseButton::Left || !m_held)
             return;
         m_held = false;
-        m_list.release();
+        if (event.device == PointerDevice::TouchScreen && !window()->pointerInside())
+            m_list.cancel();
+        else
+            m_list.release();
     }
 
     bool keyPress(const KeyEvent& event) override

@@ -101,6 +101,18 @@ TEST_F(DragFixture, MovesUp)
     EXPECT_EQ(moves, (std::vector<std::pair<int, int>>{{2, 0}}));
 }
 
+TEST_F(DragFixture, DraggingTheHandleByTouchMovesOneRow)
+{
+    const PointF point = handle(0);
+    TestInput::touchDown(window, 1, point, 1000);
+    TestInput::touchMotion(window, 1, {point.x, rowY(1.5)}, 1050);
+    EXPECT_TRUE(list->isDragging());
+    EXPECT_TRUE(moves.empty());
+    TestInput::touchUp(window, 1, 1080);
+    EXPECT_EQ(moves, (std::vector<std::pair<int, int>>{{0, 1}}));
+    EXPECT_FALSE(list->isDragging());
+}
+
 TEST_F(DragFixture, EscapeCancels)
 {
     const PointF point = startDrag(0);
@@ -108,6 +120,17 @@ TEST_F(DragFixture, EscapeCancels)
     TestInput::typeKey(window, key::Escape);
     EXPECT_FALSE(list->isDragging());
     TestInput::release(window, {point.x, rowY(2.5)});
+    EXPECT_TRUE(moves.empty());
+}
+
+TEST_F(DragFixture, CancellingATouchDragKeepsTheLanguageOrder)
+{
+    const PointF point = handle(0);
+    TestInput::touchDown(window, 1, point, 1000);
+    TestInput::touchMotion(window, 1, {point.x, rowY(2.5)}, 1050);
+    ASSERT_TRUE(list->isDragging());
+    TestInput::touchCancel(window);
+    EXPECT_FALSE(list->isDragging());
     EXPECT_TRUE(moves.empty());
 }
 
