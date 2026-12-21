@@ -133,6 +133,15 @@ void DefaultApplications::load()
             m_lists[Terminal].push_back(application);
     }
 
+    auto& browsers = m_lists[Browser];
+    for (Application& browser : browsers) {
+        if (browser.fileName == browser.path
+            && std::any_of(browsers.begin(), browsers.end(), [&](const Application& other) {
+                return other.fileName != other.path && other.name == browser.name;
+            }))
+            browser.name += ".app";
+    }
+
     const auto first = [](const std::vector<std::string>& list) { return list.empty() ? std::string() : list.front(); };
     const std::string browser = first(mimeapps::associations(m_files.userList, "Default Applications",
                                                              kWebTypes[0]));

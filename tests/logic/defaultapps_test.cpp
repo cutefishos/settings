@@ -31,6 +31,9 @@ protected:
         m_directory = fs::temp_directory_path() / ("settings-defaultapps-" + std::to_string(getpid()));
         fs::create_directories(path("applications"));
         fs::create_directories(path("bundles"));
+        std::ofstream(path("applications/runner.desktop"))
+                << "[Desktop Entry]\nType=Application\nName=Runner\nExec=runner %f\nMimeType=application/x-apple-app;\n"
+                   "NoDisplay=true\n";
     }
     void TearDown() override { fs::remove_all(m_directory); }
 
@@ -78,14 +81,34 @@ protected:
 
 } // namespace
 
+TEST_F(DefaultApps, BrowsersWithTheSameNameRemainDistinctChoices)
+{
+    std::ofstream(path("applications/web.desktop"))
+            << "[Desktop Entry]\nType=Application\nName=Web\nExec=web %u\nCategories=WebBrowser;\n"
+               "MimeType=x-scheme-handler/http;x-scheme-handler/https;\n";
+    writeBundle("Web", "<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLSchemes</key>"
+                       "<array><string>http</string><string>https</string></array></dict></array>");
+
+    auto applications = load();
+    const auto browser = DefaultApplications::Browser;
+    ASSERT_EQ(applications->applications(browser).size(), 2u);
+    for (const std::string name : {"Web.app", "Web"}) {
+        const int index = indexOf(*applications, browser, name);
+        ASSERT_GE(index, 0);
+        applications->setDefault(browser, index);
+        const auto choices = mimeapps::associations(path("mimeapps.list"), "Default Applications",
+                                                    "x-scheme-handler/https");
+        ASSERT_FALSE(choices.empty());
+        EXPECT_EQ(choices.front(), name == "Web" ? "web.desktop" : path("bundles/Web.app"));
+        EXPECT_EQ(applications->defaultIndex(browser), indexOf(*applications, browser, name));
+    }
+}
+
 // An installed bundle that opens web links is a web browser beside the
 // desktop's own, and choosing either writes the same types: the links and,
 // when the browser opens them, web pages.
 TEST_F(DefaultApps, OffersBundlesThatOpenWebLinksAsTheBrowser)
 {
-    std::ofstream(path("applications/runner.desktop"))
-            << "[Desktop Entry]\nType=Application\nName=Runner\nExec=runner %f\nMimeType=application/x-apple-app;\n"
-               "NoDisplay=true\n";
     std::ofstream(path("applications/web.desktop"))
             << "[Desktop Entry]\nType=Application\nName=Web\nExec=web %u\nCategories=Network;WebBrowser;\n"
                "MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;\n";
