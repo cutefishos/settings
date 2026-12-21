@@ -56,6 +56,7 @@ set(SETTINGS_CORE_PAGE_SOURCES
     network/common/textchecks.cpp
     network/proxy/proxysettings.cpp
     network/vpn/vpnformmodel.cpp
+    printers/printermanager.cpp
     shortcuts/shortcutsmodel.cpp
     softwareupdate/softwareupdate.cpp
     wallpaper/wallpapers.cpp
