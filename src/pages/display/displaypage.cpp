@@ -17,13 +17,13 @@
 #include "base/timer.h"
 #include "cutefish/display/night_light.h"
 #include "cutefish/display/screen.h"
+#include "displayarrangement.h"
 #include "ui/dialog_window.h"
 #include "ui/label.h"
 #include "ui/cell_layout.h"
 #include "ui/segmented_control.h"
 #include "ui/slider.h"
 #include "ui/switch.h"
-#include "ui/text_field.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
@@ -159,46 +159,6 @@ private:
     View* m_control = nullptr;
 };
 
-// An integer field that applies on Return or when focus leaves it, keeping
-// only what an integer can hold.
-class NumberField : public TextField
-{
-public:
-    NumberField()
-    {
-        onTextChanged = [this] {
-            std::string kept;
-            for (char c : text()) {
-                if ((c >= '0' && c <= '9') || (c == '-' && kept.empty()))
-                    kept += c;
-            }
-            if (kept != text())
-                setText(kept);
-        };
-        onAccepted = [this] { finish(); };
-    }
-
-    std::function<void(int)> onEditingFinished;
-
-protected:
-    void focusOut() override
-    {
-        TextField::focusOut();
-        finish();
-    }
-
-private:
-    void finish()
-    {
-        try {
-            const int value = std::stoi(text());
-            if (value >= -32768 && value <= 32768 && onEditingFinished)
-                onEditingFinished(value);
-        } catch (...) {
-        }
-    }
-};
-
 // The half-hour steps of a day; a time set some other way shows as the nearest.
 class TimeComboBox : public RowComboBox
 {
@@ -232,6 +192,16 @@ public:
         // A single screen is named; several are picked between here.
         m_screenName = m_screens->addChild<SectionLabel>();
         m_screenName->setName("display:name");
+        m_layoutCard = m_screens->addChild<Card>(Card::Style::List);
+        m_layoutCard->setName("display:layout");
+        m_layout = m_layoutCard->addChild<DisplayArrangement>();
+        m_layout->setName("display:layout-view");
+        m_layout->setLayoutHints({.fillWidth = true});
+        m_layout->onSelected = [this](int row) {
+            m_screenTabs->setCurrentIndex(row);
+            updateScreens();
+        };
+        m_layout->onMoved = [this](int row, OutputModel::Point position) { outputs().setPosition(row, position); };
         m_screenTabs = m_screens->addChild<SegmentedControl>();
         m_screenTabs->setName("display:tabs");
         m_screenTabs->setLayoutHints({.fillWidth = true});
@@ -341,24 +311,6 @@ private:
         m_modeRow = m_arrangement->addChild<ComboRow>(tr("Mode"));
         m_mode = m_modeRow->control();
         m_mode->onActivated = [this](int index) { outputs().setReplicationSourceIndex(currentRow(), index); };
-
-        HalfRow* positionRow = m_arrangement->addChild<HalfRow>(tr("Position"));
-        positionRow->setInteractive(false);
-        positionRow->setMinimumRowHeight(metrics::controlRowHeight);
-        RowLayout* fields = positionRow->addContent<RowLayout>();
-        positionRow->setControl(fields);
-        fields->setSpacing(metrics::controlSpacing);
-        m_positionX = fields->addChild<NumberField>();
-        m_positionY = fields->addChild<NumberField>();
-        // Equal halves, as Layout.preferredWidth 1 on both gives.
-        m_positionX->setLayoutHints({.fillWidth = true, .preferredWidth = 1});
-        m_positionY->setLayoutHints({.fillWidth = true, .preferredWidth = 1});
-        m_positionX->onEditingFinished = [this](int x) {
-            outputs().setPosition(currentRow(), {x, outputs().position(currentRow()).y});
-        };
-        m_positionY->onEditingFinished = [this](int y) {
-            outputs().setPosition(currentRow(), {outputs().position(currentRow()).x, y});
-        };
     }
 
     void buildNightLight()
@@ -427,7 +379,22 @@ private:
         m_screenTabs->setVisible(count > 1);
         const int row = currentRow();
         m_screenName->setText(count > 0 && !model.name(row).empty() ? model.name(row) : tr("Screen"));
-        m_screenPage->setEnabled(m_screen.available() && !m_screen.busy() && !m_screen.pendingConfirmation());
+        const bool editable = m_screen.available() && !m_screen.busy() && !m_screen.pendingConfirmation();
+        m_screenPage->setEnabled(editable);
+        m_layoutCard->setEnabled(editable);
+        m_layoutCard->setVisible(count > 1);
+        std::vector<DisplayArrangement::Display> extended;
+        for (int i = 0; i < count; ++i) {
+            if (!model.isEnabled(i) || model.replicationSourceIndex(i) > 0)
+                continue;
+            const std::vector<std::string> resolutions = model.resolutions(i);
+            const int resolution = model.resolutionIndex(i);
+            extended.push_back({i, names[i], model.position(i), model.size(i),
+                                resolution >= 0 && resolution < int(resolutions.size()) ? resolutions[resolution]
+                                                                                       : std::string(),
+                                model.isPrimary(i)});
+        }
+        m_layout->setDisplays(std::move(extended), row);
 
         if (count > 0) {
             const std::vector<std::string> resolutions = model.resolutions(row);
@@ -473,11 +440,6 @@ private:
             m_modeRow->setVisible((model.capabilities(row) & 4) != 0);
             setItems(m_mode, model.replicationSources(row));
             m_mode->setCurrentIndex(model.replicationSourceIndex(row));
-            // Typing keeps its text until it is applied; a position changed elsewhere still shows.
-            if (!m_positionX->hasFocus())
-                m_positionX->setText(std::to_string(model.position(row).x));
-            if (!m_positionY->hasFocus())
-                m_positionY->setText(std::to_string(model.position(row).y));
 
             m_brightness.setDisplay(model.drmConnector(row));
         }
@@ -558,6 +520,8 @@ private:
     std::vector<std::string> m_tabNames;
     ColumnLayout* m_screens;
     SectionLabel* m_screenName;
+    Card* m_layoutCard;
+    DisplayArrangement* m_layout;
     SegmentedControl* m_screenTabs;
     ColumnLayout* m_screenPage;
     HalfRow* m_brightnessRow;
@@ -571,8 +535,6 @@ private:
     SwitchRow* m_primary;
     ComboRow* m_modeRow;
     RowComboBox* m_mode;
-    NumberField* m_positionX;
-    NumberField* m_positionY;
     Card* m_errorCard;
     Label* m_error;
     Card* m_nightCard;
