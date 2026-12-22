@@ -181,6 +181,10 @@ void Keyboard::selectLayout(const std::string& id)
     }, id);
 }
 
+std::vector<std::string> Keyboard::layouts() const { return m_service.stringListValue("layouts"); }
+std::string Keyboard::layoutSwitchShortcut() const { return m_service.stringValue("layoutSwitchShortcut", "Super+Space"); }
+void Keyboard::setLayoutSwitchShortcut(const std::string &shortcut) { m_service.call("setLayoutSwitchShortcut", shortcut); }
+
 std::string Keyboard::shortcutConvention() const
 {
     return m_service.isAvailable() ? m_service.stringValue("shortcutConvention") : "pc";
