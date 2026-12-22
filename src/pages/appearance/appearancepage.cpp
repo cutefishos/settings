@@ -12,7 +12,9 @@
 #include "ui/layout.h"
 #include "ui/cell_layout.h"
 #include "ui/painter.h"
+#include "ui/switch.h"
 #include "ui/theme.h"
+#include "ui/window_controls.h"
 #include "widgets/card.h"
 #include "widgets/imageselectionitem.h"
 #include "widgets/listrow.h"
@@ -207,6 +209,13 @@ public:
         m_coloredWindowControls = transparency->addChild<SwitchRow>(tr("Colored Window Buttons"));
         m_coloredWindowControls->onToggled = [this](bool checked) { m_appearance.setColoredWindowControls(checked); };
 
+        m_windowControlsOnRight = transparency->addChild<SwitchRow>(tr("Window Buttons on the Right"));
+        m_windowControlsOnRight->control()->setName("appearance:windowControlsOnRight");
+        m_windowControlsOnRight->onToggled = [this](bool checked) {
+            if (!window_controls::setOnRight(checked))
+                m_windowControlsOnRight->setChecked(window_controls::onRight());
+        };
+
         Card* links = content()->addChild<Card>(Card::Style::List);
         const std::array<std::tuple<const char*, const char*, Color, const char*>, 3> pages = {
                 std::tuple{tr("Fonts"), "fonts.svg", Color::rgb(0xFE8433), "fonts"},
@@ -251,6 +260,7 @@ private:
             m_swatches[i]->setChecked(theme.highlight == kAccentColors[i]);
         m_reduceTransparency->setChecked(m_appearance.reduceTransparency());
         m_coloredWindowControls->setChecked(m_appearance.coloredWindowControls());
+        m_windowControlsOnRight->setChecked(window_controls::onRight());
     }
 
     Appearance m_appearance;
@@ -261,6 +271,7 @@ private:
     std::vector<AccentSwatch*> m_swatches;
     SwitchRow* m_reduceTransparency;
     SwitchRow* m_coloredWindowControls;
+    SwitchRow* m_windowControlsOnRight;
 };
 
 } // namespace
