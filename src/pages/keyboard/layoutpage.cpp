@@ -3,7 +3,6 @@
 
 #include <algorithm>
 #include <memory>
-#include <optional>
 #include <string>
 #include <vector>
 
@@ -20,6 +19,7 @@
 #include "widgets/emptylistoverlay.h"
 #include "widgets/metrics.h"
 #include "widgets/searchfield.h"
+#include "widgets/sections.h"
 #include "window/page.h"
 #include "window/pagelist.h"
 
@@ -53,28 +53,6 @@ static std::string lowerCase(std::string_view text)
 
 namespace {
 
-// Opens with a row at the top, once it has its size. The Qt version asked
-// for the row centred before its list had a height, which put it there.
-class LayoutListView : public ListView
-{
-public:
-    void openAt(std::optional<size_t> row) { m_openRow = row; }
-
-protected:
-    void layout() override
-    {
-        ListView::layout();
-        if (!m_openRow || geometry().height <= 0)
-            return;
-        const RectF rect = rowRect(*m_openRow);
-        m_openRow.reset();
-        setScrollPosition({0, rect.y});
-    }
-
-private:
-    std::optional<size_t> m_openRow;
-};
-
 class LayoutPage : public Page
 {
 public:
@@ -85,6 +63,7 @@ public:
         setScrollDirections(false, false);
         content()->setSpacing(metrics::l);
 
+        m_note = content()->addChild<Footnote>();
         m_search = content()->addChild<SearchField>();
         m_search->setName("keyboardlayout:search");
         m_search->setPlaceholder(tr("Search layouts"));
@@ -99,7 +78,7 @@ public:
         StackView* stack = card->addChild<StackView>();
         stack->setName("keyboardlayout:list");
         stack->setLayoutHints({.fillWidth = true, .fillHeight = true});
-        m_list = stack->addChild<LayoutListView>();
+        m_list = stack->addChild<ListView>();
         m_list->setCornerRadius(Theme::current().bigRadius);
         m_list->setElastic(false);
         m_list->setRowHeight(metrics::rowHeight);
@@ -109,27 +88,39 @@ public:
             const KeyboardLayout& layout = *m_shown[row];
             check->setViewIndex(m_list, int(row));
             check->setText(layout.name);
-            check->setChecked(layout.id == m_current);
-            check->onClicked = [this, id = layout.id] { m_keyboard.selectLayout(id); };
+            const bool selected = std::find(m_current.begin(), m_current.end(), layout.id) != m_current.end();
+            check->setName("keyboardlayout:" + layout.id);
+            check->setChecked(selected);
+            check->setEnabled(m_keyboard.supportsLayouts()
+                              && (selected ? m_current.size() > 1 : m_current.size() < Keyboard::maxLayouts));
+            check->onClicked = [this, id = layout.id] { m_keyboard.toggleLayout(id); };
         };
         m_empty = stack->addChild<EmptyListOverlay>();
         m_empty->setName("keyboardlayout:empty");
         m_empty->label()->setText(tr("No layouts found"));
         m_empty->setVisible(false);
 
-        m_current = m_keyboard.layout();
-        m_changed = m_keyboard.changed().connect([this] {
-            m_current = m_keyboard.layout();
-            m_list->reload();
-        });
+        m_changed = m_keyboard.changed().connect([this] { updateSelection(); });
+        updateSelection();
         filter();
-        for (size_t row = 0; row < m_shown.size(); ++row) {
-            if (m_shown[row]->id == m_current)
-                m_list->openAt(row);
-        }
     }
 
 private:
+    void updateSelection()
+    {
+        m_current = m_keyboard.layouts();
+        m_note->setVisible(m_keyboard.isAvailable());
+        if (!m_keyboard.supportsLayouts())
+            m_note->setText(tr("Update the Cutefish compositor to manage keyboard layouts."));
+        else if (m_keyboard.layoutError())
+            m_note->setText(tr("Could not apply keyboard settings."));
+        else if (m_current.size() >= Keyboard::maxLayouts)
+            m_note->setText(tr("Remove a layout to add another. Up to four layouts are supported."));
+        else
+            m_note->setText(tr("Select layouts to add them. Select a checked layout to remove it."));
+        m_list->reload();
+    }
+
     void filter()
     {
         const std::string query = lowerCase(base::strings::trimmed(m_search->text()));
@@ -147,10 +138,11 @@ private:
     Keyboard m_keyboard;
     base::Subscription m_changed;
     SearchField* m_search;
-    LayoutListView* m_list;
+    ListView* m_list;
     EmptyListOverlay* m_empty;
     std::vector<const KeyboardLayout*> m_shown;
-    std::string m_current;
+    Footnote* m_note;
+    std::vector<std::string> m_current;
 };
 
 } // namespace
