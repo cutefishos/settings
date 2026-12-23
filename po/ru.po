@@ -2847,6 +2847,43 @@ msgstr "Настройки"
 msgid "No results"
 msgstr "Нет результатов"
 
+msgid "Keyboard layouts"
+msgstr "Раскладки клавиатуры"
+
+msgid "Add layout"
+msgstr "Добавить раскладку"
+
+msgid "Switch layouts"
+msgstr "Переключение раскладок"
+
+msgid "Left Ctrl + Left Shift"
+msgstr "Левый Ctrl + левый Shift"
+
+msgid "Right Ctrl + Right Shift"
+msgstr "Правый Ctrl + правый Shift"
+
+msgid "Left Alt + Left Shift"
+msgstr "Левый Alt + левый Shift"
+
+msgid "Super + Space"
+msgstr "Super + Пробел"
+
+msgid "Ctrl + Space"
+msgstr "Ctrl + Пробел"
+
+msgid "Update the Cutefish compositor to manage keyboard layouts."
+msgstr "Для управления раскладками обновите композитор Cutefish."
+
+msgid "Could not apply keyboard settings."
+msgstr "Не удалось применить настройки клавиатуры."
+
+msgid "Remove a layout to add another. Up to four layouts are supported."
+msgstr "Можно выбрать до четырёх раскладок. Чтобы добавить другую, удалите одну из выбранных."
+
+msgid "Select layouts to add them. Select a checked layout to remove it."
+msgstr "Нажмите на раскладку, чтобы добавить её. Чтобы удалить раскладку, нажмите на неё ещё раз."
+
+
 #~ msgctxt "key"
 #~ msgid "Esc"
 #~ msgstr "Esc"
