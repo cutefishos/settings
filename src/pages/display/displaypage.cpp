@@ -13,6 +13,8 @@
 #include "base/dbus.h"
 #include "base/i18n.h"
 #include "base/locale.h"
+#include "base/paths.h"
+#include "base/settings.h"
 #include "base/signal.h"
 #include "base/timer.h"
 #include "cutefish/display/night_light.h"
@@ -225,7 +227,28 @@ class DisplayPage : public Page
 public:
     explicit DisplayPage(SettingsWindow& window)
         : Page(window, tr("Display"))
+        , m_displayConfig(base::dbus::Connection::session(), "org.cutefish.DisplayConfig",
+                          "/org/cutefish/DisplayConfig1", "org.cutefish.DisplayConfig1")
     {
+        m_quickModeSection = content()->addChild<ColumnLayout>();
+        m_quickModeSection->setSpacing(metrics::sectionLabelSpacing);
+        m_quickModeSection->setLayoutHints({.fillWidth = true});
+        m_quickModeSection->setName("display:quickmode-section");
+        auto* quickLabel = m_quickModeSection->addChild<SectionLabel>();
+        quickLabel->setText(tr("Display mode"));
+        m_quickMode = m_quickModeSection->addChild<SegmentedControl>();
+        m_quickMode->setName("display:quickmode");
+        m_quickMode->setLayoutHints({.fillWidth = true});
+        m_quickMode->setItems(std::vector<std::string>{tr("Extend"), tr("Mirror"), tr("External Only"),
+                                                       tr("Internal Only")});
+        m_quickMode->onCurrentChanged = [this](int index) {
+            if (m_syncingQuickMode)
+                return;
+            static const char* const kModes[] = {"extend", "mirror", "external-only", "internal-only"};
+            if (index >= 0 && index < 4 && m_displayConfig.isValid())
+                m_displayConfig.send("SetDisplayMode", std::string(kModes[index]));
+        };
+
         m_screens = content()->addChild<ColumnLayout>();
         m_screens->setSpacing(metrics::sectionLabelSpacing);
         m_screens->setLayoutHints({.fillWidth = true});
@@ -407,6 +430,21 @@ private:
         m_toRow->setInteractive(false);
         m_to = m_toRow->addContent<TimeComboBox>();
         m_to->onPicked = [this](int minutes) { m_nightLight.setCustomEnd(minutes); };
+
+        Card* cornersCard = content()->addChild<Card>(Card::Style::List);
+        m_roundedCornersSwitch = cornersCard->addChild<SwitchRow>(tr("Rounded screen corners"));
+        m_roundedCornersSwitch->setName("display:roundedCorners");
+        bool rounded = base::Settings(base::paths::cutefishConfig("shell"))
+                               .boolValue("Display/RoundedCorners", false);
+        if (m_displayConfig.isValid()) {
+            if (const auto value = m_displayConfig.call("RoundedCorners").value<bool>())
+                rounded = *value;
+        }
+        m_roundedCornersSwitch->setChecked(rounded);
+        m_roundedCornersSwitch->onToggled = [this](bool checked) {
+            if (m_displayConfig.isValid())
+                m_displayConfig.send("SetRoundedCorners", checked);
+        };
     }
 
     void updateScreens()
@@ -425,6 +463,7 @@ private:
         m_screens->setVisible(count > 0);
         m_screenName->setVisible(count == 1);
         m_screenTabs->setVisible(count > 1);
+        updateQuickMode();
         const int row = currentRow();
         m_screenName->setText(count > 0 && !model.name(row).empty() ? model.name(row) : tr("Screen"));
         m_screenPage->setEnabled(m_screen.available() && !m_screen.busy() && !m_screen.pendingConfirmation());
@@ -489,6 +528,50 @@ private:
         updateConfirmation();
     }
 
+    void updateQuickMode()
+    {
+        OutputModel& model = outputs();
+        const int count = model.count();
+        bool hasInternal = false;
+        bool hasExternal = false;
+        bool anyInternalEnabled = false;
+        bool anyExternalEnabled = false;
+        bool allEnabledMirrored = true;
+        int enabledCount = 0;
+        for (int row = 0; row < count; ++row) {
+            const bool internal = model.isInternal(row);
+            hasInternal |= internal;
+            hasExternal |= !internal;
+            if (!model.isEnabled(row))
+                continue;
+            ++enabledCount;
+            if (internal)
+                anyInternalEnabled = true;
+            else
+                anyExternalEnabled = true;
+            if (model.replicationSourceIndex(row) == 0 && !model.isPrimary(row))
+                allEnabledMirrored = false;
+        }
+        const bool showQuickMode = hasInternal && hasExternal && m_screen.available();
+        m_quickModeSection->setVisible(showQuickMode);
+        m_quickModeSection->setEnabled(!m_screen.busy() && !m_screen.pendingConfirmation());
+        if (!showQuickMode)
+            return;
+
+        int modeIndex = -1;
+        if (anyInternalEnabled && !anyExternalEnabled)
+            modeIndex = 3; // Internal Only
+        else if (!anyInternalEnabled && anyExternalEnabled)
+            modeIndex = 2; // External Only
+        else if (anyInternalEnabled && anyExternalEnabled)
+            modeIndex = (enabledCount > 1 && allEnabledMirrored) ? 1 : 0; // Mirror : Extend
+
+        m_syncingQuickMode = true;
+        if (modeIndex >= 0)
+            m_quickMode->setCurrentIndex(modeIndex);
+        m_syncingQuickMode = false;
+    }
+
     void updateBrightness()
     {
         m_brightnessRow->setVisible(m_brightness.available());
@@ -550,12 +633,16 @@ private:
     }
 
     Screen m_screen;
+    base::dbus::Proxy m_displayConfig;
     NightLight m_nightLight;
     Brightness m_brightness;
     base::Timer m_brightnessTimer;
     base::Timer m_temperatureTimer;
     double m_pendingTemperature = 0;
+    bool m_syncingQuickMode = false;
     std::vector<std::string> m_tabNames;
+    ColumnLayout* m_quickModeSection;
+    SegmentedControl* m_quickMode;
     ColumnLayout* m_screens;
     SectionLabel* m_screenName;
     SegmentedControl* m_screenTabs;
@@ -587,6 +674,7 @@ private:
     TimeComboBox* m_from;
     ListRow* m_toRow;
     TimeComboBox* m_to;
+    SwitchRow* m_roundedCornersSwitch;
     std::unique_ptr<ConfirmDialog> m_confirmation;
     std::map<RowComboBox*, std::vector<std::string>> m_items;
     std::vector<base::Subscription> m_subscriptions;
