@@ -70,7 +70,7 @@ TEST(MenuBarPage, AClickOnAnAvailableRowTellsTheMenuBar)
     EXPECT_EQ(fake.calls[0].first, "sound");
 }
 
-TEST(MenuBarPage, TheShowSwitchTellsTheMenuBar)
+TEST(MenuBarPage, TheHideSwitchTellsTheMenuBar)
 {
     if (!settings::testing::hasSessionBus())
         GTEST_SKIP() << "no session bus";
@@ -89,14 +89,16 @@ TEST(MenuBarPage, TheShowSwitchTellsTheMenuBar)
 
     Scenario scenario("menubar");
     TestDriver& driver = scenario.driver;
-    ASSERT_TRUE(driver.shows("menubar:shown"));
-    driver.click("menubar:shownSwitch");
+    ASSERT_TRUE(driver.shows("menubar:hideBar"));
+    driver.click("menubar:hideBarSwitch");
     ASSERT_TRUE(TestDriver::waitFor([&] {
         std::lock_guard guard(mutex);
         return !calls.empty();
     }));
     std::lock_guard guard(mutex);
-    EXPECT_EQ(calls.size(), 1u);
+    ASSERT_EQ(calls.size(), 1u);
+    // The bar starts shown, so hiding it asks for Show=false.
+    EXPECT_FALSE(calls.front());
 }
 
 TEST(MenuBarPage, TheBackgroundSwitchTellsTheMenuBar)

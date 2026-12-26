@@ -153,11 +153,12 @@ public:
         : Page(window, tr("Menu Bar"))
     {
         Card* appearance = content()->addChild<Card>(Card::Style::List);
-        SwitchRow* shown = appearance->addChild<SwitchRow>(tr("Show menu bar"));
-        shown->setName("menubar:shown");
-        shown->control()->setName("menubar:shownSwitch");
-        shown->setChecked(m_settings.isBarShown());
-        shown->onToggled = [this](bool checked) { m_settings.setBarShown(checked); };
+        SwitchRow* hidden = appearance->addChild<SwitchRow>(
+                tr("Hide the menu bar and put the buttons in the dock"));
+        hidden->setName("menubar:hideBar");
+        hidden->control()->setName("menubar:hideBarSwitch");
+        hidden->setChecked(!m_settings.isBarShown());
+        hidden->onToggled = [this](bool checked) { m_settings.setBarShown(!checked); };
 
         SwitchRow* background = appearance->addChild<SwitchRow>(tr("Show menu bar background"));
         background->setName("menubar:background");
