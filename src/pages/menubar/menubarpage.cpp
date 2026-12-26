@@ -48,6 +48,7 @@ public:
         m_sound = shell.boolValue("MenuBar/ShowSound", true);
         m_bluetooth = shell.boolValue("MenuBar/ShowBluetooth", false);
         m_background = shell.boolValue("MenuBar/ShowBackground", false);
+        m_barShown = shell.boolValue("MenuBar/Show", true);
     }
 
     bool isControlShown(const std::string& control) const
@@ -76,6 +77,15 @@ public:
         *value = shown;
     }
 
+    bool isBarShown() const { return m_barShown; }
+    void setBarShown(bool shown)
+    {
+        if (m_barShown == shown)
+            return;
+        m_menuBar.send("setBarShown", shown);
+        m_barShown = shown;
+    }
+
     bool isBackgroundShown() const { return m_background; }
     void setBackgroundShown(bool shown)
     {
@@ -92,6 +102,7 @@ private:
     bool m_sound = true;
     bool m_bluetooth = false;
     bool m_background = false;
+    bool m_barShown = true;
 };
 
 // A check box, the control's tile and its name; a click anywhere on the row
@@ -142,6 +153,12 @@ public:
         : Page(window, tr("Menu Bar"))
     {
         Card* appearance = content()->addChild<Card>(Card::Style::List);
+        SwitchRow* shown = appearance->addChild<SwitchRow>(tr("Show menu bar"));
+        shown->setName("menubar:shown");
+        shown->control()->setName("menubar:shownSwitch");
+        shown->setChecked(m_settings.isBarShown());
+        shown->onToggled = [this](bool checked) { m_settings.setBarShown(checked); };
+
         SwitchRow* background = appearance->addChild<SwitchRow>(tr("Show menu bar background"));
         background->setName("menubar:background");
         background->control()->setName("menubar:backgroundSwitch");
