@@ -84,6 +84,9 @@ static std::vector<PageInfo> makePages()
     add({.id = "touchscreen", .name = "touchscreen", .title = trNoop("Touchscreen"), .icon = "touchscreen.svg",
          .iconColor = Color::rgb(0x999999), .group = 5,
          .keywords = trNoop("touch, touch screen, touch panel")});
+    add({.id = "printers", .name = "printers", .title = trNoop("Printers & Scanners"), .icon = "printer.svg",
+         .iconColor = Color::rgb(0x418CFF), .group = 5,
+         .keywords = trNoop("printer, scanner, fax, print, scan, CUPS, SANE, paper size, default printer, queue")});
 
     // Sub pages, opened from inside a sidebar page; search lists them after it.
     add({.id = "about", .name = "about", .title = trNoop("About"), .icon = "about.svg",
