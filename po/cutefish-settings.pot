@@ -2858,3 +2858,87 @@ msgstr ""
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Solar location…"
+msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Enter decimal degrees. Leave both fields blank to remove the location. Coordinates stay on this device."
+msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Latitude (−90 to 90)"
+msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Longitude (−180 to 180)"
+msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Save coordinates"
+msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Enter both coordinates using a decimal point and the ranges shown."
+msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Could not save the coordinates."
+msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Changes with the time of day"
+msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Changes with the position of the sun"
+msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Follows the light or dark appearance"
+msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Still image"
+msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Alt {alt}° · Az {az}°"
+msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Time schedule used without a location"
+msgstr ""
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Appearance used without a location"
+msgstr ""
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "A HEIC wallpaper is already being imported."
+msgstr ""
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "The native HEIC importer is not installed."
+msgstr ""
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Reading HEIC wallpaper…"
+msgstr ""
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Could not import this HEIC wallpaper."
+msgstr ""
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Could not import HEIC: {reason}"
+msgstr ""
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "The importer did not return a valid HEIC wallpaper."
+msgstr ""
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Could not start the native HEIC importer."
+msgstr ""

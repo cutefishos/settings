@@ -4,6 +4,7 @@
 #pragma once
 
 #include <functional>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -34,6 +35,9 @@ public:
     void setWallpapers(std::vector<std::string> wallpapers);
     // Rings the current wallpaper while the background is a picture.
     void setCurrent(const std::string& path, bool imageSelected);
+    // Validate new user-library entries against the shared reader, once per
+    // membership change. Imported files keep their format badge when unselected.
+    void setUserLibrary(std::vector<std::string> paths, const std::string& managedRoot);
     // A tile before the wallpapers that adds one.
     void setShowAddWallpaper(bool show);
     // A remove button over the hovered thumbnail.
@@ -73,6 +77,7 @@ private:
 
     std::vector<std::string> m_wallpapers;
     std::string m_current;
+    std::set<std::string> m_heicCovers;
     bool m_imageSelected = true;
     bool m_showAddWallpaper = false;
     bool m_removable = false;

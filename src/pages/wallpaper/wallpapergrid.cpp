@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 #include "pages/wallpaper/wallpapergrid.h"
+#include <cutefish/wallpaper/heic_asset.h>
 
 #include <algorithm>
 #include <cmath>
@@ -288,6 +289,25 @@ private:
 
 } // namespace
 
+class HeicBadge : public Label
+{
+public:
+    HeicBadge() : Label("HEIC")
+    {
+        setName("wallpaper:heic-badge");
+        setWeight(600);
+        setColor(Color::rgb(0xFFFFFF));
+        setTextAlignment(TextAlignment::Center);
+        setVerticallyCentered(true);
+    }
+protected:
+    void paint(Painter& p) override
+    {
+        p.drawSmoothRectangle(localRect(), 6, Color::rgb(0x101010).withAlpha(0.72));
+        Label::paint(p);
+    }
+};
+
 // One cell of the grid: a wallpaper's thumbnail, or the tile that adds one.
 class WallpaperTile : public View
 {
@@ -321,6 +341,13 @@ public:
     }
 
     const std::string& path() const { return m_path; }
+
+    void showHeicBadge(bool show)
+    {
+        if (show && !m_badge)
+            m_badge = addChild<HeicBadge>();
+        if (m_badge) m_badge->setVisible(show);
+    }
 
     // Rings the thumbnail once it is there.
     void setSelected(bool selected)
@@ -372,6 +399,11 @@ protected:
         // layer and the frame round the same way at 125-250%.
         const double shift = 0.375 / (window() ? window()->scale() : 1);
         m_image->setGeometry({picture.x + shift, picture.y + shift, picture.width, picture.height});
+        if (m_badge) {
+            const auto size = m_badge->sizeHint();
+            m_badge->setGeometry({picture.x + picture.width - size.width - 16,
+                                  picture.y + picture.height - size.height - 8, size.width + 12, size.height + 4});
+        }
         m_remove->setGeometry({geometry().width - metrics::s - kCloseButtonSize, metrics::s, kCloseButtonSize,
                                kCloseButtonSize});
     }
@@ -454,6 +486,7 @@ private:
     bool m_hovered = false;
     bool m_pressed = false;
     Label* m_addLabel = nullptr;
+    HeicBadge* m_badge = nullptr;
     Icon* m_placeholder = nullptr;
     ImageView* m_image = nullptr;
     WallpaperCloseButton* m_remove = nullptr;
@@ -501,6 +534,19 @@ void WallpaperGrid::setCurrent(const std::string& path, bool imageSelected)
     m_current = path;
     m_imageSelected = imageSelected;
     updateTiles();
+}
+
+void WallpaperGrid::setUserLibrary(std::vector<std::string> paths, const std::string& managedRoot)
+{
+    if (paths == m_wallpapers) return;
+    const std::set<std::string> old(m_wallpapers.begin(), m_wallpapers.end());
+    std::set<std::string> marked;
+    for (const auto& path : paths) {
+        if (m_heicCovers.contains(path) || (!old.contains(path) && cutefish::wallpaper::Asset::load(path, managedRoot)))
+            marked.insert(path);
+    }
+    m_heicCovers = std::move(marked);
+    setWallpapers(std::move(paths));
 }
 
 void WallpaperGrid::setShowAddWallpaper(bool show)
@@ -593,7 +639,9 @@ void WallpaperGrid::updateTiles()
         if (tile->path().empty())
             continue;
         tile->setRemovable(m_removable);
-        tile->setSelected(m_imageSelected && tile->path() == m_current);
+        const bool selected = m_imageSelected && tile->path() == m_current;
+        tile->setSelected(selected);
+        tile->showHeicBadge(m_heicCovers.contains(tile->path()));
     }
 }
 

@@ -2976,3 +2976,87 @@ msgstr "Нет результатов"
 #~ msgctxt "key"
 #~ msgid "Mail"
 #~ msgstr "Почта"
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Solar location…"
+msgstr "Координаты для солнечных обоев…"
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Enter decimal degrees. Leave both fields blank to remove the location. Coordinates stay on this device."
+msgstr "Введите координаты в десятичных градусах. Чтобы удалить их, очистите оба поля. Координаты остаются на устройстве."
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Latitude (−90 to 90)"
+msgstr "Широта (от −90 до 90)"
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Longitude (−180 to 180)"
+msgstr "Долгота (от −180 до 180)"
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Save coordinates"
+msgstr "Сохранить координаты"
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Enter both coordinates using a decimal point and the ranges shown."
+msgstr "Введите обе координаты в указанных пределах. Дробную часть отделите точкой."
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Could not save the coordinates."
+msgstr "Не удалось сохранить координаты."
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Changes with the time of day"
+msgstr "Меняются по времени суток"
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Changes with the position of the sun"
+msgstr "Меняются по положению солнца"
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Follows the light or dark appearance"
+msgstr "Меняются вслед за светлой или тёмной темой"
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Still image"
+msgstr "Статичное изображение"
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Alt {alt}° · Az {az}°"
+msgstr "Выс. {alt}° · Аз. {az}°"
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Time schedule used without a location"
+msgstr "Без координат используется это расписание"
+
+#: src/pages/wallpaper/heicdetails.cpp
+msgid "Appearance used without a location"
+msgstr "Без координат используется тема оформления"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "A HEIC wallpaper is already being imported."
+msgstr "Импорт HEIC уже выполняется."
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "The native HEIC importer is not installed."
+msgstr "Программа импорта HEIC не установлена."
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Reading HEIC wallpaper…"
+msgstr "Чтение обоев HEIC…"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Could not import this HEIC wallpaper."
+msgstr "Не удалось импортировать эти обои HEIC."
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Could not import HEIC: {reason}"
+msgstr "Не удалось импортировать HEIC: {reason}"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "The importer did not return a valid HEIC wallpaper."
+msgstr "Программа импорта не вернула готовые обои HEIC."
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Could not start the native HEIC importer."
+msgstr "Не удалось запустить программу импорта HEIC."
