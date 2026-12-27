@@ -37,6 +37,7 @@ public:
     double doubleValue(const std::string& name, double fallback) const;
     std::string stringValue(const std::string& name, const std::string& fallback = {}) const;
     std::vector<std::string> stringListValue(const std::string& name) const;
+    bool hasProperty(const std::string& name) const;
 
     const cutefish::base::dbus::Proxy& proxy() const { return m_proxy; }
 

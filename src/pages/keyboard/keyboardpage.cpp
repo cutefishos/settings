@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
+// SPDX-FileCopyrightText: 2026 dmitry (niotsai)
 // SPDX-License-Identifier: BSD-3-Clause
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -18,6 +20,7 @@
 #include "pages/keyboard/keyboard.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
+#include "widgets/rowcombobox.h"
 #include "widgets/sections.h"
 #include "widgets/sliderrow.h"
 #include "window/page.h"
@@ -34,6 +37,7 @@ namespace settings {
 // Slider stops, slowest first, in milliseconds.
 static const std::vector<int> kRepeatDelays{1500, 1000, 750, 500, 400, 300, 250, 200, 150};
 static const std::vector<int> kRepeatIntervals{500, 250, 100, 67, 50, 40, 33, 25, 20};
+static const std::vector<std::string> kLayoutShortcuts{"Super+Space", "Alt+Shift", "Ctrl+Shift"};
 
 static int nearestStop(const std::vector<int>& stops, int value)
 {
@@ -159,7 +163,15 @@ public:
 
         Card* navigation = content()->addChild<Card>(Card::Style::List);
         m_layout = navigation->addChild<NavigationItem>(tr("Layout"));
+        m_layout->setName("keyboard:layout");
         m_layout->onClicked = [&window] { window.pushPage("keyboardlayout"); };
+        m_layoutShortcut = navigation->addChild<ComboRow>(tr("Switch layout shortcut"));
+        m_layoutShortcut->control()->setName("keyboard:layoutShortcut");
+        m_layoutShortcut->control()->setItems(kLayoutShortcuts);
+        m_layoutShortcut->control()->onActivated = [this](int index) {
+            if (!m_keyboard.setLayoutSwitchShortcut(kLayoutShortcuts[size_t(index)]))
+                updateKeyboard();
+        };
         NavigationItem* shortcuts = navigation->addChild<NavigationItem>(tr("Keyboard Shortcuts"));
         shortcuts->onClicked = [&window] { window.pushPage("shortcuts"); };
 
@@ -231,6 +243,13 @@ private:
                              "Keyboard Shortcuts."));
         m_layout->setVisible(available);
         m_layout->setValue(m_keyboard.layoutName());
+        m_layoutShortcut->setVisible(available && m_keyboard.supportsLayouts());
+        if (m_layoutShortcut->isVisible()) {
+            const auto shortcut = std::find(kLayoutShortcuts.begin(), kLayoutShortcuts.end(),
+                                            m_keyboard.layoutSwitchShortcut());
+            m_layoutShortcut->control()->setCurrentIndex(
+                    shortcut == kLayoutShortcuts.end() ? -1 : int(shortcut - kLayoutShortcuts.begin()));
+        }
         m_repeatCard->setVisible(available);
         const bool repeat = m_keyboard.repeatEnabled();
         m_repeat->setChecked(repeat);
@@ -255,6 +274,7 @@ private:
     CheckRow* m_command;
     Footnote* m_conventionNote;
     NavigationItem* m_layout;
+    ComboRow* m_layoutShortcut;
     Card* m_repeatCard;
     SwitchRow* m_repeat;
     SliderRow* m_delay;

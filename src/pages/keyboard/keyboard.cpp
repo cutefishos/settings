@@ -1,4 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
+// SPDX-FileCopyrightText: 2026 dmitry (niotsai)
+// SPDX-FileCopyrightText: 2026 Wodsfort
 // SPDX-License-Identifier: BSD-3-Clause
 
 #include "pages/keyboard/keyboard.h"
@@ -179,6 +181,58 @@ void Keyboard::selectLayout(const std::string& id)
             fprintf(stderr, "Cannot select keyboard layout %s\n", id.c_str());
         m_service.changed.emit();
     }, id);
+}
+
+std::vector<std::string> Keyboard::layouts() const
+{
+    if (m_service.hasProperty("layouts"))
+        return m_service.stringListValue("layouts");
+    const std::string active = layout();
+    return active.empty() ? std::vector<std::string>() : std::vector<std::string>{active};
+}
+
+bool Keyboard::setLayouts(const std::vector<std::string>& layouts)
+{
+    if (!supportsLayouts())
+        return false;
+    const cutefish::base::dbus::Reply reply = m_service.proxy().call("setLayouts", layouts);
+    if (reply.isError()) {
+        fprintf(stderr, "Cannot call %s.setLayouts: %s\n", m_service.proxy().interface().c_str(),
+                reply.error().message.c_str());
+        return false;
+    }
+    const bool applied = reply.value<bool>().value_or(false);
+    if (!applied)
+        fprintf(stderr, "Cannot select keyboard layouts\n");
+    return applied;
+}
+
+bool Keyboard::supportsLayouts() const
+{
+    return m_service.hasProperty("layouts");
+}
+
+std::string Keyboard::layoutSwitchShortcut() const
+{
+    return m_service.stringValue("layoutSwitchShortcut", "Super+Space");
+}
+
+bool Keyboard::setLayoutSwitchShortcut(const std::string& shortcut)
+{
+    if (!m_service.hasProperty("layoutSwitchShortcut"))
+        return false;
+    if (shortcut != "Super+Space" && shortcut != "Alt+Shift" && shortcut != "Ctrl+Shift")
+        return false;
+    const cutefish::base::dbus::Reply reply = m_service.proxy().call("setLayoutSwitchShortcut", shortcut);
+    if (reply.isError()) {
+        fprintf(stderr, "Cannot call %s.setLayoutSwitchShortcut: %s\n", m_service.proxy().interface().c_str(),
+                reply.error().message.c_str());
+        return false;
+    }
+    const bool applied = reply.value<bool>().value_or(false);
+    if (!applied)
+        fprintf(stderr, "Cannot select keyboard layout shortcut %s\n", shortcut.c_str());
+    return applied;
 }
 
 std::string Keyboard::shortcutConvention() const

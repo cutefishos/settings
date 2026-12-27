@@ -120,4 +120,9 @@ std::vector<std::string> CompositorService::stringListValue(const std::string& n
     return value ? value->value<std::vector<std::string>>({}) : std::vector<std::string>();
 }
 
+bool CompositorService::hasProperty(const std::string& name) const
+{
+    return find(name) != nullptr;
+}
+
 } // namespace settings

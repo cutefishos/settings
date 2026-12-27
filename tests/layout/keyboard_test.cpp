@@ -25,11 +25,19 @@ TEST(KeyboardLayoutPage, TheListFillsThePageBelowTheSearch)
     settingsWindow.pushPage("keyboardlayout");
     window.grab();
 
-    // The list fills the page below the search field, with the page margins.
     const RectF search = windowRect(window, "keyboardlayout:search");
     const RectF list = windowRect(window, "keyboardlayout:list");
     EXPECT_EQ(search.x, 240);
-    EXPECT_EQ(search.y, 52);
+    if (Keyboard().supportsLayouts()) {
+        const RectF selected = windowRect(window, "keyboardlayout:selected");
+        const RectF note = windowRect(window, "keyboardlayout:note");
+        EXPECT_EQ(selected.y, 52);
+        EXPECT_EQ(note.y, selected.bottom() + 16);
+        EXPECT_EQ(search.y, note.bottom() + 16);
+    } else {
+        EXPECT_EQ(search.y, 52);
+    }
     EXPECT_EQ(list.y, search.y + search.height + 16);
+    EXPECT_GT(list.height, 0);
     EXPECT_EQ(list.y + list.height, 610 - 24);
 }

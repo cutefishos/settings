@@ -1,4 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
+// SPDX-FileCopyrightText: 2026 dmitry (niotsai)
+// SPDX-FileCopyrightText: 2026 Wodsfort
 // SPDX-License-Identifier: BSD-3-Clause
 
 #pragma once
@@ -42,6 +44,12 @@ public:
     std::string layout() const;
     std::string layoutName() const;
     void selectLayout(const std::string& id);
+
+    std::vector<std::string> layouts() const;
+    bool setLayouts(const std::vector<std::string>& layouts);
+    bool supportsLayouts() const;
+    std::string layoutSwitchShortcut() const;
+    bool setLayoutSwitchShortcut(const std::string& shortcut);
 
     // "pc", or "command" for the key next to the space bar working as Command.
     std::string shortcutConvention() const;

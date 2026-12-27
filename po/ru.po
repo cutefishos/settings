@@ -2958,3 +2958,23 @@ msgstr "Нет результатов"
 #~ msgctxt "key"
 #~ msgid "Mail"
 #~ msgstr "Почта"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Switch layout shortcut"
+msgstr "Сочетание клавиш для смены раскладки"
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Move up"
+msgstr "Переместить вверх"
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Move down"
+msgstr "Переместить вниз"
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Remove a layout to add another."
+msgstr "Удалите раскладку, чтобы добавить другую."
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Select a layout above to use it. Choose up to four layouts from the list below."
+msgstr "Выберите активную раскладку выше. Можно добавить до четырёх раскладок из списка ниже."

@@ -1324,6 +1324,10 @@ msgstr ""
 msgid "Layout"
 msgstr ""
 
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Switch layout shortcut"
+msgstr ""
+
 #: src/pages/keyboard/keyboardpage.cpp src/pages/shortcuts/shortcutspage.cpp
 #: src/window/pagelist.cpp
 msgid "Keyboard Shortcuts"
@@ -1350,11 +1354,32 @@ msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be c
 msgstr ""
 
 #: src/pages/keyboard/layoutpage.cpp
+msgid "Move up"
+msgstr ""
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Move down"
+msgstr ""
+
+#: src/pages/keyboard/layoutpage.cpp src/pages/network/vpn/vpneditor.cpp
+#: src/pages/privacy/privacypage.cpp src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Remove"
+msgstr ""
+
+#: src/pages/keyboard/layoutpage.cpp
 msgid "Search layouts"
 msgstr ""
 
 #: src/pages/keyboard/layoutpage.cpp
 msgid "No layouts found"
+msgstr ""
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Remove a layout to add another."
+msgstr ""
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Select a layout above to use it. Choose up to four layouts from the list below."
 msgstr ""
 
 #: src/pages/language/language.cpp
@@ -1825,11 +1850,6 @@ msgstr ""
 
 #: src/pages/network/vpn/vpneditor.cpp
 msgid "Peer"
-msgstr ""
-
-#: src/pages/network/vpn/vpneditor.cpp src/pages/privacy/privacypage.cpp
-#: src/pages/shortcuts/shortcuteditdialog.cpp
-msgid "Remove"
 msgstr ""
 
 #: src/pages/network/vpn/vpneditor.cpp
