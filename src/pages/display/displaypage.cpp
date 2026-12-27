@@ -17,13 +17,14 @@
 #include "base/timer.h"
 #include "cutefish/display/night_light.h"
 #include "cutefish/display/screen.h"
+#include "pages/display/displaymap.h"
+#include "ui/button.h"
+#include "ui/cell_layout.h"
 #include "ui/dialog_window.h"
 #include "ui/label.h"
-#include "ui/cell_layout.h"
-#include "ui/segmented_control.h"
 #include "ui/slider.h"
 #include "ui/switch.h"
-#include "ui/text_field.h"
+#include "ui/theme.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
@@ -137,8 +138,6 @@ private:
     int m_value = 0;
 };
 
-// A row whose control spans half of it, as the Qt version's RowSlider and
-// position fields did; the label takes the rest.
 class HalfRow : public ListRow
 {
 public:
@@ -157,46 +156,6 @@ protected:
 
 private:
     View* m_control = nullptr;
-};
-
-// An integer field that applies on Return or when focus leaves it, keeping
-// only what an integer can hold.
-class NumberField : public TextField
-{
-public:
-    NumberField()
-    {
-        onTextChanged = [this] {
-            std::string kept;
-            for (char c : text()) {
-                if ((c >= '0' && c <= '9') || (c == '-' && kept.empty()))
-                    kept += c;
-            }
-            if (kept != text())
-                setText(kept);
-        };
-        onAccepted = [this] { finish(); };
-    }
-
-    std::function<void(int)> onEditingFinished;
-
-protected:
-    void focusOut() override
-    {
-        TextField::focusOut();
-        finish();
-    }
-
-private:
-    void finish()
-    {
-        try {
-            const int value = std::stoi(text());
-            if (value >= -32768 && value <= 32768 && onEditingFinished)
-                onEditingFinished(value);
-        } catch (...) {
-        }
-    }
 };
 
 // The half-hour steps of a day; a time set some other way shows as the nearest.
@@ -227,16 +186,27 @@ public:
         : Page(window, tr("Display"))
     {
         m_screens = content()->addChild<ColumnLayout>();
-        m_screens->setSpacing(metrics::sectionLabelSpacing);
         m_screens->setLayoutHints({.fillWidth = true});
-        // A single screen is named; several are picked between here.
         m_screenName = m_screens->addChild<SectionLabel>();
         m_screenName->setName("display:name");
-        m_screenTabs = m_screens->addChild<SegmentedControl>();
-        m_screenTabs->setName("display:tabs");
-        m_screenTabs->setLayoutHints({.fillWidth = true});
-        m_screenTabs->onCurrentChanged = [this](int) { updateScreens(); };
-        // The ListView's delegate: a layout as wide as the page, as tall as it needs.
+        m_picker = m_screens->addChild<Card>();
+        m_picker->setName("display:picker");
+        m_map = m_picker->addChild<DisplayMap>(outputs());
+        m_map->onSelected = [this](int row) { selectScreen(row); };
+        auto* controls = m_picker->addChild<RowLayout>();
+        controls->setLayoutHints({.fillWidth = true});
+        controls->setSpacing(metrics::controlSpacing);
+        m_selector = controls->addChild<RowComboBox>();
+        m_selector->setName("display:selector");
+        m_selector->onActivated = [this](int row) { selectScreen(row); };
+        controls->addChild<View>()->setLayoutHints({.fillWidth = true});
+        m_arrange = controls->addChild<Button>(tr("Arrange…"));
+        m_arrange->setName("display:arrange");
+        m_arrange->onClicked = [this] {
+            m_dialog = std::make_unique<ArrangeDialog>(settingsWindow(), outputs(), currentRow());
+            m_dialog->show();
+        };
+
         m_screenPage = m_screens->addChild<ColumnLayout>();
         m_screenPage->setSpacing(metrics::cardSpacing);
         m_screenPage->setLayoutHints({.fillWidth = true});
@@ -276,12 +246,18 @@ public:
 
 private:
     OutputModel& outputs() { return m_screen.outputModel(); }
-    int currentRow() const { return std::max(0, m_screenTabs->currentIndex()); }
+    int currentRow() const { return std::max(0, m_selector->currentIndex()); }
+
+    void selectScreen(int row)
+    {
+        m_selectedId = outputs().id(row);
+        updateScreens();
+    }
 
     void buildModes()
     {
-        Card* card = m_screenPage->addChild<Card>(Card::Style::List);
-        m_brightnessRow = card->addChild<HalfRow>(tr("Brightness"));
+        m_modes = m_screenPage->addChild<Card>(Card::Style::List);
+        m_brightnessRow = m_modes->addChild<HalfRow>(tr("Brightness"));
         m_brightnessRow->setName("display:brightness");
         m_brightnessRow->setInteractive(false);
         m_brightnessRow->setMinimumRowHeight(metrics::controlRowHeight);
@@ -293,15 +269,15 @@ private:
         slider->onMoved = [this](double) { m_brightnessTimer.start(); };
         slider->setValueToolTip([](double value) { return std::to_string(std::lround(value)); });
 
-        m_resolution = card->addChild<ComboRow>(tr("Resolution"))->control();
+        m_resolution = m_modes->addChild<ComboRow>(tr("Resolution"))->control();
         m_resolution->setName("display:resolution");
         m_resolution->onActivated = [this](int index) { outputs().setResolutionIndex(currentRow(), index); };
 
-        m_refreshRate = card->addChild<ComboRow>(tr("Refresh rate"))->control();
+        m_refreshRate = m_modes->addChild<ComboRow>(tr("Refresh rate"))->control();
         m_refreshRate->setName("display:refresh");
         m_refreshRate->onActivated = [this](int index) { outputs().setRefreshRateIndex(currentRow(), index); };
 
-        m_scale = card->addChild<ComboRow>(tr("Scale"))->control();
+        m_scale = m_modes->addChild<ComboRow>(tr("Scale"))->control();
         m_scale->setName("display:scale");
         m_scale->onActivated = [this](int index) {
             const std::vector<double> scales = outputs().supportedScales();
@@ -310,7 +286,7 @@ private:
         };
 
         // Paired with the labels as the old rotation pictures were.
-        m_rotation = card->addChild<ComboRow>(tr("Rotation"))->control();
+        m_rotation = m_modes->addChild<ComboRow>(tr("Rotation"))->control();
         m_rotation->setItems(std::vector<std::string>{trc("rotation", "Normal"), "90°", "180°", "270°"});
         m_rotation->setName("display:rotation");
         m_rotation->onActivated = [this](int index) {
@@ -340,24 +316,10 @@ private:
         };
         m_modeRow = m_arrangement->addChild<ComboRow>(tr("Mode"));
         m_mode = m_modeRow->control();
-        m_mode->onActivated = [this](int index) { outputs().setReplicationSourceIndex(currentRow(), index); };
-
-        HalfRow* positionRow = m_arrangement->addChild<HalfRow>(tr("Position"));
-        positionRow->setInteractive(false);
-        positionRow->setMinimumRowHeight(metrics::controlRowHeight);
-        RowLayout* fields = positionRow->addContent<RowLayout>();
-        positionRow->setControl(fields);
-        fields->setSpacing(metrics::controlSpacing);
-        m_positionX = fields->addChild<NumberField>();
-        m_positionY = fields->addChild<NumberField>();
-        // Equal halves, as Layout.preferredWidth 1 on both gives.
-        m_positionX->setLayoutHints({.fillWidth = true, .preferredWidth = 1});
-        m_positionY->setLayoutHints({.fillWidth = true, .preferredWidth = 1});
-        m_positionX->onEditingFinished = [this](int x) {
-            outputs().setPosition(currentRow(), {x, outputs().position(currentRow()).y});
-        };
-        m_positionY->onEditingFinished = [this](int y) {
-            outputs().setPosition(currentRow(), {outputs().position(currentRow()).x, y});
+        m_mode->setName("display:mode");
+        m_mode->onActivated = [this](int index) {
+            if (index >= 0 && index < int(m_sourceIndices.size()))
+                outputs().setReplicationSourceIndex(currentRow(), m_sourceIndices[index]);
         };
     }
 
@@ -413,21 +375,43 @@ private:
     {
         OutputModel& model = outputs();
         const int count = model.count();
+        int selected = -1;
+        int primary = 0;
+        int enabled = 0;
         std::vector<std::string> names;
-        for (int row = 0; row < count; ++row)
-            names.push_back(model.name(row).empty() ? tr("Screen") : model.name(row));
-        if (names != m_tabNames) {
-            m_tabNames = names;
-            const int current = m_screenTabs->currentIndex();
-            m_screenTabs->setItems(names);
-            m_screenTabs->setCurrentIndex(std::min(std::max(current, 0), std::max(count - 1, 0)));
+        for (int index = 0; index < count; ++index) {
+            if (model.id(index) == m_selectedId)
+                selected = index;
+            if (model.isPrimary(index))
+                primary = index;
+            if (model.isEnabled(index))
+                ++enabled;
+            std::string name = model.name(index);
+            if (name.empty())
+                name = tr("Screen");
+            if (!model.isEnabled(index))
+                name = format(tr("{name} (Off)"), {{"name", name}});
+            else if (model.replicationSourceIndex(index))
+                name = format(tr("{name} (Mirroring)"), {{"name", name}});
+            names.push_back(name);
         }
+        const int row = selected < 0 ? primary : selected;
+        m_selectedId = model.id(row);
+        setItems(m_selector, names);
+        m_selector->setCurrentIndex(count ? row : -1);
+        m_selector->setLayoutHints({.fillWidth = true, .maximumWidth = std::ceil(m_selector->sizeHint().width),
+                                    .margins = {-Theme::current().largeSpacing, 0, 0, 0}});
         m_screens->setVisible(count > 0);
+        m_screens->setSpacing(count > 1 ? metrics::cardSpacing : metrics::sectionLabelSpacing);
         m_screenName->setVisible(count == 1);
-        m_screenTabs->setVisible(count > 1);
-        const int row = currentRow();
-        m_screenName->setText(count > 0 && !model.name(row).empty() ? model.name(row) : tr("Screen"));
-        m_screenPage->setEnabled(m_screen.available() && !m_screen.busy() && !m_screen.pendingConfirmation());
+        m_screenName->setText(model.name(row).empty() ? tr("Screen") : model.name(row));
+        m_picker->setVisible(count > 1);
+        m_map->refresh(row);
+        const bool editable = m_screen.available() && !m_screen.busy() && !m_screen.pendingConfirmation();
+        m_arrange->setEnabled(editable && m_map->screenCount() > 1);
+        m_screenPage->setEnabled(editable);
+        if (m_dialog && m_dialog->isOpen() && (!editable || !m_dialog->matches(model)))
+            m_dialog->close();
 
         if (count > 0) {
             const std::vector<std::string> resolutions = model.resolutions(row);
@@ -466,20 +450,23 @@ private:
             const auto rotation = std::find(std::begin(rotations), std::end(rotations), model.rotation(row));
             m_rotation->setCurrentIndex(rotation == std::end(rotations) ? 0 : int(rotation - std::begin(rotations)));
 
+            m_modes->setVisible(model.isEnabled(row));
             m_arrangement->setVisible(count > 1);
             m_enabled->setChecked(model.isEnabled(row));
+            m_enabled->control()->setEnabled(!model.isEnabled(row) || enabled > 1);
             m_primary->setChecked(model.isPrimary(row));
-            m_primary->control()->setEnabled(model.isEnabled(row) && !model.isPrimary(row));
-            m_modeRow->setVisible((model.capabilities(row) & 4) != 0);
-            setItems(m_mode, model.replicationSources(row));
-            m_mode->setCurrentIndex(model.replicationSourceIndex(row));
-            // Typing keeps its text until it is applied; a position changed elsewhere still shows.
-            if (!m_positionX->hasFocus())
-                m_positionX->setText(std::to_string(model.position(row).x));
-            if (!m_positionY->hasFocus())
-                m_positionY->setText(std::to_string(model.position(row).y));
-
-            m_brightness.setDisplay(model.drmConnector(row));
+            m_primary->control()->setEnabled(model.isEnabled(row) && !model.isPrimary(row)
+                                             && !model.replicationSourceIndex(row));
+            updateMode(row);
+        }
+        const auto connector = model.drmConnector(row);
+        if (connector != m_connector) {
+            if (m_brightnessTimer.isActive()) {
+                m_brightnessTimer.stop();
+                m_brightness.setValue(int(std::lround(m_brightnessSlider->slider()->value())));
+            }
+            m_connector = connector;
+            m_brightness.setDisplay(connector);
         }
         updateBrightness();
 
@@ -487,6 +474,31 @@ private:
         m_error->setText(m_screen.available() ? m_screen.error()
                                               : tr("Display configuration is unavailable in this session."));
         updateConfirmation();
+    }
+
+    void updateMode(int row)
+    {
+        const auto& model = outputs();
+        const int count = model.count();
+        m_modeRow->setVisible((model.capabilities(row) & 4) != 0);
+        m_modeRow->setEnabled(model.isEnabled(row));
+        const auto sources = model.replicationSources(row);
+        std::vector<std::string> choices{sources.front()};
+        m_sourceIndices = {0};
+        for (int other = 0; other < count; ++other) {
+            if (other == row || !model.isEnabled(other) || !(model.capabilities(other) & 4))
+                continue;
+            const int index = other < row ? other + 1 : other;
+            const int mirror = model.replicationSourceIndex(other);
+            if (mirror && mirror != (row < other ? row + 1 : row))
+                continue;
+            choices.push_back(sources[index]);
+            m_sourceIndices.push_back(index);
+        }
+        setItems(m_mode, choices);
+        const auto source = std::find(m_sourceIndices.begin(), m_sourceIndices.end(),
+                                      model.replicationSourceIndex(row));
+        m_mode->setCurrentIndex(int(source - m_sourceIndices.begin()));
     }
 
     void updateBrightness()
@@ -555,11 +567,17 @@ private:
     base::Timer m_brightnessTimer;
     base::Timer m_temperatureTimer;
     double m_pendingTemperature = 0;
-    std::vector<std::string> m_tabNames;
+    std::string m_selectedId;
+    std::string m_connector;
     ColumnLayout* m_screens;
     SectionLabel* m_screenName;
-    SegmentedControl* m_screenTabs;
+    Card* m_picker;
+    DisplayMap* m_map;
+    RowComboBox* m_selector;
+    Button* m_arrange;
+    std::unique_ptr<ArrangeDialog> m_dialog;
     ColumnLayout* m_screenPage;
+    Card* m_modes;
     HalfRow* m_brightnessRow;
     RowSlider* m_brightnessSlider;
     RowComboBox* m_resolution;
@@ -571,8 +589,7 @@ private:
     SwitchRow* m_primary;
     ComboRow* m_modeRow;
     RowComboBox* m_mode;
-    NumberField* m_positionX;
-    NumberField* m_positionY;
+    std::vector<int> m_sourceIndices;
     Card* m_errorCard;
     Label* m_error;
     Card* m_nightCard;

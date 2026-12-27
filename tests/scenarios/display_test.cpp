@@ -21,6 +21,7 @@
 #include "cutefish/display/display_types.h"
 #include "scenario.h"
 #include "ui/keys.h"
+#include "ui/test_input.h"
 #include "widgets/rowcombobox.h"
 
 using namespace cutefish;
@@ -70,6 +71,19 @@ public:
     std::vector<std::vector<Request>> requests() const { return locked(m_requests); }
     std::vector<bool> previews() const { return locked(m_previews); }
     std::vector<std::string> confirmed() const { return locked(m_confirmed); }
+    std::vector<Placement> placements() const { return locked(m_placements); }
+    enum class Monitor { Extended, Mirrored, Disabled, Disconnected };
+
+    void connectMonitor(Monitor state = Monitor::Extended)
+    {
+        m_handle.post([this, state] { m_connectMonitor(state); });
+    }
+
+    void setDisplayServiceAvailable(bool available)
+    {
+        m_handle.post([this, available] { m_serviceAvailable(available); });
+    }
+
     int32_t schedule() const { return locked(m_schedule); }
     std::vector<std::string> brightnessDisplays() const { return locked(m_brightnessDisplays); }
 
@@ -94,7 +108,7 @@ private:
         panel.connectorName = "eDP-1";
         panel.devicePath = cardDevice();
         panel.connectionType = 1;
-        panel.capabilities = ColorTransformCapability;
+        panel.capabilities = ColorTransformCapability | 4;
         panel.recommendedScale120 = 180;
         for (const auto& [width, height] : {std::pair{2160, 1440}, std::pair{1920, 1280}, std::pair{1080, 720}}) {
             Mode mode;
@@ -114,37 +128,86 @@ private:
         logical.scale120 = 180;
         logical.primary = true;
         std::vector<LogicalDisplay> logicals = {logical};
+        std::vector<Placement> layout;
+        uint64_t generation = 1;
         uint64_t revision = 1;
         std::string previewToken;
 
         dbus::Object display(bus.get(), "/org/cutefish/DisplayConfig1", "org.cutefish.DisplayConfig1");
+        m_connectMonitor = [&](Monitor state) {
+            physical.resize(1);
+            logicals = {logical};
+            layout.clear();
+            if (state != Monitor::Disconnected) {
+                PhysicalDisplay monitor;
+                monitor.sessionId = "DP-1";
+                monitor.connectorName = "DP-1";
+                monitor.model = "Studio 27";
+                monitor.connectionType = 2;
+                monitor.capabilities = 4;
+                monitor.modes.push_back({.width = 1920, .height = 1080, .refreshMilliHz = 60000,
+                                         .preferred = true, .current = true});
+                physical.push_back(monitor);
+                LogicalDisplay external;
+                external.id = monitor.sessionId;
+                external.destinations = {monitor.sessionId};
+                external.x = logical.width;
+                external.width = 1920;
+                external.height = 1080;
+                if (state == Monitor::Extended) {
+                    logicals.push_back(external);
+                    layout.push_back({monitor.sessionId, panel.sessionId, 1, 0});
+                } else if (state == Monitor::Mirrored) {
+                    logicals.front().destinations.push_back(monitor.sessionId);
+                }
+            }
+            display.emitSignal("StateChanged", ++generation, ++revision);
+        };
         display.addMethod("GetState", [&] {
-            return std::make_tuple(std::string("test"), std::string("seat0"), uint64_t(1), revision, physical,
-                                   logicals, std::vector<Placement>(), previewToken,
+            return std::make_tuple(std::string("test"), std::string("seat0"), generation, revision, physical,
+                                   logicals, layout, previewToken,
                                    uint64_t(previewToken.empty() ? 0 : 1));
         });
         const auto configure = [&](bool preview) {
             return [&, preview](const std::string&, uint64_t, uint64_t, const std::vector<Request>& displays,
-                                const std::string&, const std::vector<Placement>&, const MirrorGroups&) {
+                                const std::string&, const std::vector<Placement>& placements, const MirrorGroups&) {
                 std::string token;
                 {
                     std::lock_guard lock(m_mutex);
                     m_requests.push_back(displays);
+                    m_placements = placements;
                     m_previews.push_back(preview);
                     token = "token-" + std::to_string(m_requests.size());
                 }
                 if (preview)
                     previewToken = token;
                 ++revision;
+                layout = placements;
                 for (const auto& [id, enabled, mode, scale120, rotation] : displays) {
-                    for (Mode& candidate : physical.front().modes)
-                        candidate.current = candidate.width == mode.width && candidate.height == mode.height;
-                    logicals.front().scale120 = scale120;
-                    logicals.front().rotation = rotation;
+                    for (auto& screen : physical) {
+                        if (screen.sessionId == id) {
+                            for (Mode& candidate : screen.modes)
+                                candidate.current = candidate.width == mode.width && candidate.height == mode.height;
+                        }
+                    }
+                    for (auto& screen : logicals) {
+                        if (screen.id == id) {
+                            screen.scale120 = scale120;
+                            screen.rotation = rotation;
+                        }
+                    }
+                }
+                if (logicals.size() == 2 && layout.size() == 1) {
+                    auto& external = logicals[1];
+                    const auto& placement = layout.front();
+                    external.x = placement.edge == 1 ? logical.width
+                                 : placement.edge == 3 ? -external.width : placement.offset;
+                    external.y = placement.edge == 0 ? -external.height
+                                 : placement.edge == 2 ? logical.height : placement.offset;
                 }
                 display.emitSignal("OperationFinished", token, true, false, uint32_t(0), std::string(),
-                                   std::vector<std::string>(), uint64_t(1), revision);
-                display.emitSignal("StateChanged", uint64_t(1), revision);
+                                   std::vector<std::string>(), generation, revision);
+                display.emitSignal("StateChanged", generation, revision);
                 return token;
             };
         };
@@ -156,17 +219,23 @@ private:
                 m_confirmed.push_back(token);
             }
             previewToken.clear();
-            display.emitSignal("StateChanged", uint64_t(1), revision);
+            display.emitSignal("StateChanged", generation, revision);
         });
         display.addMethod("RevertConfiguration", [&](const std::string&) {
             previewToken.clear();
-            display.emitSignal("StateChanged", uint64_t(1), revision);
+            display.emitSignal("StateChanged", generation, revision);
         });
         display.addSignal("StateChanged", "tt");
         display.addSignal("OperationFinished", "sbbusastt");
         display.addSignal("PreviewChanged", "sttt");
         display.publish();
         m_owned = bus->requestName("org.cutefish.DisplayConfig");
+        m_serviceAvailable = [&](bool available) {
+            if (available)
+                bus->requestName("org.cutefish.DisplayConfig");
+            else
+                bus->releaseName("org.cutefish.DisplayConfig");
+        };
 
         bool enabled = false;
         dbus::Object nightLight(services.get(), "/org/cutefish/Services/NightLight", "org.cutefish.Services.NightLight");
@@ -219,6 +288,9 @@ private:
     mutable std::mutex m_mutex;
     std::vector<std::vector<Request>> m_requests;
     std::vector<bool> m_previews;
+    std::function<void(Monitor)> m_connectMonitor;
+    std::function<void(bool)> m_serviceAvailable;
+    std::vector<Placement> m_placements;
     std::vector<std::string> m_confirmed;
     int32_t m_schedule = 0;
     std::vector<std::string> m_brightnessDisplays;
@@ -260,6 +332,14 @@ struct DisplayPageTest : ::testing::Test
         driver().choosePopupItem(item);
     }
 
+    void extend()
+    {
+        services->connectMonitor();
+        ASSERT_TRUE(waitFor([this] { return driver().shows("display:screen:1"); }));
+        driver().layout();
+        ASSERT_TRUE(driver().click("display:screen:1"));
+    }
+
     std::unique_ptr<FakeServices> services;
     std::optional<Scenario> scenario;
 };
@@ -269,7 +349,8 @@ struct DisplayPageTest : ::testing::Test
 TEST_F(DisplayPageTest, NamesTheOnlyScreen)
 {
     EXPECT_EQ(driver().texts("display:name"), std::vector<std::string>{"Built-in Display"});
-    EXPECT_FALSE(driver().shows("display:tabs"));
+    EXPECT_FALSE(driver().shows("display:picker"));
+    EXPECT_FALSE(driver().shows("display:arrange"));
     EXPECT_FALSE(driver().shows("display:arrangement"));
     EXPECT_FALSE(driver().shows("display:error"));
     EXPECT_EQ(currentText("display:resolution"), "2160 × 1440 (Recommended)");
@@ -322,4 +403,161 @@ TEST_F(DisplayPageTest, NightLightScheduleRows)
                             [](const std::string& text) { return text.find("30") != std::string::npos; }));
     choose("display:schedule", "Custom");
     ASSERT_TRUE(waitFor([this] { return driver().shows("display:from") && !driver().shows("display:sunset"); }));
+}
+
+TEST_F(DisplayPageTest, SelectsTheDisplayAndCentersTheLayout)
+{
+    extend();
+    EXPECT_EQ(driver().text("display:screen:0"), "Built-in Display");
+    EXPECT_EQ(driver().text("display:screen:1"), "Studio 27");
+    EXPECT_EQ(currentText("display:selector"), "Studio 27");
+    EXPECT_EQ(currentText("display:resolution"), "1920 × 1080 (Recommended)");
+    EXPECT_FALSE(driver().shows("display:brightness"));
+    EXPECT_FALSE(driver().shows("display:error"));
+    for (double scale : {1.0, 1.75, 2.0}) {
+        driver().window().setScale(scale);
+        driver().window().resize({640, 600});
+        driver().layout();
+        const auto area = driver().frame("display:map");
+        const auto a = driver().frame("display:screen:0");
+        const auto b = driver().frame("display:screen:1");
+        EXPECT_NEAR(a.x - area.x, area.right() - b.right(), 1 / scale);
+        EXPECT_NEAR(b.y - area.y, area.bottom() - b.bottom(), 1 / scale);
+        EXPECT_NEAR(b.x - a.right(), 4, 1 / scale);
+        EXPECT_NEAR((b.width + 4) / (a.width + 4), 1920.0 / 1440, 0.01);
+        EXPECT_LE(driver().frame("display:arrange").right(), area.right() + 1);
+    }
+    ASSERT_TRUE(driver().click("display:screen:0"));
+    EXPECT_EQ(currentText("display:selector"), "Built-in Display");
+    EXPECT_EQ(currentText("display:resolution"), "2160 × 1440 (Recommended)");
+    EXPECT_TRUE(services->requests().empty());
+}
+
+TEST_F(DisplayPageTest, SnapsDuringTheDragAndAppliesTheFinalLayoutOnce)
+{
+    extend();
+    ASSERT_TRUE(driver().click("display:arrange"));
+    auto dialog = scenario->dialog();
+    ASSERT_TRUE(dialog);
+    dialog->layout();
+    EXPECT_EQ(dialog->text("display:screen:0"), "Built-in Display");
+    EXPECT_EQ(dialog->text("display:screen:1"), "Studio 27");
+    for (const char* name : {"display:left", "display:up", "display:down", "display:right"})
+        EXPECT_FALSE(dialog->shows(name));
+
+    const auto drag = [&](int x, int y) {
+        const auto fixed = dialog->frame("display:screen:0");
+        const auto moving = dialog->frame("display:screen:1");
+        const PointF start{moving.x + moving.width / 2, moving.y + moving.height / 2};
+        const PointF target{fixed.x + fixed.width / 2 + x * ((fixed.width + moving.width) / 2 + 4),
+                            fixed.y + fixed.height / 2 + y * ((fixed.height + moving.height) / 2 + 4)};
+        const PointF end = target + PointF{2, 2};
+        TestInput::press(dialog->window(), start);
+        TestInput::movePointer(dialog->window(), end);
+        dialog->layout();
+        const auto snapped = dialog->frame("display:screen:1");
+        const auto anchor = dialog->frame("display:screen:0");
+        const auto area = dialog->frame("display:map");
+        EXPECT_NEAR(snapped.x + snapped.width / 2, target.x + anchor.x - fixed.x, 0.5);
+        EXPECT_NEAR(snapped.y + snapped.height / 2, target.y + anchor.y - fixed.y, 0.5);
+        EXPECT_GE(snapped.x, area.x);
+        EXPECT_GE(snapped.y, area.y);
+        EXPECT_LE(snapped.right(), area.right());
+        EXPECT_LE(snapped.bottom(), area.bottom());
+        EXPECT_TRUE(services->requests().empty());
+        TestInput::release(dialog->window(), end);
+        dialog->layout();
+    };
+    drag(-1, 0);
+    EXPECT_LT(dialog->frame("display:screen:1").right(), dialog->frame("display:screen:0").x);
+    drag(1, 0);
+    EXPECT_GT(dialog->frame("display:screen:1").x, dialog->frame("display:screen:0").right());
+    drag(0, 1);
+    EXPECT_GT(dialog->frame("display:screen:1").y, dialog->frame("display:screen:0").bottom());
+    drag(0, -1);
+    const auto a = dialog->frame("display:screen:0");
+    const auto b = dialog->frame("display:screen:1");
+    EXPECT_LT(b.bottom(), a.y);
+    EXPECT_NEAR(a.x + a.width / 2, b.x + b.width / 2, 0.5);
+    EXPECT_TRUE(services->requests().empty());
+    ASSERT_TRUE(dialog->clickText("Done"));
+    dialog.reset();
+    ASSERT_TRUE(waitFor([this] { return services->requests().size() == 1 && !driver().dialog(); }));
+    const auto placements = services->placements();
+    ASSERT_EQ(placements.size(), 1u);
+    EXPECT_EQ(placements[0].displayId, "DP-1");
+    EXPECT_EQ(placements[0].parentId, "eDP-1");
+    EXPECT_EQ(placements[0].edge, 0u);
+    EXPECT_EQ(placements[0].offset, -240);
+    EXPECT_FALSE(services->previews().front());
+    ASSERT_TRUE(waitFor([this] {
+        driver().layout();
+        return driver().frame("display:screen:1").bottom() < driver().frame("display:screen:0").y;
+    }));
+}
+
+TEST_F(DisplayPageTest, DragsThePrimaryAndCancelsWithoutApplying)
+{
+    extend();
+    ASSERT_TRUE(driver().click("display:arrange"));
+    auto dialog = scenario->dialog();
+    ASSERT_TRUE(dialog);
+    dialog->layout();
+    const auto a = dialog->frame("display:screen:0");
+    const auto b = dialog->frame("display:screen:1");
+    const PointF start{a.x + a.width / 2, a.y + a.height / 2};
+    const PointF end{b.x + b.width / 2, b.bottom() + a.height / 2};
+    TestInput::press(dialog->window(), start);
+    TestInput::movePointer(dialog->window(), end);
+    dialog->layout();
+    TestInput::release(dialog->window(), end);
+    dialog->layout();
+    EXPECT_GT(dialog->frame("display:screen:0").y, dialog->frame("display:screen:1").bottom());
+    dialog->typeKey(key::Escape);
+    dialog.reset();
+    ASSERT_TRUE(waitFor([this] { return !driver().dialog(); }));
+    EXPECT_TRUE(services->requests().empty());
+    EXPECT_LT(driver().frame("display:screen:0").right(), driver().frame("display:screen:1").x);
+}
+
+TEST_F(DisplayPageTest, UnplugDiscardsTheArrangement)
+{
+    extend();
+    ASSERT_TRUE(driver().click("display:arrange"));
+    auto dialog = scenario->dialog();
+    ASSERT_TRUE(dialog);
+    ASSERT_TRUE(dialog->focus("display:screen:1"));
+    dialog->typeKey(key::Down);
+    EXPECT_GT(dialog->frame("display:screen:1").y, dialog->frame("display:screen:0").bottom());
+    dialog.reset();
+    services->connectMonitor(FakeServices::Monitor::Disconnected);
+    ASSERT_TRUE(waitFor([this] { return !driver().dialog() && driver().shows("display:name"); }));
+    EXPECT_FALSE(driver().shows("display:picker"));
+    EXPECT_TRUE(services->requests().empty());
+}
+
+TEST_F(DisplayPageTest, MirroredAndDisabledScreensStaySelectableButHaveNoSeparatePosition)
+{
+    services->connectMonitor(FakeServices::Monitor::Mirrored);
+    ASSERT_TRUE(waitFor([this] { return driver().shows("display:picker"); }));
+    EXPECT_FALSE(driver().shows("display:screen:1"));
+    EXPECT_FALSE(driver().find("display:arrange")->isEnabled());
+    choose("display:selector", "Studio 27 (Mirroring)");
+    EXPECT_EQ(currentText("display:mode"), "Built-in Display");
+    services->connectMonitor(FakeServices::Monitor::Disabled);
+    ASSERT_TRUE(waitFor([this] { return currentText("display:selector") == "Studio 27 (Off)"; }));
+    EXPECT_FALSE(driver().shows("display:screen:1"));
+    EXPECT_FALSE(driver().shows("display:resolution"));
+    EXPECT_FALSE(driver().find("display:arrange")->isEnabled());
+    EXPECT_TRUE(driver().click("display:screen:0"));
+    EXPECT_TRUE(driver().shows("display:resolution"));
+    EXPECT_TRUE(services->requests().empty());
+}
+
+TEST_F(DisplayPageTest, ClearsTheErrorWhenTheDisplayServiceReturns)
+{
+    services->setDisplayServiceAvailable(false);
+    ASSERT_TRUE(waitFor([this] { return driver().shows("display:error"); }));
+    services->setDisplayServiceAvailable(true);
+    ASSERT_TRUE(waitFor([this] { return driver().shows("display:name") && !driver().shows("display:error"); }));
 }

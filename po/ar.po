@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-12-20 23:05+0800\n"
+"POT-Creation-Date: 2026-12-28 02:04+0800\n"
 "PO-Revision-Date: 2026-12-06 18:15+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -164,7 +164,7 @@ msgstr "هل تريد حذف المستخدم \"{name}\"؟ سيتم حذف مج�
 
 #: src/pages/accounts/accountspage.cpp src/pages/accounts/picturedialog.cpp
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
-#: src/pages/fingerprint/enrolldialog.cpp
+#: src/pages/display/displaymap.cpp src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
 #: src/pages/language/pickerdialog.cpp
 #: src/pages/network/common/detailsdialog.cpp
@@ -219,7 +219,7 @@ msgid "Change password…"
 msgstr "تغيير كلمة السر…"
 
 #: src/pages/accounts/userdetailsdialog.cpp
-#: src/pages/bluetooth/bluetoothdialogs.cpp
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/display/displaymap.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/network/common/detailsdialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
@@ -807,6 +807,18 @@ msgstr "الوحدة الطرفية"
 msgid "None"
 msgstr "بلا"
 
+#: src/pages/display/displaymap.cpp src/pages/display/displaypage.cpp
+msgid "Screen"
+msgstr "الشاشة"
+
+#: src/pages/display/displaymap.cpp
+msgid "Arrange Displays"
+msgstr "ترتيب الشاشات"
+
+#: src/pages/display/displaymap.cpp
+msgid "Drag the displays to match their positions on your desk."
+msgstr "اسحب الشاشات لتطابق ترتيبها على مكتبك."
+
 #: src/pages/display/displaypage.cpp
 #, python-brace-format
 msgid "{item} (Recommended)"
@@ -815,6 +827,10 @@ msgstr "{item} (موصى به)"
 #: src/pages/display/displaypage.cpp src/window/pagelist.cpp
 msgid "Display"
 msgstr "العرض"
+
+#: src/pages/display/displaypage.cpp
+msgid "Arrange…"
+msgstr "ترتيب…"
 
 #: src/pages/display/displaypage.cpp
 msgid "Brightness"
@@ -852,10 +868,6 @@ msgstr "أساسي"
 #: src/pages/display/displaypage.cpp src/pages/power/powerpage.cpp
 msgid "Mode"
 msgstr "الوضع"
-
-#: src/pages/display/displaypage.cpp
-msgid "Position"
-msgstr "الموضع"
 
 #: src/pages/display/displaypage.cpp
 msgid "Night Light"
@@ -906,8 +918,14 @@ msgid "To"
 msgstr "إلى"
 
 #: src/pages/display/displaypage.cpp
-msgid "Screen"
-msgstr "الشاشة"
+#, python-brace-format
+msgid "{name} (Off)"
+msgstr "{name} (متوقفة)"
+
+#: src/pages/display/displaypage.cpp
+#, python-brace-format
+msgid "{name} (Mirroring)"
+msgstr "{name} (انعكاس)"
 
 #: src/pages/display/displaypage.cpp
 msgid "Display configuration is unavailable in this session."
