@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
 // SPDX-License-Identifier: BSD-3-Clause
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -16,6 +17,8 @@
 #include "pages/input/checkrow.h"
 #include "pages/input/compositorservice.h"
 #include "pages/keyboard/keyboard.h"
+#include "ui/button.h"
+#include "widgets/rowcombobox.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/sections.h"
@@ -139,6 +142,20 @@ public:
     explicit KeyboardPage(SettingsWindow& window)
         : Page(window, tr("Keyboard"))
     {
+        m_layouts = content()->addChild<Section>(tr("Keyboard layouts"));
+        m_selected = m_layouts->addChild<Card>(Card::Style::List);
+        Card* actions = m_layouts->addChild<Card>(Card::Style::List);
+        m_add = actions->addChild<NavigationItem>(tr("Add layout"));
+        m_add->setName("keyboard:addLayout");
+        m_add->onClicked = [&window] { window.pushPage("keyboardlayout"); };
+        m_switch = actions->addChild<ComboRow>(tr("Switch layouts"))->control();
+        m_switch->setName("keyboard:layoutSwitch");
+        m_switch->onActivated = [this](int index) {
+            if (index >= 0 && size_t(index) < m_choices.size())
+                m_keyboard.setLayoutSwitch(m_choices[index].id);
+        };
+        m_layoutNote = m_layouts->addChild<Footnote>();
+
         Section* inputMethods = content()->addChild<Section>(tr("Input method"));
         m_noInputMethods = inputMethods->addChild<NoteCard>(
                 tr("Input methods can only be selected in a Cutefish Wayland session."));
@@ -158,8 +175,6 @@ public:
         m_conventionNote = m_shortcutKey->addChild<Footnote>();
 
         Card* navigation = content()->addChild<Card>(Card::Style::List);
-        m_layout = navigation->addChild<NavigationItem>(tr("Layout"));
-        m_layout->onClicked = [&window] { window.pushPage("keyboardlayout"); };
         NavigationItem* shortcuts = navigation->addChild<NavigationItem>(tr("Keyboard Shortcuts"));
         shortcuts->onClicked = [&window] { window.pushPage("shortcuts"); };
 
@@ -215,6 +230,63 @@ private:
             m_methodRows[i]->setChecked(m_methodIds[i] == current);
     }
 
+    void updateLayouts()
+    {
+        m_layouts->setVisible(m_keyboard.isAvailable());
+        const bool editable = m_keyboard.supportsLayouts();
+        const auto ids = m_keyboard.layouts();
+        if (ids != m_ids || editable != m_editable) {
+            while (!m_selected->children().empty())
+                m_selected->takeChild(m_selected->children().back().get());
+            for (const auto& id : ids) {
+                auto* row = m_selected->addChild<ListRow>(Keyboard::layoutName(id));
+                row->setInteractive(false);
+                auto* remove = row->addContent<Button>(tr("Remove"));
+                remove->setName("keyboard:remove:" + id);
+                remove->setEnabled(editable && ids.size() > 1);
+                remove->onClicked = [this, id] { m_keyboard.toggleLayout(id); };
+            }
+            m_ids = ids;
+            m_editable = editable;
+        }
+        m_add->setEnabled(editable && ids.size() < Keyboard::maxLayouts);
+        m_switch->setEnabled(editable && ids.size() > 1);
+        const auto current = m_keyboard.layoutSwitch();
+        if (m_choices.empty() || current != m_currentSwitch || m_keyboard.layoutError()) {
+            m_currentSwitch = current;
+            m_choices = {
+                {"", tr("None")},
+                {"grp:lctrl_lshift_toggle", tr("Left Ctrl + Left Shift")},
+                {"grp:rctrl_rshift_toggle", tr("Right Ctrl + Right Shift")},
+                {"grp:ctrl_shift_toggle", "Ctrl + Shift"},
+                {"grp:lalt_lshift_toggle", tr("Left Alt + Left Shift")},
+                {"grp:alt_shift_toggle", "Alt + Shift"},
+                {"grp:win_space_toggle", tr("Super + Space")},
+                {"grp:ctrl_space_toggle", tr("Ctrl + Space")},
+                {"grp:caps_toggle", "Caps Lock"},
+            };
+            const auto it = std::find_if(m_choices.begin(), m_choices.end(),
+                                         [&](const auto& choice) { return choice.id == current; });
+            const int index = int(it - m_choices.begin());
+            if (it == m_choices.end())
+                m_choices.push_back({current, current});
+            std::vector<std::string> labels;
+            for (const auto& choice : m_choices)
+                labels.push_back(choice.label);
+            m_switch->setItems(labels);
+            m_switch->setCurrentIndex(index);
+        }
+        std::string note;
+        if (!editable)
+            note = tr("Update the Cutefish compositor to manage keyboard layouts.");
+        else if (m_keyboard.layoutError())
+            note = tr("Could not apply keyboard settings.");
+        else if (ids.size() >= Keyboard::maxLayouts)
+            note = tr("Remove a layout to add another. Up to four layouts are supported.");
+        m_layoutNote->setText(note);
+        m_layoutNote->setVisible(!note.empty());
+    }
+
     void updateKeyboard()
     {
         const bool available = m_keyboard.isAvailable();
@@ -229,8 +301,7 @@ private:
                              "shortcuts can be changed in Keyboard Shortcuts.")
                         : tr("Ctrl is the shortcut key and Alt switches windows. The shortcuts can be changed in "
                              "Keyboard Shortcuts."));
-        m_layout->setVisible(available);
-        m_layout->setValue(m_keyboard.layoutName());
+        updateLayouts();
         m_repeatCard->setVisible(available);
         const bool repeat = m_keyboard.repeatEnabled();
         m_repeat->setChecked(repeat);
@@ -254,7 +325,19 @@ private:
     CheckRow* m_pc;
     CheckRow* m_command;
     Footnote* m_conventionNote;
-    NavigationItem* m_layout;
+    Section* m_layouts;
+    Card* m_selected;
+    NavigationItem* m_add;
+    RowComboBox* m_switch;
+    Footnote* m_layoutNote;
+    std::vector<std::string> m_ids;
+    struct SwitchChoice {
+        std::string id;
+        std::string label;
+    };
+    std::vector<SwitchChoice> m_choices;
+    std::string m_currentSwitch;
+    bool m_editable = false;
     Card* m_repeatCard;
     SwitchRow* m_repeat;
     SliderRow* m_delay;

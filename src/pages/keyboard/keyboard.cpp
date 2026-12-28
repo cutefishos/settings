@@ -12,6 +12,7 @@
 #include <unicode/ucol.h>
 
 #include "base/file.h"
+#include "base/strings.h"
 
 namespace settings {
 
@@ -125,6 +126,11 @@ const std::vector<KeyboardLayout>& keyboardLayouts()
 Keyboard::Keyboard()
     : m_service("org.cutefish.Keyboard1")
 {
+    m_reloaded = m_service.changed.connect([this] {
+        if (!isAvailable() || (m_pending && m_service.stringValue("layout") == m_pending->layouts
+                               && m_service.stringValue("layoutSwitch") == m_pending->shortcut))
+            m_pending.reset();
+    });
 }
 
 bool Keyboard::repeatEnabled() const
@@ -159,26 +165,68 @@ void Keyboard::setRepeatInterval(int milliseconds)
 
 std::string Keyboard::layout() const
 {
-    return m_service.stringValue("layout");
+    return m_pending ? m_pending->layouts : m_service.stringValue("layout");
 }
 
-std::string Keyboard::layoutName() const
+std::vector<std::string> Keyboard::layouts() const
 {
-    const std::string id = layout();
-    for (const KeyboardLayout& entry : keyboardLayouts()) {
+    return cutefish::base::strings::split(layout(), ',', cutefish::base::strings::SplitBehavior::SkipEmptyParts);
+}
+
+std::string Keyboard::layoutName(const std::string& id)
+{
+    for (const auto& entry : keyboardLayouts()) {
         if (entry.id == id)
             return entry.name;
     }
     return id;
 }
 
-void Keyboard::selectLayout(const std::string& id)
+bool Keyboard::supportsLayouts() const
 {
-    m_service.callWithReply("setLayout", [this, id](const cutefish::base::dbus::Reply& reply) {
-        if (!reply.isError() && !reply.value<bool>().value_or(false))
-            fprintf(stderr, "Cannot select keyboard layout %s\n", id.c_str());
+    return m_service.stringValue("layoutSwitch", "unavailable") != "unavailable";
+}
+
+std::string Keyboard::layoutSwitch() const
+{
+    return m_pending ? m_pending->shortcut : m_service.stringValue("layoutSwitch");
+}
+
+void Keyboard::toggleLayout(const std::string& id)
+{
+    auto ids = layouts();
+    const auto found = std::find(ids.begin(), ids.end(), id);
+    if (found != ids.end()) {
+        if (ids.size() <= 1)
+            return;
+        ids.erase(found);
+    } else {
+        if (ids.size() >= maxLayouts)
+            return;
+        ids.push_back(id);
+    }
+    applyLayouts(ids, layoutSwitch());
+}
+
+void Keyboard::setLayoutSwitch(const std::string& shortcut)
+{
+    applyLayouts(layouts(), shortcut);
+}
+
+void Keyboard::applyLayouts(const std::vector<std::string>& ids, const std::string& shortcut)
+{
+    if (!supportsLayouts())
+        return;
+    // A second click can arrive before GetAll has returned the first change.
+    m_pending = Selection{cutefish::base::strings::join(ids, ","), shortcut};
+    m_service.callWithReply("setLayouts", [this, revision = ++m_revision](const cutefish::base::dbus::Reply& reply) {
+        if (revision != m_revision)
+            return;
+        m_layoutError = reply.isError() || !reply.value<bool>().value_or(false);
+        if (m_layoutError)
+            m_pending.reset();
         m_service.changed.emit();
-    }, id);
+    }, m_pending->layouts, shortcut);
 }
 
 std::string Keyboard::shortcutConvention() const
