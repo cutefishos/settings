@@ -219,6 +219,7 @@ public:
         m_error->setWrap(true);
         m_error->setLayoutHints({.fillWidth = true});
 
+        buildDeskMode();
         buildNightLight();
 
         m_brightnessTimer.setSingleShot(true);
@@ -321,6 +322,25 @@ private:
             if (index >= 0 && index < int(m_sourceIndices.size()))
                 outputs().setReplicationSourceIndex(currentRow(), m_sourceIndices[index]);
         };
+    }
+
+    void buildDeskMode()
+    {
+        auto* card = content()->addChild<Card>(Card::Style::List);
+        auto* row = card->addChild<SwitchRow>(tr("Independent workspaces on each display"));
+        row->setName("display:independentWorkspaces");
+        const auto mode = m_desks.call("Independent").value<bool>();
+        card->setVisible(mode.has_value());
+        row->setChecked(mode.value_or(false));
+        row->onToggled = [this, row](bool checked) {
+            const auto applied = m_desks.call("SetIndependent", checked).value<bool>();
+            row->setChecked(applied.value_or(!checked));
+        };
+        m_deskModeChanged = m_desks.onSignal("IndependentChanged", [row](const base::dbus::Message& message) {
+            bool enabled = false;
+            if (message.read(enabled))
+                row->setChecked(enabled);
+        });
     }
 
     void buildNightLight()
@@ -561,6 +581,9 @@ private:
         m_to->setMinutes(m_nightLight.customEnd());
     }
 
+    base::dbus::Proxy m_desks {base::dbus::Connection::session(), "org.cutefish.Desks1",
+                              "/org/cutefish/Desks1", "org.cutefish.Desks1"};
+    base::dbus::Match m_deskModeChanged;
     Screen m_screen;
     NightLight m_nightLight;
     Brightness m_brightness;
