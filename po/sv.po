@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-12-20 23:05+0800\n"
+"POT-Creation-Date: 2026-12-28 02:04+0800\n"
 "PO-Revision-Date: 2026-12-03 21:16+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -164,7 +164,7 @@ msgstr "Ta bort användaren ”{name}”? Dess hemkatalog och allt innehåll rad
 
 #: src/pages/accounts/accountspage.cpp src/pages/accounts/picturedialog.cpp
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
-#: src/pages/fingerprint/enrolldialog.cpp
+#: src/pages/display/displaymap.cpp src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
 #: src/pages/language/pickerdialog.cpp
 #: src/pages/network/common/detailsdialog.cpp
@@ -219,7 +219,7 @@ msgid "Change password…"
 msgstr "Ändra lösenord…"
 
 #: src/pages/accounts/userdetailsdialog.cpp
-#: src/pages/bluetooth/bluetoothdialogs.cpp
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/display/displaymap.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/network/common/detailsdialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
@@ -791,6 +791,18 @@ msgstr "Terminal"
 msgid "None"
 msgstr "Inget"
 
+#: src/pages/display/displaymap.cpp src/pages/display/displaypage.cpp
+msgid "Screen"
+msgstr "Skärm"
+
+#: src/pages/display/displaymap.cpp
+msgid "Arrange Displays"
+msgstr "Ordna bildskärmar"
+
+#: src/pages/display/displaymap.cpp
+msgid "Drag the displays to match their positions on your desk."
+msgstr "Dra bildskärmarna så att de motsvarar placeringen på skrivbordet."
+
 #: src/pages/display/displaypage.cpp
 #, python-brace-format
 msgid "{item} (Recommended)"
@@ -799,6 +811,10 @@ msgstr "{item} (rekommenderas)"
 #: src/pages/display/displaypage.cpp src/window/pagelist.cpp
 msgid "Display"
 msgstr "Skärm"
+
+#: src/pages/display/displaypage.cpp
+msgid "Arrange…"
+msgstr "Ordna…"
 
 #: src/pages/display/displaypage.cpp
 msgid "Brightness"
@@ -836,10 +852,6 @@ msgstr "Primär"
 #: src/pages/display/displaypage.cpp src/pages/power/powerpage.cpp
 msgid "Mode"
 msgstr "Läge"
-
-#: src/pages/display/displaypage.cpp
-msgid "Position"
-msgstr "Position"
 
 #: src/pages/display/displaypage.cpp
 msgid "Night Light"
@@ -890,8 +902,14 @@ msgid "To"
 msgstr "Till"
 
 #: src/pages/display/displaypage.cpp
-msgid "Screen"
-msgstr "Skärm"
+#, python-brace-format
+msgid "{name} (Off)"
+msgstr "{name} (av)"
+
+#: src/pages/display/displaypage.cpp
+#, python-brace-format
+msgid "{name} (Mirroring)"
+msgstr "{name} (spegling)"
 
 #: src/pages/display/displaypage.cpp
 msgid "Display configuration is unavailable in this session."

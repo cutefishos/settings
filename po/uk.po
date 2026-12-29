@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-12-20 23:05+0800\n"
+"POT-Creation-Date: 2026-12-28 02:04+0800\n"
 "PO-Revision-Date: 2026-11-29 12:00+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -163,7 +163,7 @@ msgstr "Видалити користувача «{name}»? Його домаш�
 
 #: src/pages/accounts/accountspage.cpp src/pages/accounts/picturedialog.cpp
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
-#: src/pages/fingerprint/enrolldialog.cpp
+#: src/pages/display/displaymap.cpp src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
 #: src/pages/language/pickerdialog.cpp
 #: src/pages/network/common/detailsdialog.cpp
@@ -218,7 +218,7 @@ msgid "Change password…"
 msgstr "Змінити пароль…"
 
 #: src/pages/accounts/userdetailsdialog.cpp
-#: src/pages/bluetooth/bluetoothdialogs.cpp
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/display/displaymap.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/network/common/detailsdialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
@@ -794,6 +794,18 @@ msgstr "Термінал"
 msgid "None"
 msgstr "Немає"
 
+#: src/pages/display/displaymap.cpp src/pages/display/displaypage.cpp
+msgid "Screen"
+msgstr "Екран"
+
+#: src/pages/display/displaymap.cpp
+msgid "Arrange Displays"
+msgstr "Розташування екранів"
+
+#: src/pages/display/displaymap.cpp
+msgid "Drag the displays to match their positions on your desk."
+msgstr "Перетягніть екрани відповідно до їхнього розташування на столі."
+
 #: src/pages/display/displaypage.cpp
 #, python-brace-format
 msgid "{item} (Recommended)"
@@ -802,6 +814,10 @@ msgstr "{item} (рекомендовано)"
 #: src/pages/display/displaypage.cpp src/window/pagelist.cpp
 msgid "Display"
 msgstr "Дисплей"
+
+#: src/pages/display/displaypage.cpp
+msgid "Arrange…"
+msgstr "Розмістити…"
 
 #: src/pages/display/displaypage.cpp
 msgid "Brightness"
@@ -839,10 +855,6 @@ msgstr "Основний"
 #: src/pages/display/displaypage.cpp src/pages/power/powerpage.cpp
 msgid "Mode"
 msgstr "Режим"
-
-#: src/pages/display/displaypage.cpp
-msgid "Position"
-msgstr "Розташування"
 
 #: src/pages/display/displaypage.cpp
 msgid "Night Light"
@@ -893,8 +905,14 @@ msgid "To"
 msgstr "До"
 
 #: src/pages/display/displaypage.cpp
-msgid "Screen"
-msgstr "Екран"
+#, python-brace-format
+msgid "{name} (Off)"
+msgstr "{name} (вимкнено)"
+
+#: src/pages/display/displaypage.cpp
+#, python-brace-format
+msgid "{name} (Mirroring)"
+msgstr "{name} (дублювання)"
 
 #: src/pages/display/displaypage.cpp
 msgid "Display configuration is unavailable in this session."

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-12-20 23:05+0800\n"
+"POT-Creation-Date: 2026-12-28 02:04+0800\n"
 "PO-Revision-Date: 2026-11-13 16:33+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -163,7 +163,7 @@ msgstr "要刪除用戶「{name}」嗎？其主目錄及其中的內容將被永
 
 #: src/pages/accounts/accountspage.cpp src/pages/accounts/picturedialog.cpp
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
-#: src/pages/fingerprint/enrolldialog.cpp
+#: src/pages/display/displaymap.cpp src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
 #: src/pages/language/pickerdialog.cpp
 #: src/pages/network/common/detailsdialog.cpp
@@ -218,7 +218,7 @@ msgid "Change password…"
 msgstr "更改密碼…"
 
 #: src/pages/accounts/userdetailsdialog.cpp
-#: src/pages/bluetooth/bluetoothdialogs.cpp
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/display/displaymap.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/network/common/detailsdialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
@@ -786,6 +786,18 @@ msgstr "終端機"
 msgid "None"
 msgstr "無"
 
+#: src/pages/display/displaymap.cpp src/pages/display/displaypage.cpp
+msgid "Screen"
+msgstr "螢幕"
+
+#: src/pages/display/displaymap.cpp
+msgid "Arrange Displays"
+msgstr "排列顯示器"
+
+#: src/pages/display/displaymap.cpp
+msgid "Drag the displays to match their positions on your desk."
+msgstr "拖移顯示器，讓排列方式與桌面上的實際位置相符。"
+
 #: src/pages/display/displaypage.cpp
 #, python-brace-format
 msgid "{item} (Recommended)"
@@ -794,6 +806,10 @@ msgstr "{item}（建議）"
 #: src/pages/display/displaypage.cpp src/window/pagelist.cpp
 msgid "Display"
 msgstr "顯示器"
+
+#: src/pages/display/displaypage.cpp
+msgid "Arrange…"
+msgstr "排列…"
 
 #: src/pages/display/displaypage.cpp
 msgid "Brightness"
@@ -831,10 +847,6 @@ msgstr "主要"
 #: src/pages/display/displaypage.cpp src/pages/power/powerpage.cpp
 msgid "Mode"
 msgstr "模式"
-
-#: src/pages/display/displaypage.cpp
-msgid "Position"
-msgstr "位置"
 
 #: src/pages/display/displaypage.cpp
 msgid "Night Light"
@@ -885,8 +897,14 @@ msgid "To"
 msgstr "至"
 
 #: src/pages/display/displaypage.cpp
-msgid "Screen"
-msgstr "螢幕"
+#, python-brace-format
+msgid "{name} (Off)"
+msgstr "{name}（已關閉）"
+
+#: src/pages/display/displaypage.cpp
+#, python-brace-format
+msgid "{name} (Mirroring)"
+msgstr "{name}（鏡像輸出）"
 
 #: src/pages/display/displaypage.cpp
 msgid "Display configuration is unavailable in this session."

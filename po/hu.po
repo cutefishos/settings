@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-settings\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-12-20 23:05+0800\n"
+"POT-Creation-Date: 2026-12-28 02:04+0800\n"
 "PO-Revision-Date: 2026-12-05 09:13+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -163,7 +163,7 @@ msgstr "Törli a(z) „{name}” felhasználót? A saját könyvtára és annak 
 
 #: src/pages/accounts/accountspage.cpp src/pages/accounts/picturedialog.cpp
 #: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
-#: src/pages/fingerprint/enrolldialog.cpp
+#: src/pages/display/displaymap.cpp src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/fingerprint/fingerprintpage.cpp
 #: src/pages/language/pickerdialog.cpp
 #: src/pages/network/common/detailsdialog.cpp
@@ -218,7 +218,7 @@ msgid "Change password…"
 msgstr "Jelszó módosítása…"
 
 #: src/pages/accounts/userdetailsdialog.cpp
-#: src/pages/bluetooth/bluetoothdialogs.cpp
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/display/displaymap.cpp
 #: src/pages/fingerprint/enrolldialog.cpp
 #: src/pages/network/common/detailsdialog.cpp
 #: src/pages/shortcuts/shortcuteditdialog.cpp
@@ -790,6 +790,18 @@ msgstr "Terminál"
 msgid "None"
 msgstr "Nincs"
 
+#: src/pages/display/displaymap.cpp src/pages/display/displaypage.cpp
+msgid "Screen"
+msgstr "Képernyő"
+
+#: src/pages/display/displaymap.cpp
+msgid "Arrange Displays"
+msgstr "Kijelzők elrendezése"
+
+#: src/pages/display/displaymap.cpp
+msgid "Drag the displays to match their positions on your desk."
+msgstr "Húzza a kijelzőket az asztalon elfoglalt helyükre."
+
 #: src/pages/display/displaypage.cpp
 #, python-brace-format
 msgid "{item} (Recommended)"
@@ -798,6 +810,10 @@ msgstr "{item} (Ajánlott)"
 #: src/pages/display/displaypage.cpp src/window/pagelist.cpp
 msgid "Display"
 msgstr "Kijelző"
+
+#: src/pages/display/displaypage.cpp
+msgid "Arrange…"
+msgstr "Elrendezés…"
 
 #: src/pages/display/displaypage.cpp
 msgid "Brightness"
@@ -835,10 +851,6 @@ msgstr "Elsődleges"
 #: src/pages/display/displaypage.cpp src/pages/power/powerpage.cpp
 msgid "Mode"
 msgstr "Mód"
-
-#: src/pages/display/displaypage.cpp
-msgid "Position"
-msgstr "Pozíció"
 
 #: src/pages/display/displaypage.cpp
 msgid "Night Light"
@@ -889,8 +901,14 @@ msgid "To"
 msgstr "Vége"
 
 #: src/pages/display/displaypage.cpp
-msgid "Screen"
-msgstr "Képernyő"
+#, python-brace-format
+msgid "{name} (Off)"
+msgstr "{name} (kikapcsolva)"
+
+#: src/pages/display/displaypage.cpp
+#, python-brace-format
+msgid "{name} (Mirroring)"
+msgstr "{name} (tükrözés)"
 
 #: src/pages/display/displaypage.cpp
 msgid "Display configuration is unavailable in this session."
