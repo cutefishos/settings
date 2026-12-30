@@ -5,13 +5,19 @@
 #include <array>
 #include <cmath>
 #include <functional>
+#include <string>
+#include <vector>
 
+#include "base/dbus.h"
 #include "base/i18n.h"
+#include "base/paths.h"
+#include "base/settings.h"
 #include "cutefish/appearance/appearance.h"
 #include "ui/icon.h"
 #include "ui/layout.h"
 #include "ui/cell_layout.h"
 #include "ui/painter.h"
+#include "ui/segmented_control.h"
 #include "ui/theme.h"
 #include "widgets/card.h"
 #include "widgets/imageselectionitem.h"
@@ -20,6 +26,7 @@
 #include "widgets/picture.h"
 #include "widgets/rowicon.h"
 #include "widgets/sections.h"
+#include "widgets/sliderrow.h"
 #include "window/page.h"
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
@@ -165,6 +172,95 @@ private:
     bool m_pressed = false;
 };
 
+class GlassOptionRow : public ListRow
+{
+public:
+    GlassOptionRow(std::string text, std::vector<std::string> items)
+        : ListRow(std::move(text))
+    {
+        setInteractive(false);
+        setMinimumRowHeight(44);
+        m_control = addChild<SegmentedControl>(std::move(items));
+        m_control->setContentHeight(32);
+    }
+
+    SegmentedControl* control() const { return m_control; }
+
+    double heightForWidth(double width) const override
+    {
+        const double content = contentWidth(width);
+        return labelRowHeight(std::max(0.0, content - inlineWidth(content) - metrics::rowSpacing), 44);
+    }
+
+protected:
+    void layout() override
+    {
+        const double content = contentWidth(geometry().width);
+        const double width = inlineWidth(content);
+        LayoutHints hints = label()->layoutHints();
+        hints.margins.right = width + metrics::rowSpacing;
+        if (!(hints.margins == label()->layoutHints().margins))
+            label()->setLayoutHints(hints);
+        ListRow::layout();
+        const double height = m_control->sizeHint().height;
+        const double row = rowHeight();
+        m_control->setGeometry({metrics::cardHorizontalPadding + content - width,
+                                std::round((row - height) / 2), width, height});
+    }
+
+private:
+    static double contentWidth(double width) { return std::max(0.0, width - 2 * metrics::cardHorizontalPadding); }
+    double inlineWidth(double content) const
+    {
+        return std::max(m_control->sizeHint().width, std::min(220.0, std::round(content * 0.45)));
+    }
+    double labelRowHeight(double labelWidth, double minimum) const
+    {
+        return std::max(minimum, label()->heightForWidth(std::max(0.0, labelWidth)) + metrics::cardVerticalPadding);
+    }
+
+    SegmentedControl* m_control;
+};
+
+class GlassSettings
+{
+public:
+    GlassSettings()
+        : m_menuBar(cutefish::base::dbus::Connection::session(), "org.cutefish.MenuBar", "/MenuBar",
+                    "org.cutefish.MenuBar")
+    {
+        const cutefish::base::Settings shell(cutefish::base::paths::cutefishConfig("shell"));
+        const std::string style = shell.stringValue("Glass/Style", "native");
+        m_macos = style == "macos" || style == "unified";
+        const double blur = shell.doubleValue("Glass/Blur", 0.5);
+        m_blur = std::clamp(std::isfinite(blur) ? blur : 0.5, 0.0, 1.0);
+    }
+
+    bool isMacOS() const { return m_macos; }
+    void setMacOS(bool macos)
+    {
+        if (m_macos == macos)
+            return;
+        m_macos = macos;
+        m_menuBar.send("setGlassStyle", std::string(macos ? "macos" : "native"));
+    }
+
+    double blur() const { return m_blur; }
+    void setBlur(double blur)
+    {
+        const double clamped = std::clamp(std::isfinite(blur) ? blur : 0.5, 0.0, 1.0);
+        if (clamped == m_blur)
+            return;
+        m_blur = clamped;
+        m_menuBar.send("setGlassBlur", clamped);
+    }
+
+private:
+    cutefish::base::dbus::Proxy m_menuBar;
+    bool m_macos = false;
+    double m_blur = 0.5;
+};
+
 class AppearancePage : public Page
 {
 public:
@@ -206,6 +302,26 @@ public:
         m_reduceTransparency->onToggled = [this](bool checked) { m_appearance.setReduceTransparency(checked); };
         m_coloredWindowControls = transparency->addChild<SwitchRow>(tr("Colored Window Buttons"));
         m_coloredWindowControls->onToggled = [this](bool checked) { m_appearance.setColoredWindowControls(checked); };
+
+        Section* glassSection = content()->addChild<Section>(tr("Glass"));
+        Card* glassCard = glassSection->addChild<Card>(Card::Style::List);
+        m_glassOption = glassCard->addChild<GlassOptionRow>(
+                tr("Glass option"), std::vector<std::string>{tr("Cutefish"), tr("macOS")});
+        m_glassOption->control()->setName("appearance:glassStyle");
+        m_glassOption->control()->setCurrentIndex(m_glass.isMacOS() ? 1 : 0);
+        m_glassOption->control()->onCurrentChanged = [this](int index) {
+            m_glass.setMacOS(index == 1);
+            updateGlassControls();
+        };
+        m_glassBlur = glassCard->addChild<SliderRow>(tr("Glass blur"));
+        m_glassBlur->setName("appearance:glassBlur");
+        m_glassBlur->setCaptions(tr("More clear"), tr("More tinted"));
+        m_glassBlur->setRange(0, 1);
+        m_glassBlur->setValue(m_glass.blur());
+        m_glassBlur->onMoved = [this](double value) {
+            m_glass.setBlur(value);
+            m_glassBlur->setValue(m_glass.blur());
+        };
 
         Card* links = content()->addChild<Card>(Card::Style::List);
         const std::array<std::tuple<const char*, const char*, Color, const char*>, 3> pages = {
@@ -251,9 +367,20 @@ private:
             m_swatches[i]->setChecked(theme.highlight == kAccentColors[i]);
         m_reduceTransparency->setChecked(m_appearance.reduceTransparency());
         m_coloredWindowControls->setChecked(m_appearance.coloredWindowControls());
+        updateGlassControls();
+    }
+
+    void updateGlassControls()
+    {
+        const bool allowed = !m_appearance.reduceTransparency();
+        m_glassOption->setEnabled(allowed);
+        m_glassOption->control()->setCurrentIndex(m_glass.isMacOS() ? 1 : 0);
+        m_glassBlur->setEnabled(allowed && m_glass.isMacOS());
+        m_glassBlur->setValue(m_glass.blur());
     }
 
     Appearance m_appearance;
+    GlassSettings m_glass;
     cutefish::base::Subscription m_subscription;
     ImageSelectionItem* m_light;
     ImageSelectionItem* m_dark;
@@ -261,6 +388,8 @@ private:
     std::vector<AccentSwatch*> m_swatches;
     SwitchRow* m_reduceTransparency;
     SwitchRow* m_coloredWindowControls;
+    GlassOptionRow* m_glassOption;
+    SliderRow* m_glassBlur;
 };
 
 } // namespace
