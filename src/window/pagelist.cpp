@@ -48,7 +48,7 @@ static std::vector<PageInfo> makePages()
          .keywords = trNoop("monitor, screen, resolution, refresh rate, scaling, brightness, rotation")});
     add({.id = "menubar", .name = "menubar", .title = trNoop("Menu Bar"), .icon = "menubar.svg",
          .iconColor = Color::rgb(0x999999), .group = 2,
-         .keywords = trNoop("top bar, controls, Wi-Fi, Bluetooth, battery, sound, volume")});
+         .keywords = trNoop("top bar, control center, controls, Wi-Fi, Bluetooth, battery, sound, volume, macOS, Cutefish")});
     add({.id = "background", .name = "background", .title = trNoop("Wallpaper"), .icon = "wallpaper.svg",
          .iconColor = Color::rgb(0x34B4A7), .group = 2,
          .keywords = trNoop("background, desktop picture, image")});

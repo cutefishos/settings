@@ -53,6 +53,9 @@ public:
         m_bluetooth = shell.boolValue("MenuBar/ShowBluetooth", false);
         m_background = shell.boolValue("MenuBar/ShowBackground", false);
         m_desktopGradient = shell.boolValue("MenuBar/DesktopGradient", false);
+        const std::string controlCenterStyle = shell.stringValue("ControlCenter/Style", "macos");
+        m_cutefishControlCenter =
+                controlCenterStyle == "cutefish" || controlCenterStyle == "stock" || controlCenterStyle == "grouped";
     }
 
     bool isControlShown(const std::string& control) const
@@ -99,6 +102,15 @@ public:
         m_desktopGradient = enabled;
     }
 
+    bool isCutefishControlCenter() const { return m_cutefishControlCenter; }
+    void setCutefishControlCenter(bool cutefish)
+    {
+        if (m_cutefishControlCenter == cutefish)
+            return;
+        m_menuBar.send("setControlCenterStyle", std::string(cutefish ? "cutefish" : "macos"));
+        m_cutefishControlCenter = cutefish;
+    }
+
 private:
     dbus::Proxy m_menuBar;
     bool m_wifi = true;
@@ -107,6 +119,7 @@ private:
     bool m_bluetooth = false;
     bool m_background = false;
     bool m_desktopGradient = false;
+    bool m_cutefishControlCenter = false;
 };
 
 // A check box, the control's tile and its name; a click anywhere on the row
@@ -156,11 +169,31 @@ public:
     explicit MenuBarPage(SettingsWindow& window)
         : Page(window, tr("Menu Bar"))
     {
+        const SizeF preview{108, 76};
+        Section* controlCenterSection = content()->addChild<Section>(tr("Control Center"));
+        Card* controlCenterCard = controlCenterSection->addChild<Card>();
+        RowLayout* controlCenterTiles = controlCenterCard->addChild<RowLayout>();
+        controlCenterTiles->setSpacing(metrics::tileSpacing);
+        m_macOSControlCenter = controlCenterTiles->addChild<ImageSelectionItem>(
+                dataPath("images/controlcenter_macos.svg"), tr("macOS"), preview);
+        m_macOSControlCenter->setName("menubar:controlCenterMacOS");
+        m_macOSControlCenter->onClicked = [this] {
+            m_settings.setCutefishControlCenter(false);
+            updateControlCenterModes();
+        };
+        m_cutefishControlCenter = controlCenterTiles->addChild<ImageSelectionItem>(
+                dataPath("images/controlcenter_cutefish.svg"), tr("Cutefish"), preview);
+        m_cutefishControlCenter->setName("menubar:controlCenterCutefish");
+        m_cutefishControlCenter->onClicked = [this] {
+            m_settings.setCutefishControlCenter(true);
+            updateControlCenterModes();
+        };
+        updateControlCenterModes();
+
         Section* gradientSection = content()->addChild<Section>(tr("Desktop Gradient"));
         Card* gradientCard = gradientSection->addChild<Card>();
         m_gradientTiles = gradientCard->addChild<RowLayout>();
         m_gradientTiles->setSpacing(metrics::tileSpacing);
-        const SizeF preview{108, 76};
         m_standardMode = m_gradientTiles->addChild<ImageSelectionItem>(
                 dataPath("images/menubar_standard.svg"), tr("Off"), preview);
         m_standardMode->setName("menubar:gradientOff");
@@ -211,6 +244,13 @@ private:
         m_watches.push_back(page->watchAvailability(window, [row](bool available) { row->setEnabled(available); }));
     }
 
+    void updateControlCenterModes()
+    {
+        const bool cutefish = m_settings.isCutefishControlCenter();
+        m_macOSControlCenter->setChecked(!cutefish);
+        m_cutefishControlCenter->setChecked(cutefish);
+    }
+
     void updateGradientModes()
     {
         const bool enabled = m_settings.isDesktopGradient();
@@ -220,6 +260,8 @@ private:
     }
 
     MenuBarSettings m_settings;
+    ImageSelectionItem* m_macOSControlCenter = nullptr;
+    ImageSelectionItem* m_cutefishControlCenter = nullptr;
     RowLayout* m_gradientTiles = nullptr;
     ImageSelectionItem* m_standardMode = nullptr;
     ImageSelectionItem* m_gradientMode = nullptr;
