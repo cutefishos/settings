@@ -98,3 +98,66 @@ TEST(MenuBarPage, TheBackgroundSwitchTellsTheMenuBar)
     std::lock_guard guard(mutex);
     EXPECT_EQ(calls.size(), 1u);
 }
+
+TEST(MenuBarPage, TheGradientModesTellTheMenuBar)
+{
+    if (!settings::testing::hasSessionBus())
+        GTEST_SKIP() << "no session bus";
+    std::mutex mutex;
+    std::vector<bool> calls;
+    ServiceThread service("org.cutefish.MenuBar", [&](dbus::Connection& bus) {
+        auto object = std::make_shared<dbus::Object>(&bus, "/MenuBar", "org.cutefish.MenuBar");
+        object->addMethod("setDesktopGradient", [&](bool enabled) {
+            std::lock_guard guard(mutex);
+            calls.push_back(enabled);
+        });
+        object->publish();
+        return object;
+    });
+    ASSERT_TRUE(service.start());
+
+    Scenario scenario("menubar");
+    TestDriver& driver = scenario.driver;
+    ASSERT_TRUE(driver.shows("menubar:gradientOff"));
+    ASSERT_TRUE(driver.shows("menubar:gradientOn"));
+    driver.click("menubar:gradientOn");
+    ASSERT_TRUE(TestDriver::waitFor([&] {
+        std::lock_guard guard(mutex);
+        return !calls.empty();
+    }));
+    std::lock_guard guard(mutex);
+    ASSERT_EQ(calls.size(), 1u);
+    EXPECT_TRUE(calls[0]);
+}
+
+TEST(MenuBarPage, TheControlCenterModesTellTheMenuBar)
+{
+    if (!settings::testing::hasSessionBus())
+        GTEST_SKIP() << "no session bus";
+    std::mutex mutex;
+    std::vector<std::string> calls;
+    ServiceThread service("org.cutefish.MenuBar", [&](dbus::Connection& bus) {
+        auto object = std::make_shared<dbus::Object>(&bus, "/MenuBar", "org.cutefish.MenuBar");
+        object->addMethod("setControlCenterStyle", [&](const std::string& style) {
+            std::lock_guard guard(mutex);
+            calls.push_back(style);
+        });
+        object->publish();
+        return object;
+    });
+    ASSERT_TRUE(service.start());
+
+    Scenario scenario("menubar");
+    TestDriver& driver = scenario.driver;
+    ASSERT_TRUE(driver.shows("menubar:controlCenterMacOS"));
+    ASSERT_TRUE(driver.shows("menubar:controlCenterCutefish"));
+    driver.click("menubar:controlCenterCutefish");
+    driver.click("menubar:controlCenterMacOS");
+    ASSERT_TRUE(TestDriver::waitFor([&] {
+        std::lock_guard guard(mutex);
+        return calls.size() == 2u;
+    }));
+    std::lock_guard guard(mutex);
+    EXPECT_EQ(calls[0], "cutefish");
+    EXPECT_EQ(calls[1], "macos");
+}

@@ -11,9 +11,13 @@
 #include "base/settings.h"
 #include "ui/check_box.h"
 #include "ui/layout.h"
+#include "ui/cell_layout.h"
 #include "ui/switch.h"
 #include "widgets/card.h"
+#include "widgets/imageselectionitem.h"
 #include "widgets/listrow.h"
+#include "widgets/metrics.h"
+#include "widgets/picture.h"
 #include "widgets/rowicon.h"
 #include "widgets/sections.h"
 #include "window/page.h"
@@ -48,6 +52,10 @@ public:
         m_sound = shell.boolValue("MenuBar/ShowSound", true);
         m_bluetooth = shell.boolValue("MenuBar/ShowBluetooth", false);
         m_background = shell.boolValue("MenuBar/ShowBackground", false);
+        m_desktopGradient = shell.boolValue("MenuBar/DesktopGradient", false);
+        const std::string controlCenterStyle = shell.stringValue("ControlCenter/Style", "macos");
+        m_cutefishControlCenter =
+                controlCenterStyle == "cutefish" || controlCenterStyle == "stock" || controlCenterStyle == "grouped";
     }
 
     bool isControlShown(const std::string& control) const
@@ -85,6 +93,24 @@ public:
         m_background = shown;
     }
 
+    bool isDesktopGradient() const { return m_desktopGradient; }
+    void setDesktopGradient(bool enabled)
+    {
+        if (m_desktopGradient == enabled)
+            return;
+        m_menuBar.send("setDesktopGradient", enabled);
+        m_desktopGradient = enabled;
+    }
+
+    bool isCutefishControlCenter() const { return m_cutefishControlCenter; }
+    void setCutefishControlCenter(bool cutefish)
+    {
+        if (m_cutefishControlCenter == cutefish)
+            return;
+        m_menuBar.send("setControlCenterStyle", std::string(cutefish ? "cutefish" : "macos"));
+        m_cutefishControlCenter = cutefish;
+    }
+
 private:
     dbus::Proxy m_menuBar;
     bool m_wifi = true;
@@ -92,6 +118,8 @@ private:
     bool m_sound = true;
     bool m_bluetooth = false;
     bool m_background = false;
+    bool m_desktopGradient = false;
+    bool m_cutefishControlCenter = false;
 };
 
 // A check box, the control's tile and its name; a click anywhere on the row
@@ -141,12 +169,56 @@ public:
     explicit MenuBarPage(SettingsWindow& window)
         : Page(window, tr("Menu Bar"))
     {
+        const SizeF preview{108, 76};
+        Section* controlCenterSection = content()->addChild<Section>(tr("Control Center"));
+        Card* controlCenterCard = controlCenterSection->addChild<Card>();
+        RowLayout* controlCenterTiles = controlCenterCard->addChild<RowLayout>();
+        controlCenterTiles->setSpacing(metrics::tileSpacing);
+        m_macOSControlCenter = controlCenterTiles->addChild<ImageSelectionItem>(
+                dataPath("images/controlcenter_macos.svg"), tr("macOS"), preview);
+        m_macOSControlCenter->setName("menubar:controlCenterMacOS");
+        m_macOSControlCenter->onClicked = [this] {
+            m_settings.setCutefishControlCenter(false);
+            updateControlCenterModes();
+        };
+        m_cutefishControlCenter = controlCenterTiles->addChild<ImageSelectionItem>(
+                dataPath("images/controlcenter_cutefish.svg"), tr("Cutefish"), preview);
+        m_cutefishControlCenter->setName("menubar:controlCenterCutefish");
+        m_cutefishControlCenter->onClicked = [this] {
+            m_settings.setCutefishControlCenter(true);
+            updateControlCenterModes();
+        };
+        updateControlCenterModes();
+
+        Section* gradientSection = content()->addChild<Section>(tr("Desktop Gradient"));
+        Card* gradientCard = gradientSection->addChild<Card>();
+        m_gradientTiles = gradientCard->addChild<RowLayout>();
+        m_gradientTiles->setSpacing(metrics::tileSpacing);
+        m_standardMode = m_gradientTiles->addChild<ImageSelectionItem>(
+                dataPath("images/menubar_standard.svg"), tr("Off"), preview);
+        m_standardMode->setName("menubar:gradientOff");
+        m_standardMode->onClicked = [this] {
+            m_settings.setDesktopGradient(false);
+            updateGradientModes();
+        };
+        m_gradientMode = m_gradientTiles->addChild<ImageSelectionItem>(
+                dataPath("images/menubar_gradient.svg"), tr("Dark Gradient"), preview);
+        m_gradientMode->setName("menubar:gradientOn");
+        m_gradientMode->onClicked = [this] {
+            m_settings.setDesktopGradient(true);
+            updateGradientModes();
+        };
+
         Card* appearance = content()->addChild<Card>(Card::Style::List);
         SwitchRow* background = appearance->addChild<SwitchRow>(tr("Show menu bar background"));
         background->setName("menubar:background");
         background->control()->setName("menubar:backgroundSwitch");
         background->setChecked(m_settings.isBackgroundShown());
-        background->onToggled = [this](bool checked) { m_settings.setBackgroundShown(checked); };
+        background->onToggled = [this](bool checked) {
+            m_settings.setBackgroundShown(checked);
+            updateGradientModes();
+        };
+        updateGradientModes();
 
         Section* controls = content()->addChild<Section>(tr("Menu Bar Controls"));
         Card* list = controls->addChild<Card>(Card::Style::List);
@@ -172,7 +244,27 @@ private:
         m_watches.push_back(page->watchAvailability(window, [row](bool available) { row->setEnabled(available); }));
     }
 
+    void updateControlCenterModes()
+    {
+        const bool cutefish = m_settings.isCutefishControlCenter();
+        m_macOSControlCenter->setChecked(!cutefish);
+        m_cutefishControlCenter->setChecked(cutefish);
+    }
+
+    void updateGradientModes()
+    {
+        const bool enabled = m_settings.isDesktopGradient();
+        m_standardMode->setChecked(!enabled);
+        m_gradientMode->setChecked(enabled);
+        m_gradientTiles->setEnabled(!m_settings.isBackgroundShown());
+    }
+
     MenuBarSettings m_settings;
+    ImageSelectionItem* m_macOSControlCenter = nullptr;
+    ImageSelectionItem* m_cutefishControlCenter = nullptr;
+    RowLayout* m_gradientTiles = nullptr;
+    ImageSelectionItem* m_standardMode = nullptr;
+    ImageSelectionItem* m_gradientMode = nullptr;
     std::vector<std::unique_ptr<AvailabilityWatch>> m_watches;
 };
 

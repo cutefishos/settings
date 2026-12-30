@@ -44,11 +44,15 @@ public:
     {
         const Settings shell(paths::cutefishConfig("shell"));
         m_iconSize = int(shell.intValue("Dock/IconSize"));
+        m_iconGap = shell.contains("Dock/IconGap") && shell.intValue("Dock/IconGap", -1) >= 0
+                ? int(std::clamp<int64_t>(shell.intValue("Dock/IconGap", 16), 0, 48))
+                : int(std::lround(16.0 * std::max(1, m_iconSize) / 54.0));
         m_direction = int(shell.intValue("Dock/Direction"));
         m_visibility = int(shell.intValue("Dock/Visibility"));
         m_style = shell.intValue("Dock/Style", 0) == 1 ? 1 : 0;
         m_glassTint = std::clamp(shell.doubleValue("Dock/GlassTint", 0.5), 0.0, 1.0);
         m_minimizedArea = shell.boolValue("Dock/MinimizedArea", true);
+        m_showLaunchpad = shell.boolValue("Dock/ShowLaunchpad", true);
         m_minimizeEffect = shell.intValue("Dock/MinimizeEffect", 0) == 1 ? 1 : 0;
         m_magnifiedIconSize = int(shell.intValue("Dock/MagnifiedIconSize", 0));
     }
@@ -61,6 +65,16 @@ public:
             return;
         m_dock.send("setIconSize", int32_t(size));
         m_iconSize = size;
+    }
+
+    int iconGap() const { return m_iconGap; }
+    void setIconGap(int gap)
+    {
+        gap = std::clamp(gap, 0, 48);
+        if (gap == m_iconGap)
+            return;
+        m_dock.send("setIconGap", int32_t(gap));
+        m_iconGap = gap;
     }
 
     // 0 left, 1 bottom, 2 right.
@@ -113,6 +127,15 @@ public:
         m_minimizedArea = enabled;
     }
 
+    bool showLaunchpad() const { return m_showLaunchpad; }
+    void setShowLaunchpad(bool show)
+    {
+        if (show == m_showLaunchpad)
+            return;
+        m_dock.send("setShowLaunchpad", show);
+        m_showLaunchpad = show;
+    }
+
     // 0 scale effect, 1 genie effect.
     int minimizeEffect() const { return m_minimizeEffect; }
     void setMinimizeEffect(int effect)
@@ -137,11 +160,13 @@ public:
 private:
     dbus::Proxy m_dock;
     int m_iconSize = 0;
+    int m_iconGap = 16;
     int m_direction = 0;
     int m_visibility = 0;
     int m_style = 0;
     double m_glassTint = 0.5;
     bool m_minimizedArea = true;
+    bool m_showLaunchpad = true;
     int m_minimizeEffect = 0;
     int m_magnifiedIconSize = 0;
 };
@@ -274,6 +299,16 @@ public:
             m_settings.setIconSize(int(std::round(value)));
             size->setValue(m_settings.iconSize());
         };
+        SliderRow* spacing = sliders->addChild<SliderRow>(tr("Icon spacing"));
+        spacing->setName("dock:spacing");
+        spacing->setCaptions(tr("Compact"), tr("Wide"));
+        spacing->setRange(0, 48);
+        spacing->setStepSize(1);
+        spacing->setValue(m_settings.iconGap());
+        spacing->onMoved = [this, spacing](double value) {
+            m_settings.setIconGap(int(std::round(value)));
+            spacing->setValue(m_settings.iconGap());
+        };
         SliderRow* magnification = sliders->addChild<SliderRow>(tr("Magnification"));
         magnification->setName("dock:magnification");
         magnification->setCaptions(tr("Off"), tr("Large"));
@@ -326,6 +361,12 @@ public:
         area->setMinimumRowHeight(kTallRowHeight);
         area->setChecked(m_settings.minimizedArea());
         area->onToggled = [this](bool checked) { m_settings.setMinimizedArea(checked); };
+
+        SwitchRow* launchpad = sliders->addChild<SwitchRow>(tr("Show Apps in dock"));
+        launchpad->setName("dock:showLaunchpad");
+        launchpad->setMinimumRowHeight(kTallRowHeight);
+        launchpad->setChecked(m_settings.showLaunchpad());
+        launchpad->onToggled = [this](bool checked) { m_settings.setShowLaunchpad(checked); };
 
         Section* desktop = content()->addChild<Section>(tr("Desktop"));
         Card* corners = desktop->addChild<Card>(Card::Style::List);

@@ -37,6 +37,7 @@ TEST(Foundation, HistoryGoesBackAndForward)
     EXPECT_FALSE(canGoBack(driver));
     open(driver, "sidebar:display");
     open(driver, "sidebar:dock");
+    scrollTo(driver, "page:dock", "dock:hotcorners");
     driver.click("dock:hotcorners");
     EXPECT_TRUE(driver.shows("page:hotcorners"));
     driver.click("window:back");
@@ -55,6 +56,7 @@ TEST(Foundation, LanguageChangeMakesThePageAgain)
 {
     Scenario scenario("dock");
     TestDriver& driver = scenario.driver;
+    scrollTo(driver, "page:dock", "dock:hotcorners");
     driver.click("dock:hotcorners");
     const View* before = driver.find("page:hotcorners");
     Application::instance()->languageChanged.emit();
