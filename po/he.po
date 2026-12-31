@@ -1,0 +1,2859 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cutefish-settings\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"POT-Creation-Date: 2026-12-28 02:04+0800\n"
+"PO-Revision-Date: 2026-12-31 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "Unknown"
+msgstr "לא ידוע"
+
+#. TRANSLATORS: a processor model and its number of cores, such as "Intel Core i5 x 8".
+#: src/pages/about/aboutinfo.cpp
+#, python-brace-format
+msgid "{model} x {count}"
+msgstr "{model} × {count}"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "B"
+msgstr "B"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "KB"
+msgstr "KB"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "MB"
+msgstr "MB"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "GB"
+msgstr "GB"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "TB"
+msgstr "TB"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "PB"
+msgstr "PB"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "EB"
+msgstr "EB"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "ZB"
+msgstr "ZB"
+
+#: src/pages/about/aboutinfo.cpp
+msgid "YB"
+msgstr "YB"
+
+#. TRANSLATORS: a size, such as "16 GB".
+#: src/pages/about/aboutinfo.cpp
+#, python-brace-format
+msgid "{value} {unit}"
+msgstr "{value} {unit}"
+
+#. TRANSLATORS: the space used on the system disk and its size, such as "40 GB / 256 GB".
+#: src/pages/about/aboutinfo.cpp
+#, python-brace-format
+msgid "{used} / {total}"
+msgstr "{used} / {total}"
+
+#: src/pages/about/aboutpage.cpp src/window/pagelist.cpp
+msgid "About"
+msgstr "על אודות"
+
+#: src/pages/about/aboutpage.cpp
+#, python-brace-format
+msgid "Running on {system}"
+msgstr "פועל על {system}"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Device name"
+msgstr "שם המכשיר"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Model"
+msgstr "דגם"
+
+#: src/pages/about/aboutpage.cpp
+msgid "System version"
+msgstr "גרסת המערכת"
+
+#: src/pages/about/aboutpage.cpp
+msgid "System type"
+msgstr "סוג המערכת"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Kernel version"
+msgstr "גרסת הליבה"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Processor"
+msgstr "מעבד"
+
+#: src/pages/about/aboutpage.cpp
+msgid "RAM"
+msgstr "זיכרון עבודה"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Internal storage"
+msgstr "אחסון פנימי"
+
+#: src/pages/about/aboutpage.cpp src/pages/about/licensespage.cpp
+#: src/window/pagelist.cpp
+msgid "Open-Source Licenses"
+msgstr "רישיונות קוד פתוח"
+
+#: src/pages/about/licensespage.cpp
+msgid "Desktop and applications"
+msgstr "שולחן העבודה והיישומים"
+
+#: src/pages/about/licensespage.cpp
+msgid "Terminal and the icon theme are under the GNU General Public License 3.0."
+msgstr "המסוף וערכת הסמלים מופצים ברישיון הציבורי הכללי של GNU בגרסה 3.0."
+
+#: src/pages/about/licensespage.cpp
+msgid "Compositor"
+msgstr "מנהל התצוגה"
+
+#: src/pages/about/licensespage.cpp
+msgid "Wayland and window management, designed after Chromium's Exo and Ash"
+msgstr "ניהול חלונות ו־Wayland בהשראת Exo ו־Ash של Chromium"
+
+#: src/pages/about/licensespage.cpp
+msgid "Xwayland window manager and selection bridge, adapted from sommelier"
+msgstr "ניהול חלונות Xwayland וגישור של בחירות, בהתבסס על sommelier"
+
+#: src/pages/about/licensespage.cpp
+msgid "Pointer acceleration curve"
+msgstr "עקומת האצת הסמן"
+
+#: src/pages/about/licensespage.cpp
+msgid "The source code of the pointer acceleration curve is available under the Apple Public Source License 2.0 at https://github.com/cutefishos/cutefish-compositor."
+msgstr "קוד המקור של עקומת האצת הסמן זמין ברישיון Apple Public Source License 2.0 בכתובת https://github.com/cutefishos/cutefish-compositor."
+
+#: src/pages/accounts/accountspage.cpp src/window/pagelist.cpp
+msgid "Users"
+msgstr "משתמשים"
+
+#: src/pages/accounts/accountspage.cpp
+msgid "Add user"
+msgstr "הוספת משתמש"
+
+#: src/pages/accounts/accountspage.cpp src/pages/accounts/userdetailsdialog.cpp
+msgid "Delete this user"
+msgstr "מחיקת המשתמש הזה"
+
+#: src/pages/accounts/accountspage.cpp
+#, python-brace-format
+msgid "Delete user “{name}”? Their home directory and its contents will be permanently deleted. This cannot be undone."
+msgstr "למחוק את המשתמש ״{name}״? תיקיית הבית שלו וכל הקבצים שבה יימחקו לצמיתות. אי אפשר לבטל את הפעולה."
+
+#: src/pages/accounts/accountspage.cpp src/pages/accounts/picturedialog.cpp
+#: src/pages/accounts/userdialogs.cpp src/pages/datetime/timezonedialog.cpp
+#: src/pages/display/displaymap.cpp src/pages/fingerprint/enrolldialog.cpp
+#: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/language/pickerdialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/hotspot/hotspotpage.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+#: src/pages/shortcuts/shortcutspage.cpp
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Cancel"
+msgstr "ביטול"
+
+#: src/pages/accounts/accountspage.cpp
+#: src/pages/fingerprint/fingerprintpage.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Delete"
+msgstr "מחיקה"
+
+#: src/pages/accounts/picturedialog.cpp
+msgid "Choose a picture"
+msgstr "בחירת תמונה"
+
+#: src/pages/accounts/picturedialog.cpp
+msgid "Choose File…"
+msgstr "בחירת קובץ…"
+
+#: src/pages/accounts/picturedialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/proxy/proxypage.cpp src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Save"
+msgstr "שמירה"
+
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/accounts/picturedialog.cpp src/pages/wallpaper/wallpaperpage.cpp
+#, python-brace-format
+msgid "Image files ({patterns})"
+msgstr "קובצי תמונה ({patterns})"
+
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/accounts/picturedialog.cpp src/pages/network/vpn/vpndialogs.cpp
+msgid "All files (*)"
+msgstr "כל הקבצים (*)"
+
+#: src/pages/accounts/userdetailsdialog.cpp src/pages/accounts/userdialogs.cpp
+msgid "Account type"
+msgstr "סוג החשבון"
+
+#: src/pages/accounts/userdetailsdialog.cpp
+msgid "Change password…"
+msgstr "שינוי סיסמה…"
+
+#: src/pages/accounts/userdetailsdialog.cpp
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/display/displaymap.cpp
+#: src/pages/fingerprint/enrolldialog.cpp
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Done"
+msgstr "סיום"
+
+#: src/pages/accounts/userdetailsdialog.cpp src/pages/accounts/userdialogs.cpp
+msgid "Standard"
+msgstr "רגיל"
+
+#: src/pages/accounts/userdetailsdialog.cpp src/pages/accounts/userdialogs.cpp
+msgid "Administrator"
+msgstr "מנהל מערכת"
+
+#: src/pages/accounts/userdialogs.cpp
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+#: src/pages/network/wlan/newnetworkdialog.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Required"
+msgstr "חובה"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "Change password"
+msgstr "שינוי סיסמה"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "User name"
+msgstr "שם משתמש"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "Current password"
+msgstr "הסיסמה הנוכחית"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "New password"
+msgstr "סיסמה חדשה"
+
+#: src/pages/accounts/userdialogs.cpp src/pages/network/hotspot/hotspotpage.cpp
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Password"
+msgstr "סיסמה"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "Verify password"
+msgstr "אימות סיסמה"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "The current password is incorrect"
+msgstr "הסיסמה הנוכחית שגויה"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "The new password was not accepted"
+msgstr "הסיסמה החדשה לא התקבלה"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "The password could not be changed"
+msgstr "לא ניתן לשנות את הסיסמה"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "The password change did not finish in time"
+msgstr "תם הזמן לשינוי הסיסמה"
+
+#: src/pages/accounts/userdialogs.cpp
+msgid "Add new user"
+msgstr "הוספת משתמש חדש"
+
+#: src/pages/accounts/userdialogs.cpp src/pages/language/pickerdialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Add"
+msgstr "הוספה"
+
+#: src/pages/accounts/userrow.cpp
+msgid "Logged in"
+msgstr "מחובר למערכת"
+
+#: src/pages/appearance/appearancepage.cpp src/window/pagelist.cpp
+msgid "Appearance"
+msgstr "מראה"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Light"
+msgstr "בהיר"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Dark"
+msgstr "כהה"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Auto"
+msgstr "אוטומטי"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Accent color"
+msgstr "צבע הדגשה"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Reduce Transparency"
+msgstr "הפחתת השקיפות"
+
+#: src/pages/appearance/appearancepage.cpp
+msgid "Colored Window Buttons"
+msgstr "לחצני חלון צבעוניים"
+
+#: src/pages/appearance/appearancepage.cpp src/pages/fonts/fontspage.cpp
+#: src/window/pagelist.cpp
+msgid "Fonts"
+msgstr "גופנים"
+
+#: src/pages/appearance/appearancepage.cpp
+#: src/pages/icontheme/iconthemepage.cpp src/window/pagelist.cpp
+msgid "Icon Theme"
+msgstr "ערכת סמלים"
+
+#: src/pages/appearance/appearancepage.cpp
+#: src/pages/cursortheme/cursorthemepage.cpp src/window/pagelist.cpp
+msgid "Cursor Style"
+msgstr "סגנון הסמן"
+
+#: src/pages/battery/battery.cpp
+#, python-brace-format
+msgid "Today at {time}"
+msgstr "היום בשעה {time}"
+
+#: src/pages/battery/battery.cpp
+#, python-brace-format
+msgid "Yesterday at {time}"
+msgstr "אתמול בשעה {time}"
+
+#: src/pages/battery/batterypage.cpp
+msgid "History"
+msgstr "היסטוריה"
+
+#: src/pages/battery/batterypage.cpp
+msgid "24 hours"
+msgstr "24 שעות"
+
+#: src/pages/battery/batterypage.cpp
+msgid "7 days"
+msgstr "7 ימים"
+
+#: src/pages/battery/batterypage.cpp src/window/pagelist.cpp
+msgid "Battery"
+msgstr "סוללה"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Health"
+msgstr "תקינות הסוללה"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Condition"
+msgstr "מצב"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Maximum capacity"
+msgstr "קיבולת מרבית"
+
+#: src/pages/battery/batterypage.cpp src/pages/battery/historygraph.cpp
+msgid "Charging"
+msgstr "טעינה"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Show percentage in menu bar"
+msgstr "הצגת אחוזים בשורת התפריטים"
+
+#. TRANSLATORS: the names of a computer's two batteries.
+#: src/pages/battery/batterypage.cpp
+msgid "Main"
+msgstr "ראשית"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Extra"
+msgstr "נוספת"
+
+#. TRANSLATORS: the name of one of a computer's batteries, such as "Battery 3".
+#: src/pages/battery/batterypage.cpp
+#, python-brace-format
+msgid "Battery {n}"
+msgstr "סוללה {n}"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Excellent"
+msgstr "מצוין"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Normal"
+msgstr "תקין"
+
+#: src/pages/battery/batterypage.cpp
+msgid "Poor"
+msgstr "ירוד"
+
+#. TRANSLATORS: a percentage, such as "92%".
+#: src/pages/battery/batterypage.cpp src/pages/display/displaypage.cpp
+#: src/pages/network/common/detailsdialog.cpp
+#, python-brace-format
+msgid "{percent}%"
+msgstr "{percent}%"
+
+#: src/pages/battery/batterypage.cpp
+#, python-brace-format
+msgid "Last charged to {percent}%"
+msgstr "בטעינה האחרונה הסוללה הגיעה ל־{percent}%"
+
+#: src/pages/battery/batterypage.cpp
+#, python-brace-format
+msgid "Limit charging to {percent}%"
+msgstr "הגבלת הטעינה ל־{percent}%"
+
+#: src/pages/battery/batterypage.cpp
+#, python-brace-format
+msgid "While plugged in, charging stops at {end}% and resumes below {start}%, so the battery wears more slowly."
+msgstr "כשהמחשב מחובר לחשמל, הטעינה נעצרת ב־{end}% ומתחדשת מתחת ל־{start}%, כדי להאט את שחיקת הסוללה."
+
+#: src/pages/battery/batterypage.cpp
+msgid "This computer's battery controller did not keep the limit, so the battery still charges fully."
+msgstr "בקר הסוללה במחשב לא שמר את המגבלה ולכן הסוללה עדיין נטענת במלואה."
+
+#: src/pages/battery/historygraph.cpp
+msgid "Fully charged"
+msgstr "טעונה במלואה"
+
+#: src/pages/battery/historygraph.cpp
+msgid "Not charging"
+msgstr "לא בטעינה"
+
+#: src/pages/battery/historygraph.cpp
+msgid "On battery"
+msgstr "פועל על סוללה"
+
+#: src/pages/battery/historygraph.cpp
+msgid "Plugged in"
+msgstr "מחובר לחשמל"
+
+#. TRANSLATORS: a weekday and a time in the graph's readout, such as "Mon 9:41 AM".
+#: src/pages/battery/historygraph.cpp
+#, python-brace-format
+msgid "{day} {time}"
+msgstr "{day} {time}"
+
+#. TRANSLATORS: the battery state and the time in the graph's readout, such as "Charging · 9:41 AM".
+#: src/pages/battery/historygraph.cpp
+#, python-brace-format
+msgid "{state} · {time}"
+msgstr "{state} · {time}"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Audio device"
+msgstr "התקן שמע"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Headphones"
+msgstr "אוזניות"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Headset"
+msgstr "אוזניות עם מיקרופון"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Camera"
+msgstr "מצלמה"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Video camera"
+msgstr "מצלמת וידאו"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Computer"
+msgstr "מחשב"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Game controller"
+msgstr "בקר משחק"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/window/pagelist.cpp
+msgid "Keyboard"
+msgstr "מקלדת"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/mouse/mousepage.cpp
+#: src/window/pagelist.cpp
+msgid "Mouse"
+msgstr "עכבר"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Drawing tablet"
+msgstr "לוח ציור"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Modem"
+msgstr "מודם"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Media player"
+msgstr "נגן מדיה"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Network device"
+msgstr "התקן רשת"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Phone"
+msgstr "טלפון"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Printer"
+msgstr "מדפסת"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Scanner"
+msgstr "סורק"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgctxt "device type"
+msgid "Display"
+msgstr "צג"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp src/pages/network/vpn/vpneditor.cpp
+msgid "Address"
+msgstr "כתובת"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Powered"
+msgstr "מופעל"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Visible to other devices"
+msgstr "גלוי להתקנים אחרים"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Allow incoming pairing"
+msgstr "לאפשר בקשות צימוד נכנסות"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Device type"
+msgstr "סוג ההתקן"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Model number"
+msgstr "מספר דגם"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Version"
+msgstr "גרסה"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Trusted"
+msgstr "מהימן"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Blocked"
+msgstr "חסום"
+
+#: src/pages/bluetooth/bluetoothdialogs.cpp
+msgid "Forget this device"
+msgstr "שכחת ההתקן הזה"
+
+#: src/pages/bluetooth/bluetoothpage.cpp src/pages/network/vpn/vpndialogs.cpp
+msgid "Connected"
+msgstr "מחובר"
+
+#: src/pages/bluetooth/bluetoothpage.cpp src/pages/network/vpn/vpndialogs.cpp
+msgid "Not connected"
+msgstr "לא מחובר"
+
+#. TRANSLATORS: a device's connection and its battery level, such as "Connected · 80%".
+#: src/pages/bluetooth/bluetoothpage.cpp
+#, python-brace-format
+msgid "{status} · {percent}%"
+msgstr "{status} · {percent}%"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Cancel pairing"
+msgstr "ביטול צימוד"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Disconnect"
+msgstr "ניתוק"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Discoverable"
+msgstr "גלוי"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Not discoverable"
+msgstr "לא גלוי"
+
+#: src/pages/bluetooth/bluetoothpage.cpp src/pages/sound/soundpage.cpp
+#: src/window/pagelist.cpp
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "My devices"
+msgstr "ההתקנים שלי"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Other devices"
+msgstr "התקנים אחרים"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Bluetooth service is unavailable"
+msgstr "שירות Bluetooth אינו זמין"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "Bluetooth is blocked by a hardware switch"
+msgstr "מתג חומרה חוסם את Bluetooth"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "No Bluetooth adapters found"
+msgstr "לא נמצאו מתאמי Bluetooth"
+
+#: src/pages/bluetooth/bluetoothpage.cpp
+msgid "No devices found. Make sure your device is discoverable."
+msgstr "לא נמצאו התקנים. כדאי לוודא שההתקן גלוי."
+
+#: src/pages/cursortheme/cursorthemepage.cpp
+msgid "Cursor theme"
+msgstr "ערכת סמנים"
+
+#: src/pages/cursortheme/cursorthemepage.cpp
+msgid "Cursor size"
+msgstr "גודל הסמן"
+
+#: src/pages/datetime/datetimepage.cpp src/window/pagelist.cpp
+msgid "Date & Time"
+msgstr "תאריך ושעה"
+
+#: src/pages/datetime/datetimepage.cpp
+msgid "Auto sync"
+msgstr "סנכרון אוטומטי"
+
+#: src/pages/datetime/datetimepage.cpp
+msgid "24-hour time"
+msgstr "שעון של 24 שעות"
+
+#: src/pages/datetime/datetimepage.cpp
+msgid "Time zone"
+msgstr "אזור זמן"
+
+#: src/pages/datetime/datetimepage.cpp
+msgid "Unable to use auto sync. Please ensure your NTP service is installed."
+msgstr "הסנכרון האוטומטי אינו זמין. יש לוודא ששירות NTP מותקן."
+
+#: src/pages/datetime/timezonedialog.cpp
+msgid "Search city or country"
+msgstr "חיפוש עיר או מדינה"
+
+#: src/pages/datetime/timezonedialog.cpp
+msgid "No matching time zones"
+msgstr "לא נמצאו אזורי זמן מתאימים"
+
+#: src/pages/datetime/timezonedialog.cpp
+msgid "Time Zone"
+msgstr "אזור זמן"
+
+#. TRANSLATORS: the button that makes the chosen time zone the system's.
+#: src/pages/datetime/timezonedialog.cpp
+msgid "Set"
+msgstr "הגדרה"
+
+#: src/pages/datetime/timezonedialog.cpp
+msgid "Click the map or search to choose a time zone"
+msgstr "אפשר לבחור אזור זמן בלחיצה על המפה או בחיפוש"
+
+#. TRANSLATORS: a time zone's city and its country or region, such as "Paris, France".
+#: src/pages/datetime/timezonedialog.cpp
+#, python-brace-format
+msgid "{city}, {region}"
+msgstr "{city}, {region}"
+
+#: src/pages/datetime/timezonedialog.cpp
+msgid "Current time zone"
+msgstr "אזור הזמן הנוכחי"
+
+#: src/pages/datetime/timezonedialog.cpp
+#, python-brace-format
+msgid "Currently {zone}"
+msgstr "כעת {zone}"
+
+#: src/pages/datetime/timezonemap.cpp
+msgid "Same time as now"
+msgstr "אותה שעה כמו כאן"
+
+#: src/pages/datetime/timezonemap.cpp
+#, python-brace-format
+msgid "{n} hour ahead"
+msgid_plural "{n} hours ahead"
+msgstr[0] "{n} שע׳ קדימה"
+msgstr[1] "{n} שעות קדימה"
+
+#: src/pages/datetime/timezonemap.cpp
+#, python-brace-format
+msgid "{n} hour behind"
+msgid_plural "{n} hours behind"
+msgstr[0] "{n} שע׳ אחורה"
+msgstr[1] "{n} שעות אחורה"
+
+#: src/pages/datetime/timezonemap.cpp
+#, python-brace-format
+msgid "{n} min ahead"
+msgid_plural "{n} min ahead"
+msgstr[0] "{n} דק׳ קדימה"
+msgstr[1] "{n} דק׳ קדימה"
+
+#: src/pages/datetime/timezonemap.cpp
+#, python-brace-format
+msgid "{n} min behind"
+msgid_plural "{n} min behind"
+msgstr[0] "{n} דק׳ אחורה"
+msgstr[1] "{n} דק׳ אחורה"
+
+#: src/pages/datetime/timezonemap.cpp
+#, python-brace-format
+msgid "{hours} h {minutes} min ahead"
+msgstr "{hours} שעות ו־{minutes} דקות קדימה"
+
+#: src/pages/datetime/timezonemap.cpp
+#, python-brace-format
+msgid "{hours} h {minutes} min behind"
+msgstr "{hours} שעות ו־{minutes} דקות אחורה"
+
+#: src/pages/datetime/timezonemap.cpp
+msgid "Tomorrow"
+msgstr "מחר"
+
+#: src/pages/datetime/timezonemap.cpp
+msgid "Yesterday"
+msgstr "אתמול"
+
+#: src/pages/defaultapps/defaultappspage.cpp src/window/pagelist.cpp
+msgid "Default Apps"
+msgstr "יישומי ברירת מחדל"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Web browser"
+msgstr "דפדפן"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Email client"
+msgstr "יישום דואר"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Text editor"
+msgstr "עורך טקסט"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Music player"
+msgstr "נגן מוזיקה"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Video player"
+msgstr "נגן וידאו"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Image viewer"
+msgstr "מציג תמונות"
+
+#: src/pages/defaultapps/defaultappspage.cpp
+msgid "Terminal"
+msgstr "מסוף"
+
+#: src/pages/defaultapps/defaultappspage.cpp src/pages/fonts/fontspage.cpp
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "None"
+msgstr "ללא"
+
+#: src/pages/display/displaymap.cpp src/pages/display/displaypage.cpp
+msgid "Screen"
+msgstr "מסך"
+
+#: src/pages/display/displaymap.cpp
+msgid "Arrange Displays"
+msgstr "סידור צגים"
+
+#: src/pages/display/displaymap.cpp
+msgid "Drag the displays to match their positions on your desk."
+msgstr "יש לגרור את הצגים למיקום שתואם את סידורם על השולחן."
+
+#: src/pages/display/displaypage.cpp
+#, python-brace-format
+msgid "{item} (Recommended)"
+msgstr "{item} (מומלץ)"
+
+#: src/pages/display/displaypage.cpp src/window/pagelist.cpp
+msgid "Display"
+msgstr "צג"
+
+#: src/pages/display/displaypage.cpp
+msgid "Arrange…"
+msgstr "סידור…"
+
+#: src/pages/display/displaypage.cpp
+msgid "Brightness"
+msgstr "בהירות"
+
+#: src/pages/display/displaypage.cpp
+msgid "Resolution"
+msgstr "רזולוציה"
+
+#: src/pages/display/displaypage.cpp
+msgid "Refresh rate"
+msgstr "קצב רענון"
+
+#: src/pages/display/displaypage.cpp
+msgid "Scale"
+msgstr "קנה מידה"
+
+#: src/pages/display/displaypage.cpp
+msgid "Rotation"
+msgstr "סיבוב"
+
+#: src/pages/display/displaypage.cpp
+msgctxt "rotation"
+msgid "Normal"
+msgstr "רגיל"
+
+#: src/pages/display/displaypage.cpp
+msgid "Enabled"
+msgstr "מופעל"
+
+#: src/pages/display/displaypage.cpp
+msgid "Primary"
+msgstr "ראשי"
+
+#: src/pages/display/displaypage.cpp src/pages/power/powerpage.cpp
+msgid "Mode"
+msgstr "מצב"
+
+#: src/pages/display/displaypage.cpp
+msgid "Night Light"
+msgstr "תאורת לילה"
+
+#: src/pages/display/displaypage.cpp
+msgid "Color temperature"
+msgstr "טמפרטורת צבע"
+
+#: src/pages/display/displaypage.cpp
+msgid "Less warm"
+msgstr "פחות חם"
+
+#: src/pages/display/displaypage.cpp
+msgid "More warm"
+msgstr "יותר חם"
+
+#: src/pages/display/displaypage.cpp
+msgid "Schedule"
+msgstr "תזמון"
+
+#: src/pages/display/displaypage.cpp src/pages/power/powerpage.cpp
+msgid "Never"
+msgstr "אף פעם"
+
+#: src/pages/display/displaypage.cpp
+msgid "Sunset to sunrise"
+msgstr "מהשקיעה עד הזריחה"
+
+#: src/pages/display/displaypage.cpp src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Custom"
+msgstr "מותאם אישית"
+
+#: src/pages/display/displaypage.cpp
+msgid "Sunset"
+msgstr "שקיעה"
+
+#: src/pages/display/displaypage.cpp
+msgid "Sunrise"
+msgstr "זריחה"
+
+#: src/pages/display/displaypage.cpp
+msgid "From"
+msgstr "משעה"
+
+#: src/pages/display/displaypage.cpp
+msgid "To"
+msgstr "עד שעה"
+
+#: src/pages/display/displaypage.cpp
+#, python-brace-format
+msgid "{name} (Off)"
+msgstr "{name} (כבוי)"
+
+#: src/pages/display/displaypage.cpp
+#, python-brace-format
+msgid "{name} (Mirroring)"
+msgstr "{name} (שיקוף)"
+
+#: src/pages/display/displaypage.cpp
+msgid "Display configuration is unavailable in this session."
+msgstr "הגדרות התצוגה אינן זמינות בהפעלה הנוכחית."
+
+#: src/pages/display/displaypage.cpp
+#, python-brace-format
+msgid "The previous settings come back in {n} second."
+msgid_plural "The previous settings come back in {n} seconds."
+msgstr[0] "ההגדרות הקודמות ישוחזרו בעוד {n} שנ׳."
+msgstr[1] "ההגדרות הקודמות ישוחזרו בעוד {n} שניות."
+
+#: src/pages/display/displaypage.cpp
+msgid "Keep these display settings?"
+msgstr "לשמור את הגדרות התצוגה האלה?"
+
+#: src/pages/display/displaypage.cpp
+msgid "Revert"
+msgstr "שחזור"
+
+#: src/pages/display/displaypage.cpp
+msgid "Keep"
+msgstr "שמירה"
+
+#: src/pages/dock/dockpage.cpp src/window/pagelist.cpp
+msgid "Dock & Desktop"
+msgstr "מעגן ושולחן העבודה"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Dock"
+msgstr "מעגן"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Left"
+msgstr "משמאל"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Bottom"
+msgstr "למטה"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Right"
+msgstr "מימין"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Size"
+msgstr "גודל"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Small"
+msgstr "קטן"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Large"
+msgstr "גדול"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Magnification"
+msgstr "הגדלה"
+
+#: src/pages/dock/dockpage.cpp src/pages/network/vpn/vpneditor.cpp
+#: src/pages/notifications/notificationspage.cpp
+msgid "Off"
+msgstr "כבוי"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Glass effect"
+msgstr "אפקט זכוכית"
+
+#: src/pages/dock/dockpage.cpp
+msgid "More clear"
+msgstr "שקוף יותר"
+
+#: src/pages/dock/dockpage.cpp
+msgid "More tinted"
+msgstr "צבעוני יותר"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Style"
+msgstr "סגנון"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Floating"
+msgstr "צף"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Docked"
+msgstr "מעוגן"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Display mode"
+msgstr "מצב תצוגה"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Always show"
+msgstr "להציג תמיד"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Always hide"
+msgstr "להסתיר תמיד"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Smart hide"
+msgstr "הסתרה חכמה"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Minimize effect"
+msgstr "אפקט מזעור"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Scale effect"
+msgstr "שינוי גודל הדרגתי"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Genie effect"
+msgstr "אפקט מנורת קסמים"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Minimized windows area"
+msgstr "אזור החלונות הממוזערים"
+
+#: src/pages/dock/dockpage.cpp
+msgid "Desktop"
+msgstr "שולחן העבודה"
+
+#: src/pages/dock/dockpage.cpp src/pages/hotcorners/hotcornerspage.cpp
+#: src/window/pagelist.cpp
+msgid "Hot Corners"
+msgstr "פינות פעילות"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "The sensor could not read your finger. Try again."
+msgstr "החיישן לא הצליח לקרוא את טביעת האצבע. אפשר לנסות שוב."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "The swipe was too short. Try again."
+msgstr "ההחלקה הייתה קצרה מדי. יש לנסות שוב."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "That was too fast. Try again, a little slower."
+msgstr "ההחלקה הייתה מהירה מדי. כדאי לנסות שוב לאט יותר."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Center your finger on the sensor and try again."
+msgstr "יש למקם את האצבע במרכז החיישן ולנסות שוב."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Lift your finger, then place it on the sensor again."
+msgstr "יש להרים את האצבע ולהניח אותה שוב על החיישן."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "The sensor is busy"
+msgstr "החיישן תפוס"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Another program is using the fingerprint sensor. Close it and try again."
+msgstr "תוכנית אחרת משתמשת בחיישן טביעות האצבע. יש לסגור אותה ולנסות שוב."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "This fingerprint is already added"
+msgstr "טביעת האצבע הזאת כבר נוספה"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Try a different finger, or delete the fingerprint that is already stored."
+msgstr "אפשר לנסות אצבע אחרת או למחוק את טביעת האצבע השמורה."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "The sensor is full"
+msgstr "החיישן מלא"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "The fingerprint sensor has no room for another fingerprint. Delete one and try again."
+msgstr "אין בחיישן מקום לטביעת אצבע נוספת. יש למחוק אחת ולנסות שוב."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "The sensor was disconnected"
+msgstr "החיישן נותק"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Connect the fingerprint sensor again and try once more."
+msgstr "יש לחבר מחדש את חיישן טביעות האצבע ולנסות שוב."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Couldn’t add the fingerprint"
+msgstr "לא ניתן להוסיף את טביעת האצבע"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Something went wrong while reading your finger. Try again."
+msgstr "אירעה שגיאה בקריאת טביעת האצבע. יש לנסות שוב."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Swipe your finger across the sensor"
+msgstr "יש להחליק את האצבע על החיישן"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Place your finger on the sensor"
+msgstr "יש להניח את האצבע על החיישן"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Repeat until the fingerprint is complete."
+msgstr "יש לחזור על הפעולה עד להשלמת הסריקה."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Adjust your grip"
+msgstr "שינוי האחיזה"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Keep lifting and resting your finger, changing its position a little each time."
+msgstr "יש להרים את האצבע ולהניח אותה שוב ושוב, בכל פעם במיקום שונה מעט."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Lift and rest your finger repeatedly."
+msgstr "יש להרים את האצבע ולהניח אותה כמה פעמים."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Add Fingerprint"
+msgstr "הוספת טביעת אצבע"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Fingerprint added"
+msgstr "טביעת האצבע נוספה"
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Your fingerprint is ready to use."
+msgstr "טביעת האצבע מוכנה לשימוש."
+
+#: src/pages/fingerprint/enrolldialog.cpp
+msgid "Try Again"
+msgstr "ניסיון נוסף"
+
+#: src/pages/fingerprint/fingerprintpage.cpp src/window/pagelist.cpp
+msgid "Fingerprint"
+msgstr "טביעת אצבע"
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+msgid "No fingerprints added"
+msgstr "לא נוספו טביעות אצבע"
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+msgid "Add Fingerprint…"
+msgstr "הוספת טביעת אצבע…"
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+msgid "The fingerprints cannot be read. Manage them from your own desktop session."
+msgstr "לא ניתן לקרוא את טביעות האצבע. יש לנהל אותן מתוך שולחן העבודה בחשבון שלך."
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+msgid "Delete this fingerprint"
+msgstr "מחיקת טביעת האצבע הזאת"
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+#, python-brace-format
+msgid "Delete “{name}”? You will no longer be able to use it to authenticate."
+msgstr "למחוק את ״{name}״? לא יהיה אפשר להשתמש בה עוד לאימות הזהות."
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+msgid "The sensor is being used by another program. Try again in a moment."
+msgstr "תוכנית אחרת משתמשת בחיישן. כדאי לנסות שוב בעוד רגע."
+
+#: src/pages/fingerprint/fingerprintpage.cpp
+msgid "The fingerprint could not be deleted."
+msgstr "לא ניתן למחוק את טביעת האצבע."
+
+#: src/pages/fingerprint/fingers.cpp
+#, python-brace-format
+msgid "Fingerprint {number}"
+msgstr "טביעת אצבע {number}"
+
+#. TRANSLATORS: a font size in points, such as "9pt".
+#: src/pages/fonts/fontspage.cpp
+#, python-brace-format
+msgid "{size}pt"
+msgstr "{size} נק׳"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "General font"
+msgstr "גופן כללי"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Fixed font"
+msgstr "גופן ברוחב קבוע"
+
+#: src/pages/fonts/fontspage.cpp
+#, python-brace-format
+msgid "{size} (Default)"
+msgstr "{size} (ברירת מחדל)"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Font size"
+msgstr "גודל הגופן"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Hinting"
+msgstr "התאמת קווי הגופן לפיקסלים"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Slight"
+msgstr "קלה"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Medium"
+msgstr "בינונית"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Full"
+msgstr "מלאה"
+
+#: src/pages/fonts/fontspage.cpp
+msgid "Anti-Aliasing"
+msgstr "החלקת קצוות"
+
+#: src/pages/general/generalpage.cpp src/pages/shortcuts/shortcutsmodel.cpp
+#: src/window/pagelist.cpp
+msgid "General"
+msgstr "כללי"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Show All Windows"
+msgstr "הצגת כל החלונות"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Show Desktop"
+msgstr "הצגת שולחן העבודה"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Apps"
+msgstr "יישומים"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Lock Screen"
+msgstr "נעילת המסך"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Control"
+msgstr "Control"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Option"
+msgstr "Option"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Shift"
+msgstr "Shift"
+
+#: src/pages/hotcorners/hotcornerspage.cpp src/pages/keyboard/keyboardpage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Command"
+msgstr "Command"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgctxt "key"
+msgid "Meta"
+msgstr "Meta"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Hot corners are managed by the Cutefish compositor, which is not running."
+msgstr "הפינות הפעילות מנוהלות על ידי מנהל התצוגה של Cutefish שאינו פועל כעת."
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Top left"
+msgstr "שמאל למעלה"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Top right"
+msgstr "ימין למעלה"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Bottom left"
+msgstr "שמאל למטה"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Bottom right"
+msgstr "ימין למטה"
+
+#: src/pages/hotcorners/hotcornerspage.cpp
+msgid "Move the pointer into a corner of the screen to run its action. Hold modifier keys while choosing an action to make the corner work only while they are held."
+msgstr "הזזת הסמן לפינת המסך מפעילה את הפעולה שלה. כדי שהפינה תפעל רק בשילוב עם מקשי שינוי, יש להחזיק אותם לחוצים בעת בחירת הפעולה."
+
+#. TRANSLATORS: the keys a hot corner needs held and its action, such as "Ctrl + Alt – Lock Screen".
+#: src/pages/hotcorners/hotcornerspage.cpp
+#, python-brace-format
+msgid "{keys} – {action}"
+msgstr "{keys} – {action}"
+
+#: src/pages/icontheme/iconthemepage.cpp
+msgid "Icon theme"
+msgstr "ערכת סמלים"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Input method"
+msgstr "שיטת קלט"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Input methods can only be selected in a Cutefish Wayland session."
+msgstr "אפשר לבחור שיטות קלט רק בזמן שימוש ב־Cutefish עם Wayland."
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "The selected input method is not running."
+msgstr "שיטת הקלט שנבחרה אינה פעילה."
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Applications started before the input method may need to be restarted."
+msgstr "ייתכן שיש להפעיל מחדש יישומים שנפתחו לפני הפעלת שיטת הקלט."
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Shortcut key"
+msgstr "מקש קיצור"
+
+#: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
+msgid "Layout"
+msgstr "פריסה"
+
+#: src/pages/keyboard/keyboardpage.cpp src/pages/shortcuts/shortcutspage.cpp
+#: src/window/pagelist.cpp
+msgid "Keyboard Shortcuts"
+msgstr "קיצורי מקשים"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Key repeat"
+msgstr "חזרה על מקש"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Delay until repeat"
+msgstr "השהיה לפני חזרה"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Repeat rate"
+msgstr "קצב החזרה"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "The key next to the space bar works as Command and the one beside it as Option, on any keyboard: Command+C copies, Command+Tab switches windows, Command+Q quits. The shortcuts can be changed in Keyboard Shortcuts."
+msgstr "בכל מקלדת, המקש הצמוד למקש הרווח משמש כמקש Command והמקש שלצדו כמקש Option. הצירוף Command+C מעתיק, Command+Tab עובר בין חלונות ו־Command+Q סוגר יישום. אפשר לשנות זאת בקיצורי המקשים."
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be changed in Keyboard Shortcuts."
+msgstr "מקש Ctrl משמש לקיצורים ומקש Alt למעבר בין חלונות. אפשר לשנות זאת בקיצורי המקשים."
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Search layouts"
+msgstr "חיפוש פריסות"
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No layouts found"
+msgstr "לא נמצאו פריסות"
+
+#: src/pages/language/language.cpp
+msgid "Could not save preferred languages. Please try again."
+msgstr "לא ניתן לשמור את השפות המועדפות. יש לנסות שוב."
+
+#: src/pages/language/languagepage.cpp
+#, python-brace-format
+msgid "Automatic ({value})"
+msgstr "אוטומטי ({value})"
+
+#: src/pages/language/languagepage.cpp
+msgctxt "measurement system"
+msgid "US"
+msgstr "אמריקאית"
+
+#: src/pages/language/languagepage.cpp
+msgctxt "measurement system"
+msgid "UK"
+msgstr "בריטית"
+
+#: src/pages/language/languagepage.cpp
+msgctxt "measurement system"
+msgid "Metric"
+msgstr "מטרית"
+
+#: src/pages/language/languagepage.cpp
+msgid "Fahrenheit (°F)"
+msgstr "פרנהייט (°F)"
+
+#: src/pages/language/languagepage.cpp
+msgid "Celsius (°C)"
+msgstr "צלזיוס (°C)"
+
+#: src/pages/language/languagepage.cpp src/window/pagelist.cpp
+msgid "Language & Region"
+msgstr "שפה ואזור"
+
+#: src/pages/language/languagepage.cpp
+msgid "Preferred languages"
+msgstr "שפות מועדפות"
+
+#: src/pages/language/languagepage.cpp
+msgid "Add language…"
+msgstr "הוספת שפה…"
+
+#: src/pages/language/languagepage.cpp
+msgid "Drag a language to the top to make it the system language. Right-click a language to remove it."
+msgstr "כדי לקבוע את שפת המערכת יש לגרור שפה לראש הרשימה. להסרת שפה יש ללחוץ עליה בלחצן הימני."
+
+#: src/pages/language/languagepage.cpp
+msgid "Region"
+msgstr "אזור"
+
+#: src/pages/language/languagepage.cpp
+msgid "First day of week"
+msgstr "היום הראשון בשבוע"
+
+#: src/pages/language/languagepage.cpp
+msgid "Measurement system"
+msgstr "שיטת המידות"
+
+#: src/pages/language/languagepage.cpp
+msgid "Temperature"
+msgstr "טמפרטורה"
+
+#: src/pages/language/languagepage.cpp
+msgid "Applications that are already open may use the new region after they restart."
+msgstr "ייתכן שהאזור החדש ייכנס לתוקף ביישומים פתוחים רק אחרי הפעלתם מחדש."
+
+#: src/pages/language/languagepage.cpp
+msgid "Format preview"
+msgstr "תצוגה מקדימה של התבנית"
+
+#: src/pages/language/languagepage.cpp
+msgid "Date"
+msgstr "תאריך"
+
+#: src/pages/language/languagepage.cpp
+msgid "Date and time"
+msgstr "תאריך ושעה"
+
+#: src/pages/language/languagepage.cpp
+msgid "Number"
+msgstr "מספר"
+
+#: src/pages/language/languagepage.cpp
+msgid "Currency"
+msgstr "מטבע"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Add Language"
+msgstr "הוספת שפה"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search languages"
+msgstr "חיפוש שפות"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading languages…"
+msgstr "השפות נטענות…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No languages found"
+msgstr "לא נמצאו שפות"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose Region"
+msgstr "בחירת אזור"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Search regions"
+msgstr "חיפוש אזורים"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Choose"
+msgstr "בחירה"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "Loading regions…"
+msgstr "האזורים נטענים…"
+
+#: src/pages/language/pickerdialog.cpp
+msgid "No regions found"
+msgstr "לא נמצאו אזורים"
+
+#: src/pages/language/preferredlanguagelist.cpp
+msgid "System language"
+msgstr "שפת המערכת"
+
+#: src/pages/language/preferredlanguagelist.cpp
+msgid "Remove language"
+msgstr "הסרת שפה"
+
+#: src/pages/menubar/menubarpage.cpp src/window/pagelist.cpp
+msgid "Menu Bar"
+msgstr "שורת התפריטים"
+
+#: src/pages/menubar/menubarpage.cpp
+msgid "Show menu bar background"
+msgstr "הצגת רקע לשורת התפריטים"
+
+#: src/pages/menubar/menubarpage.cpp
+msgid "Menu Bar Controls"
+msgstr "פקדי שורת התפריטים"
+
+#: src/pages/mouse/mousepage.cpp
+msgid "Left hand"
+msgstr "יד שמאל"
+
+#: src/pages/mouse/mousepage.cpp src/pages/touchpad/touchpadpage.cpp
+msgid "Natural scrolling"
+msgstr "גלילה טבעית"
+
+#: src/pages/mouse/mousepage.cpp
+msgid "Mouse acceleration"
+msgstr "האצת העכבר"
+
+#: src/pages/mouse/mousepage.cpp src/pages/touchpad/touchpadpage.cpp
+msgid "Pointer speed"
+msgstr "מהירות הסמן"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv4"
+msgstr "הגדרת IPv4"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Subnet Mask"
+msgstr "מסכת רשת משנה"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Configure IPv6"
+msgstr "הגדרת IPv6"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Prefix Length"
+msgstr "אורך הקידומת"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Automatic DNS"
+msgstr "DNS אוטומטי"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "DNS Servers"
+msgstr "שרתי DNS"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IP Address"
+msgstr "כתובת IP"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Router"
+msgstr "נתב"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Optional"
+msgstr "לא חובה"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "These servers are asked before the network's own."
+msgstr "המערכת תפנה לשרתים האלה לפני שתפנה לשרתי הרשת."
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Saving…"
+msgstr "מתבצעת שמירה…"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Auto-Join"
+msgstr "הצטרפות אוטומטית"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Connect Automatically"
+msgstr "התחברות אוטומטית"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IP Settings"
+msgstr "הגדרות IP"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Wi-Fi type"
+msgstr "סוג רשת Wi-Fi"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Security"
+msgstr "אבטחה"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Signal"
+msgstr "עוצמת האות"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "IPv4 address"
+msgstr "כתובת IPv4"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "IPv6 address"
+msgstr "כתובת IPv6"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "MAC address"
+msgstr "כתובת MAC"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Gateway"
+msgstr "שער"
+
+#: src/pages/network/common/detailsdialog.cpp
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "DNS"
+msgstr "DNS"
+
+#: src/pages/network/common/detailsdialog.cpp
+msgid "Forget this network"
+msgstr "שכחת הרשת הזאת"
+
+#: src/pages/network/ethernet/ethernetpage.cpp src/window/pagelist.cpp
+msgid "Ethernet"
+msgstr "רשת קווית"
+
+#: src/pages/network/hotspot/hotspotpage.cpp src/pages/network/networkpage.cpp
+#: src/pages/network/wlan/wlanpage.cpp src/window/pagelist.cpp
+msgid "Hotspot"
+msgstr "נקודה חמה"
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Wi-Fi hotspot"
+msgstr "נקודה חמה אלחוטית"
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Network name"
+msgstr "שם הרשת"
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Generate password"
+msgstr "יצירת סיסמה"
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Turn On Wi-Fi Hotspot?"
+msgstr "להפעיל נקודה חמה אלחוטית?"
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+#, python-brace-format
+msgid "Turning on the hotspot will disconnect from “{network}”, and you will not have access to the internet it provides."
+msgstr "הפעלת הנקודה החמה תנתק את החיבור אל ״{network}״ ולא תהיה גישה לאינטרנט דרך רשת זו."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Turn on"
+msgstr "הפעלה"
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Share this computer's internet connection by creating a Wi-Fi network other devices can join. The connection to share must come from a source other than Wi-Fi."
+msgstr "אפשר לשתף את חיבור האינטרנט של המחשב על ידי יצירת רשת אלחוטית שהתקנים אחרים יוכלו להצטרף אליה. החיבור שישותף חייב להגיע ממקור שאינו Wi-Fi."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Turn on Wi-Fi to use the hotspot."
+msgstr "יש להפעיל Wi-Fi כדי להשתמש בנקודה החמה."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "System policy prohibits use as a hotspot."
+msgstr "מדיניות המערכת אוסרת שימוש בנקודה חמה."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+#, python-brace-format
+msgid "Other devices can join “{network}” with the password below. Turn off the hotspot to use Wi-Fi on this computer."
+msgstr "התקנים אחרים יכולים להצטרף לרשת ״{network}״ עם הסיסמה שלמטה. כדי להשתמש ב־Wi-Fi במחשב הזה יש לכבות את הנקודה החמה."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Network name cannot be empty."
+msgstr "שם הרשת אינו יכול להיות ריק."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "Network name is too long."
+msgstr "שם הרשת ארוך מדי."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "The password must have at least 8 characters."
+msgstr "הסיסמה חייבת להכיל לפחות 8 תווים."
+
+#: src/pages/network/hotspot/hotspotpage.cpp
+msgid "The password must have at most 63 characters."
+msgstr "הסיסמה יכולה להכיל עד 63 תווים."
+
+#: src/pages/network/networkpage.cpp src/window/pagelist.cpp
+msgid "Network"
+msgstr "רשת"
+
+#: src/pages/network/networkpage.cpp src/pages/network/vpn/vpnpage.cpp
+#: src/window/pagelist.cpp
+msgid "VPN"
+msgstr "VPN"
+
+#: src/pages/network/networkpage.cpp src/pages/network/proxy/proxypage.cpp
+#: src/window/pagelist.cpp
+msgid "Proxy"
+msgstr "שרת מתווך"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "No proxy"
+msgstr "ללא שרת מתווך"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "Use proxy auto configuration URL"
+msgstr "שימוש בכתובת להגדרה אוטומטית של השרת המתווך"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "Use manually specified proxy configuration"
+msgstr "הגדרה ידנית של השרת המתווך"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "Select file"
+msgstr "בחירת קובץ"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "HTTP proxy"
+msgstr "שרת מתווך ל־HTTP"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "Port"
+msgstr "פתחה"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "Also use this proxy for FTP"
+msgstr "שימוש בשרת הזה גם ל־FTP"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "FTP proxy"
+msgstr "שרת מתווך ל־FTP"
+
+#: src/pages/network/proxy/proxypage.cpp
+msgid "SOCKS proxy"
+msgstr "שרת מתווך מסוג SOCKS"
+
+#. TRANSLATORS: keep the ASCII parentheses and the pattern in them unchanged.
+#: src/pages/network/vpn/vpndialogs.cpp
+#, python-brace-format
+msgid "VPN configurations ({patterns})"
+msgstr "הגדרות VPN ‏({patterns})"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Add VPN"
+msgstr "הוספת VPN"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+#, python-brace-format
+msgid "{type} (Not Installed)"
+msgstr "{type} (לא מותקן)"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Type"
+msgstr "סוג"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Status"
+msgstr "מצב"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Export to file…"
+msgstr "ייצוא לקובץ…"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Export VPN Configuration"
+msgstr "ייצוא הגדרות VPN"
+
+#: src/pages/network/vpn/vpndialogs.cpp
+msgid "Remove VPN"
+msgstr "הסרת VPN"
+
+#: src/pages/network/vpn/vpndialogs.cpp src/pages/network/vpn/vpnpage.cpp
+msgid "Connecting…"
+msgstr "מתבצעת התחברות…"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Show advanced options"
+msgstr "הצגת אפשרויות מתקדמות"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Hide advanced options"
+msgstr "הסתרת אפשרויות מתקדמות"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Asked on connect"
+msgstr "בקשה בעת ההתחברות"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Choose…"
+msgstr "בחירה…"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Private key"
+msgstr "מפתח פרטי"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Interface name"
+msgstr "שם הממשק"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "From the name"
+msgstr "לפי השם"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Listen port"
+msgstr "פתחת האזנה"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Automatic"
+msgstr "אוטומטי"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Firewall mark"
+msgstr "סימון חומת אש"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "MTU"
+msgstr "MTU"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Add routes for the peers' allowed IPs"
+msgstr "הוספת נתיבים לכתובות ה־IP המותרות של העמיתים"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Add peer"
+msgstr "הוספת עמית"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Peer"
+msgstr "עמית"
+
+#: src/pages/network/vpn/vpneditor.cpp src/pages/privacy/privacypage.cpp
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Remove"
+msgstr "הסרה"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Public key"
+msgstr "מפתח ציבורי"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Preshared key"
+msgstr "מפתח משותף מראש"
+
+#. TRANSLATORS: a placeholder: the stored key stays unless a new one is typed.
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Kept"
+msgstr "נשמר"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Endpoint"
+msgstr "נקודת קצה"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Allowed IPs"
+msgstr "כתובות IP מותרות"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "All traffic"
+msgstr "כל התעבורה"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Keepalive"
+msgstr "שמירת החיבור פעיל"
+
+#: src/pages/network/vpn/vpneditor.cpp
+#, python-brace-format
+msgid "Peer {number}"
+msgstr "עמית {number}"
+
+#: src/pages/network/vpn/vpneditor.cpp
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Name"
+msgstr "שם"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Available to all users"
+msgstr "זמין לכל המשתמשים"
+
+#: src/pages/network/vpn/vpneditor.cpp
+msgid "Use only for resources on its network"
+msgstr "שימוש רק למשאבים שברשת הזאת"
+
+#: src/pages/network/vpn/vpneditor.cpp
+#, python-brace-format
+msgid "Install {package} to set up this kind of VPN."
+msgstr "יש להתקין את {package} כדי להגדיר חיבור VPN מסוג זה."
+
+#: src/pages/network/vpn/vpnformmodel.cpp
+msgid "Saved for all"
+msgstr "נשמר לכל המשתמשים"
+
+#: src/pages/network/vpn/vpnformmodel.cpp
+msgid "Saved"
+msgstr "נשמר"
+
+#: src/pages/network/vpn/vpnformmodel.cpp
+msgid "Ask each time"
+msgstr "לשאול בכל פעם"
+
+#: src/pages/network/vpn/vpnformmodel.cpp
+msgid "Not needed"
+msgstr "אין צורך"
+
+#: src/pages/network/vpn/vpnpage.cpp
+msgid "Add your user name to connect."
+msgstr "יש להוסיף את שם המשתמש שלך כדי להתחבר."
+
+#: src/pages/network/vpn/vpnpage.cpp
+msgid "Add VPN…"
+msgstr "הוספת VPN…"
+
+#: src/pages/network/vpn/vpnpage.cpp
+msgid "Import from file…"
+msgstr "ייבוא מקובץ…"
+
+#: src/pages/network/vpn/vpnpage.cpp
+msgid "Import VPN Configuration"
+msgstr "ייבוא הגדרות VPN"
+
+#: src/pages/network/vpn/vpnpage.cpp
+msgid "Importing…"
+msgstr "מתבצע ייבוא…"
+
+#: src/pages/network/vpn/vpnpage.cpp
+msgid "Import the configuration file your VPN provider gives you, such as an OpenVPN .ovpn or a WireGuard .conf file."
+msgstr "יש לייבא את קובץ ההגדרות שקיבלת מספק ה־VPN, למשל קובץ ‎.ovpn של OpenVPN או קובץ ‎.conf של WireGuard."
+
+#. TRANSLATORS: a Wi-Fi network's security: none, anyone can join.
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Open"
+msgstr "פתיחה"
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "WPA Enterprise"
+msgstr "WPA Enterprise"
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "WPA2 Enterprise"
+msgstr "WPA2 Enterprise"
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "WPA3 Enterprise"
+msgstr "WPA3 Enterprise"
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Add Other Network"
+msgstr "הוספת רשת אחרת"
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+#, python-brace-format
+msgid "Join “{network}”"
+msgstr "הצטרפות אל ״{network}״"
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Username"
+msgstr "שם משתמש"
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "This network signs in with a certificate, which can't be set up here yet."
+msgstr "ההתחברות לרשת הזאת נעשית באמצעות אישור דיגיטלי. עדיין אי אפשר להגדיר אותו כאן."
+
+#: src/pages/network/wlan/newnetworkdialog.cpp
+msgid "Join"
+msgstr "הצטרפות"
+
+#: src/pages/network/wlan/wlanpage.cpp src/window/pagelist.cpp
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/pages/network/wlan/wlanpage.cpp
+msgid "Known networks"
+msgstr "רשתות מוכרות"
+
+#: src/pages/network/wlan/wlanpage.cpp
+msgid "Other networks"
+msgstr "רשתות אחרות"
+
+#: src/pages/network/wlan/wlanpage.cpp
+msgid "Add other…"
+msgstr "הוספת רשת אחרת…"
+
+#: src/pages/notifications/notificationspage.cpp src/window/pagelist.cpp
+msgid "Notifications"
+msgstr "התראות"
+
+#: src/pages/notifications/notificationspage.cpp
+msgid "Do Not Disturb"
+msgstr "נא לא להפריע"
+
+#: src/pages/notifications/notificationspage.cpp
+msgid "Applications"
+msgstr "יישומים"
+
+#: src/pages/notifications/notificationspage.cpp
+msgid "Applications appear here after they send a notification."
+msgstr "יישומים יופיעו כאן לאחר שישלחו התראה."
+
+#: src/pages/notifications/notificationspage.cpp
+msgid "Notifications that skip the banner still go to the Notification Center. Turned off, they are dropped."
+msgstr "התראות ללא כרזה עדיין מגיעות למרכז ההתראות. כשההתראות כבויות הן נמחקות."
+
+#: src/pages/notifications/notificationspage.cpp
+msgid "Banners"
+msgstr "כרזות"
+
+#: src/pages/notifications/notificationspage.cpp
+msgid "Notification Center only"
+msgstr "מרכז ההתראות בלבד"
+
+#: src/pages/power/powerpage.cpp
+#, python-brace-format
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} דק׳"
+msgstr[1] "{n} דקות"
+
+#: src/pages/power/powerpage.cpp
+msgid "Power save"
+msgstr "חיסכון בחשמל"
+
+#: src/pages/power/powerpage.cpp
+msgid "Balanced"
+msgstr "מאוזן"
+
+#: src/pages/power/powerpage.cpp
+msgid "Performance"
+msgstr "ביצועים"
+
+#: src/pages/power/powerpage.cpp src/window/pagelist.cpp
+msgid "Power"
+msgstr "חשמל"
+
+#: src/pages/power/powerpage.cpp
+msgid "Turn off display when inactive on battery"
+msgstr "כיבוי הצג בחוסר פעילות בעת שימוש בסוללה"
+
+#: src/pages/power/powerpage.cpp
+msgid "Reduces performance and power consumption."
+msgstr "הפחתת הביצועים וצריכת החשמל."
+
+#: src/pages/power/powerpage.cpp
+msgid "Standard performance and power consumption."
+msgstr "ביצועים וצריכת חשמל רגילים."
+
+#: src/pages/power/powerpage.cpp
+msgid "Higher performance, with more power consumption and heat."
+msgstr "ביצועים גבוהים יותר במחיר צריכת חשמל מוגברת והתחממות."
+
+#: src/pages/power/powerpage.cpp
+msgid "Performance is limited because the computer is on your lap."
+msgstr "הביצועים מוגבלים כי המחשב מונח על הברכיים."
+
+#: src/pages/power/powerpage.cpp
+msgid "Performance is limited because the computer is too hot."
+msgstr "הביצועים מוגבלים כי המחשב חם מדי."
+
+#: src/pages/power/powerpage.cpp
+msgid "Performance is currently limited."
+msgstr "הביצועים מוגבלים כעת."
+
+#: src/pages/power/powerpage.cpp
+msgid "Turn off display when inactive on power adapter"
+msgstr "כיבוי הצג בחוסר פעילות בעת חיבור לחשמל"
+
+#: src/pages/power/powerpage.cpp
+msgid "Turn off display when inactive"
+msgstr "כיבוי הצג בחוסר פעילות"
+
+#: src/pages/power/powerpage.cpp
+msgid "Prevent automatic sleeping on power adapter when the display is off"
+msgstr "מניעת מעבר אוטומטי לשינה כשהצג כבוי והמחשב מחובר לחשמל"
+
+#: src/pages/power/powerpage.cpp
+msgid "Prevent automatic sleeping when the display is off"
+msgstr "מניעת מעבר אוטומטי לשינה כשהצג כבוי"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access"
+msgstr "גישה להתקנים"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgctxt "device access"
+msgid "Camera"
+msgstr "מצלמה"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Microphone"
+msgstr "מיקרופון"
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "Device access settings are unavailable."
+msgstr "הגדרות הגישה להתקנים אינן זמינות."
+
+#: src/pages/privacy/deviceaccess.cpp
+msgid "These settings apply to all users on this computer."
+msgstr "ההגדרות האלה חלות על כל המשתמשים במחשב."
+
+#: src/pages/privacy/privacypage.cpp src/window/pagelist.cpp
+msgid "Privacy"
+msgstr "פרטיות"
+
+#: src/pages/privacy/privacypage.cpp
+msgid "Computer control"
+msgstr "שליטה במחשב"
+
+#: src/pages/privacy/privacypage.cpp
+msgid "Computer control is managed by the Cutefish compositor, which is not running."
+msgstr "השליטה במחשב מנוהלת על ידי מנהל התצוגה של Cutefish שאינו פועל כעת."
+
+#: src/pages/privacy/privacypage.cpp
+msgid "No apps are allowed to control this computer without asking."
+msgstr "אין יישומים שמורשים לשלוט במחשב בלי לבקש אישור."
+
+#: src/pages/privacy/privacypage.cpp
+msgid "An app you always allow can let its agent see the screen and use the pointer and keyboard without asking first. The Stop button in the menu bar still shows while it is in control."
+msgstr "יישום שקיבל אישור קבוע יכול לאפשר לסוכן שלו לראות את המסך ולהשתמש בסמן ובמקלדת ללא בקשת אישור מראש. לחצן העצירה ממשיך להופיע בשורת התפריטים בזמן השליטה."
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Add Custom Shortcut"
+msgstr "הוספת קיצור מותאם אישית"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Edit Custom Shortcut"
+msgstr "עריכת קיצור מותאם אישית"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "e.g. Launcher"
+msgstr "למשל משגר"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "Command"
+msgstr "פקודה"
+
+#: src/pages/shortcuts/customcommanddialog.cpp
+msgid "The command runs through the shell, as if typed in a terminal. After saving, choose the keys that run it."
+msgstr "הפקודה תופעל במעטפת כאילו הוקלדה במסוף. לאחר השמירה יש לבחור את המקשים שיפעילו אותה."
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Press the new shortcut…"
+msgstr "יש ללחוץ על צירוף המקשים החדש…"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Press the shortcut…"
+msgstr "יש ללחוץ על צירוף המקשים…"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "No shortcut. Add one below."
+msgstr "אין קיצור. אפשר להוסיף אחד למטה."
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Add shortcut"
+msgstr "הוספת קיצור"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Restore default"
+msgstr "שחזור ברירת המחדל"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Edit…"
+msgstr "עריכה…"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+msgid "Change"
+msgstr "שינוי"
+
+#: src/pages/shortcuts/shortcuteditdialog.cpp
+#, python-brace-format
+msgid "Runs: {command}"
+msgstr "הפקודה שתופעל: {command}"
+
+#. TRANSLATORS: the group of keyboard shortcuts that act on windows.
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Windows"
+msgstr "חלונות"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Desks"
+msgstr "שולחנות עבודה"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Screenshots and Recording"
+msgstr "צילומי מסך והקלטה"
+
+#. TRANSLATORS: the group of keyboard shortcuts the user made to run commands.
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Custom Shortcuts"
+msgstr "קיצורים מותאמים אישית"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Open Apps"
+msgstr "פתיחת יישומים"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Lock the screen"
+msgstr "נעילת המסך"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Show the clipboard history"
+msgstr "הצגת ההיסטוריה של הלוח"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to the next window"
+msgstr "מעבר לחלון הבא"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to the previous window"
+msgstr "מעבר לחלון הקודם"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Show all windows"
+msgstr "הצגת כל החלונות"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Show the desktop"
+msgstr "הצגת שולחן העבודה"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Maximize or restore the window"
+msgstr "הגדלת החלון או החזרתו לגודל הקודם"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Minimize the window"
+msgstr "מזעור החלון"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Quit the application"
+msgstr "סגירת היישום"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Hide the application"
+msgstr "הסתרת היישום"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Hide other applications"
+msgstr "הסתרת היישומים האחרים"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Toggle full screen"
+msgstr "מעבר למסך מלא או יציאה ממנו"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Snap the window to the left"
+msgstr "הצמדת החלון לשמאל"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Snap the window to the right"
+msgstr "הצמדת החלון לימין"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Close the window"
+msgstr "סגירת החלון"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Move the window to the next display"
+msgstr "העברת החלון לצג הבא"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to the desk on the left"
+msgstr "מעבר לשולחן העבודה שמשמאל"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to the desk on the right"
+msgstr "מעבר לשולחן העבודה שמימין"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Move the window to the desk on the left"
+msgstr "העברת החלון לשולחן העבודה שמשמאל"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Move the window to the desk on the right"
+msgstr "העברת החלון לשולחן העבודה שמימין"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Add a desk"
+msgstr "הוספת שולחן עבודה"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Remove the desk"
+msgstr "הסרת שולחן העבודה"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 1"
+msgstr "מעבר לשולחן עבודה 1"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 2"
+msgstr "מעבר לשולחן עבודה 2"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 3"
+msgstr "מעבר לשולחן עבודה 3"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 4"
+msgstr "מעבר לשולחן עבודה 4"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 5"
+msgstr "מעבר לשולחן עבודה 5"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 6"
+msgstr "מעבר לשולחן עבודה 6"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 7"
+msgstr "מעבר לשולחן עבודה 7"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to desk 8"
+msgstr "מעבר לשולחן עבודה 8"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Show the window on every desk"
+msgstr "הצגת החלון בכל שולחנות העבודה"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Save a picture of the screen"
+msgstr "שמירת צילום של המסך"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Copy a picture of the screen"
+msgstr "העתקת צילום של המסך"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Save a picture of the selected area"
+msgstr "שמירת צילום של האזור שנבחר"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Copy a picture of the selected area"
+msgstr "העתקת צילום של האזור שנבחר"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Screenshot and recording options"
+msgstr "אפשרויות צילום מסך והקלטה"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Stop screen recording"
+msgstr "עצירת הקלטת המסך"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "The shortcut service is not available."
+msgstr "שירות הקיצורים אינו זמין."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+#, python-brace-format
+msgid "This shortcut is already used by “{action}”."
+msgstr "הקיצור הזה כבר משמש לפעולה ״{action}״."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+#, python-brace-format
+msgid "This shortcut is used by “{action}”. Press it again to reassign it."
+msgstr "הקיצור משמש לפעולה ״{action}״. כדי לשייך אותו מחדש יש ללחוץ עליו שוב."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Include Control, Option or Command, or use a function key."
+msgstr "יש לכלול את Control, Option או Command או להשתמש במקש פונקציה."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Include Ctrl, Alt or Meta, or use a function key."
+msgstr "יש לכלול את Ctrl, Alt או Meta או להשתמש במקש פונקציה."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Shift cannot be the only modifier. Add Control, Option or Command."
+msgstr "Shift אינו יכול להיות מקש השינוי היחיד. יש להוסיף Control, Option או Command."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Shift cannot be the only modifier. Add Ctrl, Alt or Meta."
+msgstr "Shift אינו יכול להיות מקש השינוי היחיד. יש להוסיף Ctrl, Alt או Meta."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "This key cannot be used in a shortcut."
+msgstr "אי אפשר להשתמש במקש הזה בקיצור."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "This action already has the maximum of five shortcuts."
+msgstr "לפעולה הזאת כבר הוגדר המספר המרבי של חמישה קיצורים."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Shortcuts without both Control and Command may be intercepted before applications see them. Press it again to keep it."
+msgstr "ייתכן שקיצורים שאינם כוללים גם Control וגם Command ייקלטו לפני שיגיעו ליישומים. כדי לשמור את הקיצור יש ללחוץ עליו שוב."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Shortcuts without Meta may be intercepted before applications see them. Press it again to keep it."
+msgstr "ייתכן שקיצורים ללא Meta ייקלטו לפני שיגיעו ליישומים. כדי לשמור את הקיצור יש ללחוץ עליו שוב."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Some default shortcuts are in use by other actions and were not restored."
+msgstr "חלק מקיצורי ברירת המחדל משמשים לפעולות אחרות ולא שוחזרו."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "This shortcut no longer exists."
+msgstr "הקיצור הזה אינו קיים עוד."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Enter the command to run."
+msgstr "יש להזין את הפקודה להפעלה."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "You have reached the maximum number of custom shortcuts."
+msgstr "הגעת למספר המרבי של קיצורים מותאמים אישית."
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "The shortcut could not be changed."
+msgstr "לא ניתן לשנות את הקיצור."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
+msgstr "קיצורי המקשים מנוהלים על ידי מנהל התצוגה של Cutefish שאינו פועל כעת."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Add custom shortcut…"
+msgstr "הוספת קיצור מותאם אישית…"
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Restore all defaults"
+msgstr "שחזור כל ברירות המחדל"
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Click a system shortcut to change it. Shortcuts with both Control and Command are the safest choice: applications never get them."
+msgstr "לחיצה על קיצור מערכת מאפשרת לשנות אותו. עדיף לבחור קיצור שכולל גם Control וגם Command, כי יישומים לעולם אינם מקבלים אותו."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Click a system shortcut to change it. Shortcuts with Meta are the safest choice: applications never use them."
+msgstr "לחיצה על קיצור מערכת מאפשרת לשנות אותו. עדיף לבחור קיצור שכולל Meta, כי יישומים אינם משתמשים בו."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Every shortcut goes back to its default. Your changes will be lost."
+msgstr "כל הקיצורים יחזרו לברירות המחדל. השינויים שביצעת יאבדו."
+
+#: src/pages/shortcuts/shortcutspage.cpp
+msgid "Restore"
+msgstr "שחזור"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Stop"
+msgstr "עצירה"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp src/window/pagelist.cpp
+msgid "Software Update"
+msgstr "עדכון תוכנה"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Updates"
+msgstr "עדכונים"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Restart Now?"
+msgstr "להפעיל מחדש עכשיו?"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "The applications close and the computer starts again, which finishes installing the updates. Save your work first."
+msgstr "היישומים ייסגרו והמחשב יופעל מחדש כדי להשלים את התקנת העדכונים. יש לשמור את העבודה תחילה."
+
+#. TRANSLATORS: the button that restarts the computer.
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Restart"
+msgstr "הפעלה מחדש"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Checking for updates…"
+msgstr "מתבצעת בדיקת עדכונים…"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "The system is up to date"
+msgstr "המערכת מעודכנת"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Check Now"
+msgstr "בדיקה כעת"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+#, python-brace-format
+msgid "{n} update available"
+msgid_plural "{n} updates available"
+msgstr[0] "עדכון {n} זמין"
+msgstr[1] "{n} עדכונים זמינים"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "You can keep working while they install."
+msgstr "אפשר להמשיך לעבוד במהלך ההתקנה."
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Update Now"
+msgstr "עדכון כעת"
+
+#. TRANSLATORS: {percent} is how far the update has come, such as 80.
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+#, python-brace-format
+msgid "Installing updates… {percent}%"
+msgstr "מתבצעת התקנת עדכונים… {percent}%"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Installing updates…"
+msgstr "מתבצעת התקנת עדכונים…"
+
+#. TRANSLATORS: {percent} is how far the update has come, such as 42.
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+#, python-brace-format
+msgid "Downloading updates… {percent}%"
+msgstr "מתבצעת הורדת עדכונים… {percent}%"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Downloading updates…"
+msgstr "מתבצעת הורדת עדכונים…"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Updates installed"
+msgstr "העדכונים הותקנו"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Restart the computer to finish installing them."
+msgstr "יש להפעיל מחדש את המחשב כדי להשלים את ההתקנה."
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "The updates could not be installed"
+msgstr "לא ניתן להתקין את העדכונים"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Cannot check for updates"
+msgstr "לא ניתן לבדוק אם יש עדכונים"
+
+#: src/pages/softwareupdate/softwareupdatepage.cpp
+msgid "Check the network connection and try again."
+msgstr "יש לבדוק את החיבור לרשת ולנסות שוב."
+
+#: src/pages/sound/soundpage.cpp
+msgid "Virtual"
+msgstr "וירטואלי"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Built-in"
+msgstr "מובנה"
+
+#: src/pages/sound/soundpage.cpp src/window/pagelist.cpp
+msgid "Sound"
+msgstr "צליל"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Connecting to the audio service…"
+msgstr "מתבצעת התחברות לשירות השמע…"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Dismiss"
+msgstr "סגירה"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Output"
+msgstr "פלט"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Input"
+msgstr "קלט"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Output volume"
+msgstr "עוצמת הפלט"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Balance"
+msgstr "איזון"
+
+#: src/pages/sound/soundpage.cpp src/widgets/sliderrow.cpp
+msgctxt "balance"
+msgid "Left"
+msgstr "שמאל"
+
+#: src/pages/sound/soundpage.cpp src/widgets/sliderrow.cpp
+msgctxt "balance"
+msgid "Right"
+msgstr "ימין"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Input volume"
+msgstr "עוצמת הקלט"
+
+#: src/pages/sound/soundpage.cpp
+msgid "Input level"
+msgstr "רמת הקלט"
+
+#: src/pages/sound/soundpage.cpp
+#, python-brace-format
+msgid "Could not apply the audio change: {error}"
+msgstr "לא ניתן להחיל את השינוי בהגדרות השמע. פרטי השגיאה: {error}"
+
+#: src/pages/sound/soundpage.cpp
+msgid "No input devices"
+msgstr "אין התקני קלט"
+
+#: src/pages/sound/soundpage.cpp
+msgid "No output devices"
+msgstr "אין התקני פלט"
+
+#: src/pages/touchpad/touchpadpage.cpp src/window/pagelist.cpp
+msgid "Touchpad"
+msgstr "משטח מגע"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Enable"
+msgstr "הפעלה"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Disable when a mouse is connected"
+msgstr "השבתה כשמחובר עכבר"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Disable while typing"
+msgstr "השבתה בזמן הקלדה"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Tap to click"
+msgstr "הקשה כלחיצה"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Tap and drag"
+msgstr "הקשה וגרירה"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Secondary click"
+msgstr "לחיצה משנית"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Two-finger press"
+msgstr "לחיצה בשתי אצבעות"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Bottom-right corner press"
+msgstr "לחיצה בפינה הימנית התחתונה"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Scroll speed"
+msgstr "מהירות הגלילה"
+
+#: src/pages/touchscreen/touchscreenpage.cpp src/window/pagelist.cpp
+msgid "Touchscreen"
+msgstr "מסך מגע"
+
+#: src/pages/wallpaper/wallpapergrid.cpp src/pages/wallpaper/wallpaperpage.cpp
+msgid "Add wallpaper"
+msgstr "הוספת תמונת רקע"
+
+#. TRANSLATORS: the number of wallpapers after a section's title, such as "(12)".
+#: src/pages/wallpaper/wallpapergrid.cpp
+#, python-brace-format
+msgid "({count})"
+msgstr "({count})"
+
+#: src/pages/wallpaper/wallpapergrid.cpp
+msgid "Show less"
+msgstr "הצגת פחות"
+
+#: src/pages/wallpaper/wallpapergrid.cpp
+msgid "Show all"
+msgstr "הצגת הכול"
+
+#: src/pages/wallpaper/wallpaperpage.cpp src/window/pagelist.cpp
+msgid "Wallpaper"
+msgstr "תמונת רקע"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Your wallpapers"
+msgstr "תמונות הרקע שלך"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgctxt "wallpaper section"
+msgid "System"
+msgstr "מערכת"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Colors"
+msgstr "צבעים"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Choose file…"
+msgstr "בחירת קובץ…"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Choose folder…"
+msgstr "בחירת תיקייה…"
+
+#: src/pages/wallpaper/wallpaperpage.cpp
+msgid "Add Wallpaper Folder"
+msgstr "הוספת תיקיית תמונות רקע"
+
+#: src/widgets/searchfield.h src/window/sidebar.cpp
+msgid "Search"
+msgstr "חיפוש"
+
+#: src/window/page.cpp
+msgid "This page is not ported yet."
+msgstr "העמוד הזה עדיין לא הותאם למערכת."
+
+#: src/window/pagelist.cpp
+msgid "wireless, WLAN, network, internet, password, DNS, IP address"
+msgstr "אלחוטי, WLAN, רשת, אינטרנט, סיסמה, DNS, כתובת IP"
+
+#: src/window/pagelist.cpp
+msgid "wired, LAN, network, internet, cable, IP address"
+msgstr "קווי, LAN, רשת, אינטרנט, כבל, כתובת IP"
+
+#: src/window/pagelist.cpp
+msgid "wireless, devices, pairing, headphones"
+msgstr "אלחוטי, התקנים, צימוד, אוזניות"
+
+#: src/window/pagelist.cpp
+msgid "VPN, proxy, hotspot, tethering, internet"
+msgstr "VPN, שרת מתווך, נקודה חמה, שיתוף חיבור, אינטרנט"
+
+#: src/window/pagelist.cpp
+msgid "charge, charging limit, battery health, capacity, history, percentage"
+msgstr "טעינה, מגבלת טעינה, תקינות הסוללה, קיבולת, היסטוריה, אחוזים"
+
+#: src/window/pagelist.cpp
+msgid "theme, dark mode, light mode, accent color, dim wallpaper"
+msgstr "ערכת נושא, מצב כהה, מצב בהיר, צבע הדגשה, עמעום רקע"
+
+#: src/window/pagelist.cpp
+msgid "taskbar, position, size, auto hide, glass effect"
+msgstr "שורת משימות, מיקום, גודל, הסתרה אוטומטית, אפקט זכוכית"
+
+#: src/window/pagelist.cpp
+msgid "monitor, screen, resolution, refresh rate, scaling, brightness, rotation"
+msgstr "צג, מסך, רזולוציה, קצב רענון, קנה מידה, בהירות, סיבוב"
+
+#: src/window/pagelist.cpp
+msgid "top bar, controls, Wi-Fi, Bluetooth, battery, sound, volume"
+msgstr "סרגל עליון, פקדים, Wi-Fi, Bluetooth, סוללה, צליל, עוצמת קול"
+
+#: src/window/pagelist.cpp
+msgid "background, desktop picture, image"
+msgstr "רקע, תמונת שולחן עבודה, תמונה"
+
+#: src/window/pagelist.cpp
+msgid "do not disturb, banners, alerts"
+msgstr "נא לא להפריע, כרזות, התראות"
+
+#: src/window/pagelist.cpp
+msgid "audio, volume, speakers, headphones, microphone, input, output"
+msgstr "שמע, עוצמת קול, רמקולים, אוזניות, מיקרופון, קלט, פלט"
+
+#: src/window/pagelist.cpp
+msgid "computer control, agents, allowed apps, permissions, device access, camera, microphone"
+msgstr "שליטה במחשב, סוכנים, יישומים מורשים, הרשאות, גישה להתקנים, מצלמה, מיקרופון"
+
+#: src/window/pagelist.cpp
+msgid "energy, performance, power saving, sleep, turn off display"
+msgstr "אנרגיה, ביצועים, חיסכון בחשמל, שינה, כיבוי צג"
+
+#: src/window/pagelist.cpp
+msgid "fingerprint reader, sensor, biometrics, unlock, authenticate, scan, finger"
+msgstr "קורא טביעות אצבע, חיישן, זיהוי ביומטרי, ביטול נעילה, אימות, סריקה, אצבע"
+
+#: src/window/pagelist.cpp
+msgid "accounts, password, login, administrator, avatar"
+msgstr "חשבונות, סיסמה, כניסה, מנהל מערכת, תמונת פרופיל"
+
+#: src/window/pagelist.cpp
+msgid "input method, key repeat, keyboard style"
+msgstr "שיטת קלט, חזרה על מקש, סגנון המקלדת"
+
+#: src/window/pagelist.cpp
+msgid "pointer speed, acceleration, natural scrolling, left-handed"
+msgstr "מהירות הסמן, האצה, גלילה טבעית, יד שמאל"
+
+#: src/window/pagelist.cpp
+msgid "trackpad, tap to click, natural scrolling, secondary click, pointer speed"
+msgstr "משטח מגע, הקשה כלחיצה, גלילה טבעית, לחיצה משנית, מהירות הסמן"
+
+#: src/window/pagelist.cpp
+msgid "touch, touch screen, touch panel"
+msgstr "מגע, מסך מגע, לוח מגע"
+
+#: src/window/pagelist.cpp
+msgid "system, version, kernel, processor, memory, storage, hardware"
+msgstr "מערכת, גרסה, ליבה, מעבד, זיכרון, אחסון, חומרה"
+
+#: src/window/pagelist.cpp
+msgid "region, locale, system language, country, formats, first day of week, measurement system, temperature"
+msgstr "אזור, הגדרות אזוריות, שפת המערכת, מדינה, תבניות, היום הראשון בשבוע, שיטת המידות, טמפרטורה"
+
+#: src/window/pagelist.cpp
+msgid "clock, time zone, 24-hour time, NTP, sync"
+msgstr "שעון, אזור זמן, שעון של 24 שעות, NTP, סנכרון"
+
+#: src/window/pagelist.cpp
+msgid "web browser, email client, terminal"
+msgstr "דפדפן, דואר אלקטרוני, מסוף"
+
+#: src/window/pagelist.cpp
+msgid "updates, upgrade, packages, security, install, restart"
+msgstr "עדכונים, שדרוג, חבילות, אבטחה, התקנה, הפעלה מחדש"
+
+#: src/window/pagelist.cpp
+msgid "VPN, WireGuard, OpenVPN, tunnel, network"
+msgstr "VPN, WireGuard, OpenVPN, מנהרה, רשת"
+
+#: src/window/pagelist.cpp
+msgid "HTTP, HTTPS, SOCKS, FTP, PAC, network"
+msgstr "HTTP, HTTPS, SOCKS, FTP, PAC, רשת"
+
+#: src/window/pagelist.cpp
+msgid "tethering, share internet, access point, Wi-Fi, wireless"
+msgstr "שיתוף חיבור, שיתוף אינטרנט, נקודת גישה, Wi-Fi, אלחוטי"
+
+#: src/window/pagelist.cpp
+msgid "general font, fixed font, font size, anti-aliasing, hinting"
+msgstr "גופן כללי, גופן ברוחב קבוע, גודל גופן, החלקת קצוות, התאמת קווים"
+
+#: src/window/pagelist.cpp
+msgid "icons"
+msgstr "סמלים"
+
+#: src/window/pagelist.cpp
+msgid "cursor theme, cursor size, pointer"
+msgstr "ערכת סמנים, גודל הסמן, מצביע"
+
+#: src/window/pagelist.cpp
+msgid "Keyboard Layout"
+msgstr "פריסת מקלדת"
+
+#: src/window/pagelist.cpp
+msgid "input source"
+msgstr "מקור קלט"
+
+#: src/window/pagelist.cpp
+msgid "screen corners, show desktop, show all windows"
+msgstr "פינות המסך, הצגת שולחן העבודה, הצגת כל החלונות"
+
+#: src/window/pagelist.cpp
+msgid "hotkeys, key bindings"
+msgstr "מקשים חמים, קיצורי מקשים"
+
+#: src/window/pagelist.cpp
+msgid "license, copyright, source code, open source"
+msgstr "רישיון, זכויות יוצרים, קוד מקור, קוד פתוח"
+
+#: src/window/settingswindow.cpp cutefish-settings.desktop
+msgid "Settings"
+msgstr "הגדרות"
+
+#: src/window/sidebar.cpp
+msgid "No results"
+msgstr "אין תוצאות"
