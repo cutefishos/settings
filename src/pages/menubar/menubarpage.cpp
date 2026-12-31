@@ -16,6 +16,7 @@
 #include "widgets/listrow.h"
 #include "widgets/rowicon.h"
 #include "widgets/sections.h"
+#include "widgets/segmentedrow.h"
 #include "window/page.h"
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
@@ -43,11 +44,23 @@ public:
         : m_menuBar(dbus::Connection::session(), "org.cutefish.MenuBar", "/MenuBar", "org.cutefish.MenuBar")
     {
         const Settings shell(paths::cutefishConfig("shell"));
+        // An older shell cannot change visibility. Omit the row there.
+        if (m_menuBar.connection())
+            m_visibility = m_menuBar.property<int32_t>("visibility").value_or(-1);
         m_wifi = shell.boolValue("MenuBar/ShowWiFi", true);
         m_battery = shell.boolValue("MenuBar/ShowBattery", true);
         m_sound = shell.boolValue("MenuBar/ShowSound", true);
         m_bluetooth = shell.boolValue("MenuBar/ShowBluetooth", false);
         m_background = shell.boolValue("MenuBar/ShowBackground", false);
+    }
+
+    int visibility() const { return m_visibility; }
+    void setVisibility(int visibility)
+    {
+        if (visibility == m_visibility)
+            return;
+        m_menuBar.send("setVisibility", int32_t(visibility));
+        m_visibility = visibility;
     }
 
     bool isControlShown(const std::string& control) const
@@ -87,6 +100,7 @@ public:
 
 private:
     dbus::Proxy m_menuBar;
+    int m_visibility = -1;
     bool m_wifi = true;
     bool m_battery = true;
     bool m_sound = true;
@@ -142,6 +156,14 @@ public:
         : Page(window, tr("Menu Bar"))
     {
         Card* appearance = content()->addChild<Card>(Card::Style::List);
+        if (m_settings.visibility() >= 0) {
+            SegmentedRow* mode = appearance->addChild<SegmentedRow>(
+                    tr("Display mode"), std::vector<std::string>{tr("Always show"), tr("Always hide"), tr("Smart hide")});
+            mode->control()->setName("menubar:displayMode");
+            mode->control()->setCurrentIndex(m_settings.visibility());
+            mode->control()->onCurrentChanged = [this](int index) { m_settings.setVisibility(index); };
+        }
+
         SwitchRow* background = appearance->addChild<SwitchRow>(tr("Show menu bar background"));
         background->setName("menubar:background");
         background->control()->setName("menubar:backgroundSwitch");

@@ -98,3 +98,32 @@ TEST(MenuBarPage, TheBackgroundSwitchTellsTheMenuBar)
     std::lock_guard guard(mutex);
     EXPECT_EQ(calls.size(), 1u);
 }
+
+TEST(MenuBarPage, ChangesOnlyTheMenuBarVisibility)
+{
+    if (!settings::testing::hasSessionBus())
+        GTEST_SKIP() << "no session bus";
+    std::mutex mutex;
+    std::vector<int32_t> calls;
+    ServiceThread service("org.cutefish.MenuBar", [&](dbus::Connection& bus) {
+        auto object = std::make_shared<dbus::Object>(&bus, "/MenuBar", "org.cutefish.MenuBar");
+        object->addProperty("visibility", [] { return int32_t(0); });
+        object->addMethod("setVisibility", [&](int32_t mode) {
+            std::lock_guard guard(mutex);
+            calls.push_back(mode);
+        });
+        object->publish();
+        return object;
+    });
+    ASSERT_TRUE(service.start());
+
+    Scenario scenario("menubar");
+    for (size_t index : {1, 2, 0})
+        ASSERT_TRUE(scenario.driver.chooseSegment("menubar:displayMode", index));
+    ASSERT_TRUE(TestDriver::waitFor([&] {
+        std::lock_guard guard(mutex);
+        return calls.size() >= 3;
+    }));
+    std::lock_guard guard(mutex);
+    EXPECT_EQ(calls, (std::vector<int32_t>{1, 2, 0}));
+}
