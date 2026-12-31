@@ -1342,6 +1342,31 @@ msgstr "Приложения, запущенные до метода ввода,
 msgid "Shortcut key"
 msgstr "Клавиша сочетаний"
 
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Keyboard layouts"
+msgstr "Раскладки клавиатуры"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "The default shortcut to switch layouts is Ctrl+Space. You can change it in Keyboard Shortcuts."
+msgstr "По умолчанию раскладки переключаются клавишами Ctrl+Пробел. Изменить сочетание можно в разделе «Сочетания клавиш»."
+
+#: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
+msgid "Could not apply the keyboard settings."
+msgstr "Не удалось применить настройки клавиатуры."
+
+#: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
+#: src/window/pagelist.cpp
+msgid "Keyboard model"
+msgstr "Модель клавиатуры"
+
+#: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
+msgid "Default model"
+msgstr "Модель по умолчанию"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Add or remove layouts"
+msgstr "Добавить или удалить раскладки"
+
 #: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
 msgid "Layout"
 msgstr "Раскладка"
@@ -1370,6 +1395,18 @@ msgstr "На любой клавиатуре клавиша рядом с про
 #: src/pages/keyboard/keyboardpage.cpp
 msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be changed in Keyboard Shortcuts."
 msgstr "Ctrl — клавиша сочетаний, Alt переключает окна. Сочетания можно изменить в разделе «Сочетания клавиш»."
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Search keyboard models"
+msgstr "Поиск моделей клавиатуры"
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Select a layout to add it and make it active. Clear its check mark to remove it."
+msgstr "Чтобы добавить раскладку и сразу включить её, выберите её в списке. Чтобы удалить раскладку, снимите галочку."
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No keyboard models found"
+msgstr "Модели клавиатур не найдены"
 
 #: src/pages/keyboard/layoutpage.cpp
 msgid "Search layouts"
@@ -2215,6 +2252,10 @@ msgstr "Открыть приложения"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Lock the screen"
 msgstr "Заблокировать экран"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to the next keyboard layout"
+msgstr "Переключиться на следующую раскладку"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Show the clipboard history"

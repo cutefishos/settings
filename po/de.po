@@ -1337,6 +1337,31 @@ msgstr "Anwendungen, die vor der Eingabemethode gestartet wurden, müssen eventu
 msgid "Shortcut key"
 msgstr "Kurzbefehltaste"
 
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Keyboard layouts"
+msgstr "Tastaturbelegungen"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "The default shortcut to switch layouts is Ctrl+Space. You can change it in Keyboard Shortcuts."
+msgstr "Mit Strg+Leertaste wechseln Sie standardmäßig die Belegung. Das Kürzel können Sie unter „Tastenkombinationen“ ändern."
+
+#: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
+msgid "Could not apply the keyboard settings."
+msgstr "Die Tastatureinstellungen konnten nicht übernommen werden."
+
+#: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
+#: src/window/pagelist.cpp
+msgid "Keyboard model"
+msgstr "Tastaturmodell"
+
+#: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
+msgid "Default model"
+msgstr "Standardmodell"
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Add or remove layouts"
+msgstr "Belegungen hinzufügen oder entfernen"
+
 #: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
 msgid "Layout"
 msgstr "Belegung"
@@ -1365,6 +1390,18 @@ msgstr "Die Taste neben der Leertaste dient als Befehlstaste und die daneben als
 #: src/pages/keyboard/keyboardpage.cpp
 msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be changed in Keyboard Shortcuts."
 msgstr "Strg ist die Kurzbefehltaste und Alt wechselt Fenster. Die Kurzbefehle lassen sich unter „Tastaturkurzbefehle“ ändern."
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Search keyboard models"
+msgstr "Tastaturmodelle suchen"
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Select a layout to add it and make it active. Clear its check mark to remove it."
+msgstr "Wählen Sie eine Belegung aus, um sie hinzuzufügen und zu aktivieren. Entfernen Sie das Häkchen, um sie zu löschen."
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No keyboard models found"
+msgstr "Keine Tastaturmodelle gefunden"
 
 #: src/pages/keyboard/layoutpage.cpp
 msgid "Search layouts"
@@ -2209,6 +2246,10 @@ msgstr "Apps öffnen"
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Lock the screen"
 msgstr "Bildschirm sperren"
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to the next keyboard layout"
+msgstr "Zur nächsten Tastaturbelegung wechseln"
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Show the clipboard history"
