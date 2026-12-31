@@ -44,6 +44,7 @@ static constexpr const char* kCustom = trNoop("Custom Shortcuts");
 static const Layout kLayouts[] = {
         {"toggle-app-list", kGeneral, trNoop("Open Apps")},
         {"lock-screen", kGeneral, trNoop("Lock the screen")},
+        {"next-keyboard-layout", kGeneral, trNoop("Switch to the next keyboard layout")},
         {"toggle-clipboard-history", kGeneral, trNoop("Show the clipboard history")},
 
         {"cycle-forward-mru", kWindows, trNoop("Switch to the next window")},

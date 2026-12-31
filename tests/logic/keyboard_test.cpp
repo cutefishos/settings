@@ -43,6 +43,21 @@ static constexpr const char* kRules = R"(<?xml version="1.0" encoding="UTF-8"?>
 </xkbConfigRegistry>
 )";
 
+TEST(KeyboardLayouts, ReadsPhysicalModelsSeparately)
+{
+    char path[] = "/tmp/settings-models-XXXXXX";
+    const int fd = mkstemp(path);
+    ASSERT_GE(fd, 0);
+    close(fd);
+    ASSERT_TRUE(cutefish::base::file::writeAtomically(path, kRules));
+    const auto models = readKeyboardModels(path);
+    unlink(path);
+    ASSERT_EQ(models.size(), 1u);
+    EXPECT_EQ(models[0].id, "pc105");
+    EXPECT_EQ(keyboardEntryName(models, "pc105"), "Generic 105-key PC");
+    EXPECT_EQ(keyboardEntryName(models, "unknown"), "unknown");
+}
+
 TEST(KeyboardLayouts, ReadsLayoutsAndVariantsSortedByName)
 {
     char path[] = "/tmp/settings-rules-XXXXXX";

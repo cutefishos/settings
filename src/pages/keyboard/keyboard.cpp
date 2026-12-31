@@ -10,6 +10,7 @@
 
 #include <expat.h>
 #include <unicode/ucol.h>
+#include <unicode/uloc.h>
 
 #include "base/file.h"
 
@@ -19,12 +20,12 @@ static constexpr const char* kRulesFile = "/usr/share/X11/xkb/rules/evdev.xml";
 
 namespace {
 
-// The layoutList of a rules file, walked the way xkeyboard-config nests it:
-// a layout's configItem, then its variants' configItems.
+// Both modelList and layoutList use configItems. Only layouts have variants.
 struct RulesReader
 {
-    std::vector<KeyboardLayout> layouts;
-    bool inLayoutList = false;
+    std::string_view list;
+    std::vector<KeyboardLayout> entries;
+    bool inList = false;
     bool inVariant = false;
     // The element whose text is being read: name or description.
     std::string* reading = nullptr;
@@ -34,9 +35,9 @@ struct RulesReader
 
     void start(std::string_view element)
     {
-        if (element == "layoutList") {
-            inLayoutList = true;
-        } else if (!inLayoutList) {
+        if (element == list) {
+            inList = true;
+        } else if (!inList) {
             return;
         } else if (element == "variant") {
             inVariant = true;
@@ -55,36 +56,37 @@ struct RulesReader
     void end(std::string_view element)
     {
         reading = nullptr;
-        if (!inLayoutList)
+        if (!inList)
             return;
-        if (element == "layoutList") {
-            inLayoutList = false;
+        if (element == list) {
+            inList = false;
         } else if (element == "variant") {
             inVariant = false;
         } else if (element == "configItem" && !name.empty()) {
             if (!inVariant)
                 layout = name;
             // A placeholder for a layout file the user writes by hand.
-            if (layout == "custom")
+            if (list == "layoutList" && layout == "custom")
                 return;
-            layouts.push_back({inVariant ? layout + "-" + name : layout,
-                               dgettext("xkeyboard-config", description.c_str())});
+            entries.push_back({inVariant ? layout + "-" + name : layout,
+                               description.empty() ? name : dgettext("xkeyboard-config", description.c_str())});
         }
     }
 };
 
 } // namespace
 
-std::vector<KeyboardLayout> readKeyboardLayouts(const std::string& path)
+static std::vector<KeyboardLayout> readEntries(const std::string& path, std::string_view list)
 {
     const std::optional<std::string> contents = cutefish::base::file::read(path);
     if (!contents) {
-        fprintf(stderr, "Cannot read keyboard layouts from %s\n", path.c_str());
+        fprintf(stderr, "Cannot read keyboard rules from %s\n", path.c_str());
         return {};
     }
     bind_textdomain_codeset("xkeyboard-config", "UTF-8");
 
     RulesReader reader;
+    reader.list = list;
     std::unique_ptr<XML_ParserStruct, decltype(&XML_ParserFree)> parser(XML_ParserCreate("UTF-8"), XML_ParserFree);
     XML_SetUserData(parser.get(), &reader);
     XML_SetElementHandler(
@@ -102,10 +104,13 @@ std::vector<KeyboardLayout> readKeyboardLayouts(const std::string& path)
 
     // By name in the user's language, ignoring case.
     UErrorCode status = U_ZERO_ERROR;
-    std::unique_ptr<UCollator, decltype(&ucol_close)> collator(ucol_open(nullptr, &status), ucol_close);
+    // ICU maps the C locale to en_US_POSIX, which orders upper case ahead
+    // of lower case even at secondary strength. Use root collation there.
+    const char* locale = std::string_view(uloc_getDefault()) == "en_US_POSIX" ? "" : nullptr;
+    std::unique_ptr<UCollator, decltype(&ucol_close)> collator(ucol_open(locale, &status), ucol_close);
     if (U_SUCCESS(status)) {
         ucol_setStrength(collator.get(), UCOL_SECONDARY);
-        std::stable_sort(reader.layouts.begin(), reader.layouts.end(),
+        std::stable_sort(reader.entries.begin(), reader.entries.end(),
                          [&collator](const KeyboardLayout& a, const KeyboardLayout& b) {
                              UErrorCode error = U_ZERO_ERROR;
                              return ucol_strcollUTF8(collator.get(), a.name.data(), int32_t(a.name.size()),
@@ -113,7 +118,23 @@ std::vector<KeyboardLayout> readKeyboardLayouts(const std::string& path)
                                      == UCOL_LESS;
                          });
     }
-    return reader.layouts;
+    return reader.entries;
+}
+
+std::vector<KeyboardLayout> readKeyboardLayouts(const std::string& path)
+{
+    return readEntries(path, "layoutList");
+}
+
+std::vector<KeyboardLayout> readKeyboardModels(const std::string& path)
+{
+    return readEntries(path, "modelList");
+}
+
+const std::vector<KeyboardLayout>& keyboardModels()
+{
+    static const std::vector<KeyboardLayout> models = readKeyboardModels(kRulesFile);
+    return models;
 }
 
 const std::vector<KeyboardLayout>& keyboardLayouts()
@@ -162,23 +183,51 @@ std::string Keyboard::layout() const
     return m_service.stringValue("layout");
 }
 
-std::string Keyboard::layoutName() const
+std::vector<std::string> Keyboard::layouts() const
 {
-    const std::string id = layout();
-    for (const KeyboardLayout& entry : keyboardLayouts()) {
+    return m_service.stringListValue("layouts");
+}
+
+std::string Keyboard::model() const
+{
+    return m_service.stringValue("model");
+}
+
+std::string keyboardEntryName(const std::vector<KeyboardLayout>& entries, const std::string& id)
+{
+    for (const auto& entry : entries) {
         if (entry.id == id)
             return entry.name;
     }
     return id;
 }
 
-void Keyboard::selectLayout(const std::string& id)
+void Keyboard::change(const std::string& method, const std::string& id)
 {
-    m_service.callWithReply("setLayout", [this, id](const cutefish::base::dbus::Reply& reply) {
-        if (!reply.isError() && !reply.value<bool>().value_or(false))
-            fprintf(stderr, "Cannot select keyboard layout %s\n", id.c_str());
+    m_service.callWithReply(method, [this](const cutefish::base::dbus::Reply& reply) {
+        m_selectionFailed = reply.isError() || !reply.value<bool>().value_or(false);
         m_service.changed.emit();
     }, id);
+}
+
+void Keyboard::selectLayout(const std::string& id)
+{
+    change("setLayout", id);
+}
+
+void Keyboard::addLayout(const std::string& id)
+{
+    change("addLayout", id);
+}
+
+void Keyboard::removeLayout(const std::string& id)
+{
+    change("removeLayout", id);
+}
+
+void Keyboard::selectModel(const std::string& id)
+{
+    change("setModel", id);
 }
 
 std::string Keyboard::shortcutConvention() const

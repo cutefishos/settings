@@ -157,8 +157,18 @@ public:
         m_command->onClicked = [this] { m_keyboard.setShortcutConvention("command"); };
         m_conventionNote = m_shortcutKey->addChild<Footnote>();
 
+        m_layoutSection = content()->addChild<Section>(tr("Keyboard layouts"));
+        m_layoutCard = m_layoutSection->addChild<Card>(Card::Style::List);
+        m_layoutHelp = m_layoutSection->addChild<Footnote>(
+                tr("The default shortcut to switch layouts is Ctrl+Space. You can change it in Keyboard Shortcuts."));
+        m_error = m_layoutSection->addChild<Footnote>(tr("Could not apply the keyboard settings."));
+
         Card* navigation = content()->addChild<Card>(Card::Style::List);
+        m_model = navigation->addChild<NavigationItem>(tr("Keyboard model"));
+        m_model->setName("keyboard:model");
+        m_model->onClicked = [&window] { window.pushPage("keyboardmodel"); };
         m_layout = navigation->addChild<NavigationItem>(tr("Layout"));
+        m_layout->setName("keyboard:layouts");
         m_layout->onClicked = [&window] { window.pushPage("keyboardlayout"); };
         NavigationItem* shortcuts = navigation->addChild<NavigationItem>(tr("Keyboard Shortcuts"));
         shortcuts->onClicked = [&window] { window.pushPage("shortcuts"); };
@@ -229,8 +239,7 @@ private:
                              "shortcuts can be changed in Keyboard Shortcuts.")
                         : tr("Ctrl is the shortcut key and Alt switches windows. The shortcuts can be changed in "
                              "Keyboard Shortcuts."));
-        m_layout->setVisible(available);
-        m_layout->setValue(m_keyboard.layoutName());
+        updateLayouts();
         m_repeatCard->setVisible(available);
         const bool repeat = m_keyboard.repeatEnabled();
         m_repeat->setChecked(repeat);
@@ -238,6 +247,37 @@ private:
         m_delay->setValue(nearestStop(kRepeatDelays, m_keyboard.repeatDelay()));
         m_rate->setEnabled(repeat);
         m_rate->setValue(nearestStop(kRepeatIntervals, m_keyboard.repeatInterval()));
+    }
+
+    void updateLayouts()
+    {
+        const std::vector<std::string> layouts = m_keyboard.layouts();
+        const bool hasLayoutList = !layouts.empty();
+        m_layoutSection->setVisible(hasLayoutList);
+        m_layoutHelp->setVisible(layouts.size() > 1);
+        m_error->setVisible(m_keyboard.selectionFailed());
+        if (layouts != m_layoutIds) {
+            while (!m_layoutCard->children().empty())
+                m_layoutCard->takeChild(m_layoutCard->children().back().get());
+            m_layoutRows.clear();
+            for (const auto& id : layouts) {
+                auto* row = m_layoutCard->addChild<CheckRow>(keyboardEntryName(keyboardLayouts(), id));
+                row->setName("keyboard:active:" + id);
+                row->onClicked = [this, id] { m_keyboard.selectLayout(id); };
+                m_layoutRows.push_back(row);
+            }
+            m_layoutIds = layouts;
+        }
+        for (size_t i = 0; i < layouts.size(); ++i)
+            m_layoutRows[i]->setChecked(layouts[i] == m_keyboard.layout());
+        m_model->setVisible(hasLayoutList);
+        if (hasLayoutList) {
+            const std::string model = m_keyboard.model();
+            m_model->setValue(model.empty() ? tr("Default model") : keyboardEntryName(keyboardModels(), model));
+        }
+        m_layout->setVisible(m_keyboard.isAvailable());
+        m_layout->setText(hasLayoutList ? tr("Add or remove layouts") : tr("Layout"));
+        m_layout->setValue(hasLayoutList ? std::string() : keyboardEntryName(keyboardLayouts(), m_keyboard.layout()));
     }
 
     InputMethod m_inputMethod;
@@ -254,6 +294,13 @@ private:
     CheckRow* m_pc;
     CheckRow* m_command;
     Footnote* m_conventionNote;
+    Section* m_layoutSection;
+    Card* m_layoutCard;
+    Footnote* m_layoutHelp;
+    Footnote* m_error;
+    std::vector<std::string> m_layoutIds;
+    std::vector<CheckRow*> m_layoutRows;
+    NavigationItem* m_model;
     NavigationItem* m_layout;
     Card* m_repeatCard;
     SwitchRow* m_repeat;

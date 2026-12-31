@@ -1338,6 +1338,31 @@ msgstr ""
 msgid "Shortcut key"
 msgstr ""
 
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Keyboard layouts"
+msgstr ""
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "The default shortcut to switch layouts is Ctrl+Space. You can change it in Keyboard Shortcuts."
+msgstr ""
+
+#: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
+msgid "Could not apply the keyboard settings."
+msgstr ""
+
+#: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
+#: src/window/pagelist.cpp
+msgid "Keyboard model"
+msgstr ""
+
+#: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
+msgid "Default model"
+msgstr ""
+
+#: src/pages/keyboard/keyboardpage.cpp
+msgid "Add or remove layouts"
+msgstr ""
+
 #: src/pages/keyboard/keyboardpage.cpp src/pages/keyboard/layoutpage.cpp
 msgid "Layout"
 msgstr ""
@@ -1365,6 +1390,18 @@ msgstr ""
 
 #: src/pages/keyboard/keyboardpage.cpp
 msgid "Ctrl is the shortcut key and Alt switches windows. The shortcuts can be changed in Keyboard Shortcuts."
+msgstr ""
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Search keyboard models"
+msgstr ""
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "Select a layout to add it and make it active. Clear its check mark to remove it."
+msgstr ""
+
+#: src/pages/keyboard/layoutpage.cpp
+msgid "No keyboard models found"
 msgstr ""
 
 #: src/pages/keyboard/layoutpage.cpp
@@ -2209,6 +2246,10 @@ msgstr ""
 
 #: src/pages/shortcuts/shortcutsmodel.cpp
 msgid "Lock the screen"
+msgstr ""
+
+#: src/pages/shortcuts/shortcutsmodel.cpp
+msgid "Switch to the next keyboard layout"
 msgstr ""
 
 #: src/pages/shortcuts/shortcutsmodel.cpp

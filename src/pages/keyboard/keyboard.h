@@ -13,7 +13,7 @@ namespace settings {
 
 struct KeyboardLayout
 {
-    // "layout" or "layout-variant", as xkeyboard-config names them.
+    // A model id, "layout" or "layout-variant", as xkeyboard-config names them.
     std::string id;
     std::string name;
 };
@@ -23,6 +23,10 @@ struct KeyboardLayout
 const std::vector<KeyboardLayout>& keyboardLayouts();
 // Reads a rules file such as /usr/share/X11/xkb/rules/evdev.xml.
 std::vector<KeyboardLayout> readKeyboardLayouts(const std::string& path);
+
+const std::vector<KeyboardLayout>& keyboardModels();
+std::vector<KeyboardLayout> readKeyboardModels(const std::string& path);
+std::string keyboardEntryName(const std::vector<KeyboardLayout>& entries, const std::string& id);
 
 // Client of the compositor's org.cutefish.Keyboard1 service.
 class Keyboard
@@ -40,8 +44,14 @@ public:
     void setRepeatInterval(int milliseconds);
 
     std::string layout() const;
-    std::string layoutName() const;
+    // Older compositors expose only the current layout.
+    std::vector<std::string> layouts() const;
+    std::string model() const;
     void selectLayout(const std::string& id);
+    void addLayout(const std::string& id);
+    void removeLayout(const std::string& id);
+    void selectModel(const std::string& id);
+    bool selectionFailed() const { return m_selectionFailed; }
 
     // "pc", or "command" for the key next to the space bar working as Command.
     std::string shortcutConvention() const;
@@ -50,7 +60,9 @@ public:
     cutefish::base::Signal<>& changed() { return m_service.changed; }
 
 private:
+    void change(const std::string& method, const std::string& id);
     CompositorService m_service;
+    bool m_selectionFailed = false;
 };
 
 } // namespace settings
